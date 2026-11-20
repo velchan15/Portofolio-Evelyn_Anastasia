@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evelyn Anastasia — Portfolio</title>
+<meta name="description" content="Evelyn Anastasia — Telecommunications System at Indonesian University of Education">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-top">
+    <div class="mast-left">
+      <img class="mast-avatar" src="/assets/copy.jpg" alt="Evelyn Anastasia"
+        onerror="this.style.display='none';document.getElementById('mast-avatar-ph').style.display='flex'">
+      <div class="mast-avatar-placeholder" id="mast-avatar-ph" style="display:none">👩‍💻</div>
+      <div>
+        <div class="mast-eyebrow">Documenting the Intersection of Technology and Real-World Impact</div>
+        <div class="mast-name">Evelyn Anastasia</div>
+        <div class="mast-sub">Telecommunication System &mdash; Indonesian University of Education</div>
+      </div>
+    </div>
+    <div class="mast-meta">
+      <span class="mast-badge">Open to Opportunities</span>
+      <div class="mast-info">Bandung, West Java</div>
+    </div>
+  </div>
+  <hr class="mast-rule">
+  <div class="edition-bar">
+    <span>Telecommunication System</span>
+    <span>IoT Solutions Architect</span>
+    <span>Network Operations Analyst</span>
+    <span>Full-Stack Web Developer</span>
+    <span id="visitor-pill" class="visitor-pill">👁 loading...</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="index.html" class="active">About</a>
+  <a href="skills.html">Skills</a>
+  <a href="projects.html">Projects</a>
+  <a href="experience.html">Experience</a>
+  <a href="certificate.html">Certificate</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<script>
+(function() {
+  if (!window.show) {
+    window.show = function(id, btn) {
+      // 1. Ambil semua elemen halaman dan hapus class 'active'
+      var pages = document.querySelectorAll('.page');
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].className = pages[i].className.replace(/\bactive\b/g, '').trim();
+      }
+      
+      // 2. Ambil semua tombol navigasi dan hapus class 'active'
+      var buttons = document.querySelectorAll('nav button');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].className = buttons[j].className.replace(/\bactive\b/g, '').trim();
+      }
+      
+      // 3. Tampilkan halaman yang dipilih dengan menambah class 'active'
+      var targetPage = document.getElementById('page-' + id);
+      if (targetPage) {
+        targetPage.className = (targetPage.className + ' active').replace(/\s+/g, ' ').trim();
+      }
+      
+      // 4. Beri class 'active' pada tombol yang diklik
+      if (btn) {
+        if (btn.className.indexOf('active') === -1) {
+          btn.className = (btn.className + ' active').trim();
+        }
+      }
+      
+      // 5. Jalankan fungsi tambahan (seperti load blog atau animasi skill) jika tersedia
+      if (id === 'blog' && window._loadBlog) {
+        window._loadBlog();
+      }
+      if (id === 'skills') {
+        setTimeout(function() {
+          var fills = document.querySelectorAll('#page-skills .skill-fill');
+          for (var k = 0; k < fills.length; k++) {
+            fills[k].style.width = fills[k].getAttribute('data-w') + '%';
+          }
+        }, 80);
+      }
+      
+      // 6. Reset scroll ke atas
+      var content = document.querySelector('.content-wrap');
+      if (content) {
+        content.scrollTop = 0;
+      }
+    };
+  }
+})();
+</script>
+
+<div class="content-wrap">
+
+<!-- ═══ ABOUT ═══ -->
+<div id="page-about" class="page active">
+  <div class="section-flag">Front Page &mdash; About Me</div>
+  <div class="two-col">
+    <div>
+      <div class="about-hero">
+        <h1 class="headline">Engineering the Nexus of Networks and Code</h1>
+        <p class="deck">Bridging the gap between telecommunication infrastructure and intelligent digital solutions.</p>
+        <p class="body-text drop-cap">Hello, I'm Evelyn Anastasia. I build at the intersection of network integration, programming, IoT, machine learning, and data analytics. As a Telecommunication System student at UPI, my experience ranges from implementing IoT-based environmental monitoring to optimizing network reliability through data analysis during my internship at PT PLN (Persero) UP3 Bandung.</p>
+        <br>
+        <p class="body-text">Technology is more than just writing code; I focus on transforming complex data into actionable insights and actively contribute to mentoring the next generation of tech enthusiasts. With a strong technical background and a problem-solving mindset, I am ready to collaborate with development teams to build technology solutions that drive meaningful impact.</p>
+      </div>
+      <div class="sidebar-card">
+  <!-- Label judul untuk bagian gallery -->
+  <div class="sidebar-label">Gallery Highlights</div>
+  
+  <div class="carousel-container">
+    <div class="carousel-wrapper" id="about-carousel">
+      <div class="carousel-item">
+        <img src="assets/about/gardutblg.jpg" class="d-block w-100" alt="First slide">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/about/kerja.jpg" class="d-block w-100" alt="Second slide">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/about/mentoring-guru.jpg" class="d-block w-100" alt="Third slide">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/about/gardu-upi.jpg" class="d-block w-100" alt="Fourth slide">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/about/praktikum1.jpg" class="d-block w-100" alt="Fifth slide">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/about/kerja2.jpg" class="d-block w-100" alt="Sixth slide">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/about/dispatcher.jpg" class="d-block w-100" alt="Seventh slide">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/about/praktikum2.jpg" class="d-block w-100" alt="Eighth slide">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/about/mentoring-smk.jpg" class="d-block w-100" alt="Ninth slide">
+      </div>
+    </div>
+    
+    <!-- Tombol navigasi manual -->
+    <button class="carousel-control-prev" onclick="moveSlide(-1)">❮</button>
+    <button class="carousel-control-next" onclick="moveSlide(1)">❯</button>
+  </div>
+</div>
+      <hr class="ornament">
+    </div>
+
+    <div>
+      <div class="sidebar-card profile-card">
+        <div class="sidebar-label">Profile</div>
+        <div class="profile-logo">
+          <img src="assets/logo-upi.png" alt="UPI Logo">
+        </div>
+        <div class="info-row"><span class="info-key">Name</span><span class="info-val">Evelyn Anastasia</span></div>
+        <div class="info-row"><span class="info-key">Location</span><span class="info-val">Bandung, West Java</span></div>
+        <div class="info-row"><span class="info-key">Status</span><span class="info-val">Current Undergraduate Student</span></div>
+        <div class="info-row"><span class="info-key">Class of</span><span class="info-val">2023</span></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-label">Quick Contact</div>
+        <div class="info-row"><span class="info-key">Email</span><span class="info-val"><a href="mailto:anastasia20@upi.edu">anastasia20@upi.edu</a></span></div>
+        <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val"><a href="https://www.linkedin.com/in/anstevelynnn/" target="_blank">anstevelynnn</a></span></div>
+        <div class="info-row"><span class="info-key">GitHub</span><span class="info-val"><a href="https://www.github.com/velchan15/" target="_blank">velchan15</a></span></div>
+         <div class="info-row"><span class="info-key">Instagram</span><span class="info-val"><a href="https://www.instagram.com/ivurinnn_/" target="_blank">ivurinnn_</a></span></div>
+      </div>
+       <div class="sidebar-card">
+        <div class="sidebar-label">Curriculum Vitae</div>
+        <div class="cv-visual-box" style="margin-bottom: 0.75rem; border: 1px dashed var(--rule); background: var(--paper); overflow: hidden; height: 260px;">
+          <img src="assets/cv_preview.png" alt="CV Preview" style="width: 100%; height: 100%; object-fit: cover; object-position: top; filter: sepia(.05) contrast(1.02);" />
+        </div>
+        
+        <p class="body-text" style="font-size: 11px; margin-bottom: 0.75rem; color: var(--ink-muted); line-height: 1.5;">
+          Lihat full-screen atau unduh versi cetak PDF melalui tombol di bawah ini:
+        </p>
+        
+        <div class="cv-action-buttons" style="display: flex; gap: 0.5rem;">
+          <a class="project-file-link" href="assets/CV Evelyn Anastasia.pdf" target="_blank" style="flex: 1; justify-content: center; text-align: center; padding: 0.6rem 0;">
+            <span class="file-icon">🔍</span>
+            <span>Preview CV</span>
+          </a>
+          
+          <a class="project-file-link" href="assets/CV Evelyn Anastasia.pdf" download="CV_Evelyn_Anastasia.pdf" style="flex: 1; justify-content: center; text-align: center; padding: 0.6rem 0;">
+            <span class="file-icon">📥</span>
+            <span>Download PDF</span>
+          </a>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-label">Soft Skills</div>
+        <span class="tag">Analytical Thinking</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Technical Mentorship</span>
+        <span class="tag">Cross-functional Collaboration</span>
+        <span class="tag">Adaptability & Continuous Learning</span>
+      </div>
+    </div>
+    
+  <div class="page-footer"><span>My Portfolio</span><span>Evelyn Anastasia &mdash; Universitas Pendidikan Indonesia</span></div>
+</div>
+    <div class="tl-item">
+      <div class="tl-date">Nov – Des 2025</div>
+      <div class="tl-title">Lexicon-Based Sentiment Analysis on Youtube Comments</div>
+      <div class="tl-org">Praktikum Sistem Telekomunikasi III — Universitas Pendidikan Indonesia &bull; Nilai: A</div>
+      <div class="tl-body">
+       Dalam proyek ini, saya melakukan analisis sentimen komprehensif pada komentar video YouTube "Teknologi Makin Canggih, Kenapa Lingkungan Makin Parah?". Tujuannya adalah memahami persepsi, opini, dan emosi audiens terhadap topik tersebut.
+        <div style="margin-top:.5rem">
+          <span class="tag">Web Scraping</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Natural Language Processing</span>
+          <span class="tag">Python</span>
+          <span class="tag">Sentiment Analyst</span>
+          <span class="tag">Matplotlib</span>
+        </div>
+        <div class="tl-images">
+          <img class="tl-img" src="assets/projects/sentimen-lexicon/hasildata.jpg" alt="Hasil Data Sentimen" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🔌</span><span>Hasil Data Sentimen</span></div>'">
+        </div>
+        <div style="margin-top:1rem">
+          <a href="assets/projects/sentimen-lexicon/2312101_EVELEYN_ANASTASIA_Tugas_Scraping_Data_Komentar_di_Youtube.ipynb" download style="color:var(--sepia);text-decoration:underline;font-size:13px">📊 View Data</a> |
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Okt – Des 2025</div>
+      <div class="tl-title">PureStream IoT — Real-Time Water Quality Monitoring</div>
+      <div class="tl-org">Internet of Things — Universitas Pendidikan Indonesia &bull; Nilai: A-</div>
+      <div class="tl-body">
+        Membuat dan mengembangkan sistem pemantauan kualitas air secara real-time berbasis teknologi Internet of Things (IoT). Sistem dirancang dengan mengintegrasikan mikrokontroler ESP32 bernama sensor suhu DS18B20, sensor pH-4502C, dan sensor kekeruhan analog untuk mengukur parameter penting kualitas air. Seluruh data dikirimkan ke platform cloud Blynk IoT sehingga dapat dipantau secara berkelanjutan dan menghasilkan notifikasi otomatis Ketika kondisi air berada di luar batas aman. Tujuan pengembangan sistem ini adalah menyediakan solusi pemantauan yang efisien, berbiaya rendah, dan mudah diterapkan untuk mendukung keberlanjutan lingkungan dan Kesehatan masyarakat. Hasil menunjukkan bahwa sistem mampu membaca nilai sensor dan mengirimkannya ke cloud secara real-time, meskipun masih terdapat kendala seperti proses kalibrasi sensor pH dan koneksi WiFi yang kurang stabil. Penelitian ini membuktikan bahwa sistem pemantauan berbasis IoT memiliki potensi tinggi untuk diterapkan pada sector akuakultur, keamanan air rumah tangga, dan pemantauan lingkungan.
+        <div style="margin-top:.5rem">
+          <span class="tag">ESP32</span>
+          <span class="tag">C++</span>
+          <span class="tag">Arduino IDE</span>
+          <span class="tag">Fritzing</span>
+          <span class="tag">pH-4502C Sensor</span>
+          <span class="tag">turbidity Sensor</span>
+          <span class="tag">DS18B20 Sensor</span>
+        </div>
+        <div class="tl-images">
+          <img class="tl-img" src="assets/projects/purestream-iot/Skematik.jpg" alt="PureStream IoT" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🌊</span><span>PureStream IoT</span></div>'">
+          <img class="tl-img" src="assets/projects/purestream-iot/InShot_20260122_082125944.jpg" alt="PureStream IoT rangkaian" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🔌</span><span>Rangkaian</span></div>'">
+          <img class="tl-img" src="assets/projects/purestream-iot/InShot_20260122_082341605.jpg" alt="PureStream IoT rangkaian" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🔌</span><span>Rangkaian</span></div>'">
+          <img class="tl-img" src="assets/projects/purestream-iot/flowchart sistem pemantauan kualitas air.png" alt="PureStream IoT rangkaian" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🔌</span><span>Rangkaian</span></div>'">
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tl-item">
+      <div class="tl-date">Des 2024</div>
+      <div class="tl-title">Website Bahterra — Platform Administrasi Kelas</div>
+      <div class="tl-org">Algoritma dan Pemograman — Universitas Pendidikan Indonesia &bull; Nilai: A-</div>
+      <div class="tl-body">
+        Website responsif administrasi dan informasi kelas. Peran: Perancang sistem & programmer.
+        <div style="margin-top:.5rem"><span class="tag">Node.js</span><span class="tag">EJS</span><span class="tag">PostgreSQL</span><span class="tag">JSON</span></div>
+        <div class="tl-images">
+          <img class="tl-img" src="assets/projects/bahtera-web/home.png" alt="Website Bahterra" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🌐</span><span>Bahterra Website</span></div>'">
+          <img class="tl-img" src="assets/projects/bahtera-web/login.png" alt="Website Bahterra" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>📊</span><span>Bahterra Website</span></div>'">
+          <img class="tl-img" src="assets/projects/bahtera-web/footer.png" alt="Website Bahterra" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🌐</span><span>Bahterra Website</span></div>'">
+          <video class="tl-video" style="flex: 1;" controls muted playsinline poster="assets/projects/bahtera-web/home.png"><source src="assets/projects/bahtera-web/home.png" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tl-item">
+      <div class="tl-date">Des 2024</div>
+      <div class="tl-title">Air Safe House — Sistem Pendeteksi Kebocoran Gas</div>
+      <div class="tl-org">Microprocessor — Universitas Pendidikan Indonesia &bull; Nilai: A</div>
+      <div class="tl-body">
+        Sistem pendeteksi gas menggunakan Sensor MQ-135 dan Arduino.
+        <div style="margin-top:.5rem"><span class="tag">Arduino</span><span class="tag">Python</span><span class="tag">Wokwi</span><span class="tag">MQ-135</span></div>
+        <div style="display: flex; gap: 10px; align-items: flex-start;">
+          <video class="tl-video" style="flex: 1;" controls muted playsinline poster="assets/projects/airsafe-house/airsafehouse.mp4"><source src="assets/projects/airsafe-house/airsafehouse.mp4" type="video/mp4">
+          </video>
+          <video class="tl-video" style="flex: 1;" controls muted playsinline poster="assets/projects/airsafe-house/rangkaian.mp4"><source src="assets/projects/airsafe-house/rangkaian.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="tl-images">
+          <img class="tl-img" src="images/airsafe-1.jpg" alt="Air Safe House" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🏠</span><span>Air Safe House</span></div>'">
+          <img class="tl-img" src="images/airsafe-2.jpg" alt="Air Safe sensor" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🔬</span><span>Sensor Setup</span></div>'">
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tl-item">
+      <div class="tl-date">2022</div>
+      <div class="tl-title">Sistem Pendataan SPP Sekolah</div>
+      <div class="tl-org">SMK Gracia Bandung &bull; Nilai: 88.5</div>
+      <div class="tl-body">
+        Aplikasi web responsif pendataan sumbangan pendidikan berbasis Laravel.
+        <div style="margin-top:.5rem"><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">XAMPP</span><span class="tag">Bootstrap</span></div>
+        <div class="tl-images">
+          <img class="tl-img" src="assets/projects/pendataan-spp/Website Pendataan SPP_page-0001.jpg" alt="Sistem SPP" onclick="openLightbox(this.src)"
+               onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🏫</span><span>Sistem SPP</span></div>'">
+          <img class="tl-img" src="assets/projects/pendataan-spp/Website Pendataan SPP_page-0002.jpg" alt="Sistem SPP" onclick="openLightbox(this.src)"
+                onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🏫</span><span>Sistem SPP</span></div>'">
+          <img class="tl-img" src="assets/projects/pendataan-spp/Website Pendataan SPP_page-0003.jpg" alt="Sistem SPP" onclick="openLightbox(this.src)"
+                onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🏫</span><span>Sistem SPP</span></div>'">
+          <img class="tl-img" src="assets/projects/pendataan-spp/Website Pendataan SPP_page-0004.jpg" alt="Sistem SPP" onclick="openLightbox(this.src)"
+                onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🏫</span><span>Sistem SPP</span></div>'">
+          <img class="tl-img" src="assets/projects/pendataan-spp/Website Pendataan SPP_page-0005.jpg" alt="Sistem SPP" onclick="openLightbox(this.src)"
+                onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🏫</span><span>Sistem SPP</span></div>'">
+          <img class="tl-img" src="assets/projects/pendataan-spp/Website Pendataan SPP_page-0006.jpg" alt="Sistem SPP" onclick="openLightbox(this.src)"
+                onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🏫</span><span>Sistem SPP</span></div>'">
+          <img class="tl-img" src="assets/projects/pendataan-spp/Website Pendataan SPP_page-0007.jpg" alt="Sistem SPP" onclick="openLightbox(this.src)"
+                onerror="this.outerHTML='<div class=\'tl-img-placeholder\'><span class=\'ph-icon\'>🏫</span><span>Sistem SPP</span></div>'">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><span>My Portofolio</span><span>Evelyn Anastasia &mdash; Universitas Pendidikan Indonesia</span></div>
+</div>
+</div>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<div id="page-experience" class="page">
+  <div class="section-flag">Work Experience &mdash; Pengalaman Kerja</div>
+  <h2 class="headline">Pengalaman yang Membentuk Perspektif</h2>
+  <p class="deck">Dari lab kampus ke lapangan industri nyata.</p>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">Jan 2025 – Present</div>
+      <div class="tl-title">Intern — Network Operations Analyst & Maintenance</div>
+      <div class="tl-org">PT PLN (Persero) UP3 Bandung</div>
+      <div class="tl-body">
+        <ul>
+          <li>Menganalisis keandalan jaringan 20kV via Big Data sinkronisasi histori gangguan 2023–2025.</li>
+          <li>Memetakan degradasi kabel SKTM via Segment Profiling.</li>
+          <li>Membangun dashboard interaktif Looker Studio dari ribuan baris data PLN.</li>
+        </ul>
+        <div style="margin-top:.5rem">
+          <span class="tag">Excel Advanced</span><span class="tag">Looker Studio</span><span class="tag">Big Data</span><span class="tag">Power Query</span>
+        </div>
+        <video class="tl-video" controls muted playsinline poster="assets/experience/Monitoring Data Gangguan 2023-2025.mp4"><source src="assets/experience/Monitoring Data Gangguan 2023-2025.mp4" type="video/mp4">
+              Browser Anda tidak mendukung video.
+          </video>
+        <div class="tl-images">
+          <img class="tl-img" src="assets/pln-1.jpg" alt="PLN internship"
+               onclick="openLightbox(this.src,'Internship PLN UP3 Bandung')"
+               onerror="this.parentElement.removeChild(this)">
+          <img class="tl-img" src="assets/pln-2.jpg" alt="PLN dashboard"
+               onclick="openLightbox(this.src,'PLN — Dashboard Looker Studio')"
+               onerror="this.parentElement.removeChild(this)">
+          <img class="tl-img" src="images/pln-3.jpg" alt="PLN lapangan"
+               onclick="openLightbox(this.src,'PLN — Kegiatan Lapangan')"
+               onerror="this.parentElement.removeChild(this)">
+        </div>
+      </div>
+    </div>
+
+  <div class="tl-item">
+  <div class="tl-date">Jan – Apr 2022</div>
+  <div class="tl-title">Web Development Intern & Technical</div>
+  <div class="tl-org">Gracia Tech &bull; Bandung</div>
+  <div class="tl-body">
+    <ul>
+      <li>Merancang aplikasi web responsif menggunakan Laravel & XAMPP.</li>
+      <li>Tutor teknis pengembangan website dan pelatihan Microsoft Office.</li>
+    </ul>
+    <div style="margin-top:.5rem">
+      <span class="tag">Laravel</span><span class="tag">Bootstrap</span><span class="tag">MySQL</span>
+    </div>
+
+    <div class="tl-images">
+      <img class="tl-img" src="images/gracia-1.jpg" alt="Gracia Tech"
+           onclick="openLightbox(this.src,'Gracia Tech — Web Development')"
+           onerror="this.parentElement.removeChild(this)">
+      <img class="tl-img" src="images/gracia-2.jpg" alt="Gracia Tech project"
+           onclick="openLightbox(this.src,'Gracia Tech — Project')"
+           onerror="this.parentElement.removeChild(this)">
+      <div style="margin-top:1rem">
+          <a href="assets/certificate/Sertifikat Uji Kompetensi Web Development.pdf" target="_blank" style="color:var(--sepia);text-decoration:underline;font-size:13px">📄 View PDF Report</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="tl-item">
+      <div class="tl-date">Aug – Nov 2021</div>
+      <div class="tl-title">Web Development Intern</div>
+      <div class="tl-org">Cyberlabs &bull; Bandung</div>
+      <div class="tl-body">
+        Mengembangkan aplikasi web menggunakan Laravel, antarmuka responsif dengan Bootstrap.
+        <div style="margin-top:.5rem">
+          <span class="tag">Laravel</span><span class="tag">Bootstrap</span><span class="tag">MySQL</span>
+        </div>
+        <div class="tl-images">
+          <img class="tl-img" src="assets/certificate/SERTIFIKAT PKL-Cyberlabs.jpg" alt="Cyberlabs"
+               onclick="openLightbox(this.src,'Cyberlabs — Internship')"
+               onerror="this.parentElement.removeChild(this)">
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>My Portfolio</span><span>Evelyn Anastasia &mdash; Universitas Pendidikan Indonesia</span></div>
+</div>
+
+<!-- Organization moved to organization.html -->
+
+<!-- ═══ SERTIFIKASI ═══ -->
+<div id="page-certs" class="page">
+  <div class="section-flag">Credentials &mdash; Certificates & Education</div>
+  <h2 class="headline">Pengakuan atas Dedikasi Belajar</h2>
+  <p class="deck">Sertifikasi resmi, partisipasi webinar yang membentuk kompetensi.</p>
+
+  <!-- ── BAGIAN 1: IT & DEVELOPMENT CERTIFICATIONS ── -->
+  <div class="group-title">IT & Development Certifications</div>
+  <div class="cert-grid">
+    
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/certificate-Introduction to Data Science with R -DQLABBGINRWLPUEQ.pdf','Introduction to Data Science with R')">
+      <img class="cert-thumb" src="images/cert-dqlab-r.jpg" alt="DQLab" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Introduction to Data Science with R</div>
+        <div class="cert-meta">DQLab<br>Credential ID DQLABBGINRWLPUEQ<br>May 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/certificate-R-DQLABAI002OFFPNU.pdf','Guide to Learn R With AI at DQLab')">
+      <img class="cert-thumb" src="images/cert-dqlab-r.jpg" alt="DQLab" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Guide to Learn R With AI at DQLab</div>
+        <div class="cert-meta">DQLab<br>Credential ID DQLABAI002OFFPNU<br>May 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/DICODING-Spec-Driven Development dengan Kirosertifikat_course_929_1518360_240426135931.pdf','Spec-Driven Development dengan Kiro')">
+      <img class="cert-thumb" src="images/cert-dicoding-Spec-Driven.jpg" alt="Dicoding" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Spec-Driven Development dengan Kiro</div>
+        <div class="cert-meta">Dicoding Indonesia<br>Credential ID 07Z674N7JPQR<br>April 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/DICODING-Python_sertifikat_course_86_1518360_220426153458.pdf','Memulai Pemograman dengan Python')">
+      <img class="cert-thumb" src="images/cert-dicoding-Python.jpg" alt="Dicoding" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Memulai Pemograman dengan Python</div>
+        <div class="cert-meta">Dicoding Indonesia<br>Credential ID QLZ99VG57Z5D<br>April 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/DICODING-Belajar Dasar AI_sertifikat_course_653_1518360_210426122703.pdf','Belajar Dasar AI')">
+      <img class="cert-thumb" src="images/cert-dicoding-AI.jpg" alt="Dicoding" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Belajar Dasar AI</div>
+        <div class="cert-meta">Dicoding Indonesia<br>Credential ID RVZK0E06OZD5<br>April 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/DICODING-DICODING-Belajar Penggunaan Generative AI_sertifikat_course_867_1518360_210426083218.pdf','Belajar Penggunaan Generative AI')">
+      <img class="cert-thumb" src="images/cert-dicoding-GenerativeAI.jpg" alt="Dicoding" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Belajar Penggunaan Generative AI</div>
+        <div class="cert-meta">Dicoding Indonesia<br>Credential ID 1RXYW2QJQZVM<br>April 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/DICODING-AI Praktis untuk Produktivitas_Certificate_Course_862_1518360_200426104603.pdf','AI Praktis untuk Produktivitas')">
+      <img class="cert-thumb" src="images/cert-dicoding-AI.jpg" alt="Dicoding" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">AI Praktis untuk Productivity</div>
+        <div class="cert-meta">Dicoding Indonesia<br>Credential ID 6RPN7YYG8X2M<br>April 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/Certificate-of-Completion-Classical-Cryptography-for-Beginner.pdf','Classical Cryptography for Beginner')">
+      <img class="cert-thumb" src="images/cert-CyberAcademyIndonesia-Cryptography.jpg" alt="CyberAcademyIndonesia" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Classical Cryptography for Beginner</div>
+        <div class="cert-meta">Cyber Academy Indonesia<br>Credential ID CCFB01104260682<br>April 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/Certificate-of-Completion-Introduction-to-Information-Security.pdf','Introduction to Information Security')">
+      <img class="cert-thumb" src="images/cert-CyberAcademyIndonesia-Cryptography.jpg" alt="CyberAcademyIndonesia" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Introduction to Information Security</div>
+        <div class="cert-meta">Cyber Academy Indonesia<br>Credential ID PKMI01104260630<br>April 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/229_3_389823_1753524907_Palo Alto Networks Course Certificate of Completion.pdf','Cybersecurity Fundamentals — Palo Alto Networks')">
+      <img class="cert-thumb" src="images/cert-paloalto-cybersec.jpg" alt="Cybersecurity Certificate" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Cybersecurity Fundamentals</div>
+        <div class="cert-meta">Palo Alto Networks<br>Juli 2025</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/228_3_389823_1753527449_Palo Alto Networks Course Certificate of Completion.pdf','Network Security Fundamentals — Palo Alto Networks')">
+      <img class="cert-thumb" src="images/cert-paloalto-netsec.jpg" alt="Network Security Certificate" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Network Security Fundamentals</div>
+        <div class="cert-meta">Palo Alto Networks<br>Juli 2025</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/','Cloud Security Fundamentals — Palo Alto Networks')">
+      <img class="cert-thumb" src="images/cert-paloalto-cyber.jpg" alt="Cybersecurity Certificate" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Cloud Security Fundamentals</div>
+        <div class="cert-meta">Palo Alto Networks<br>Juli 2025</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BAGIAN 2: LANGUAGE COMPETENCY ── -->
+  <div class="group-title" style="margin-top:2.5rem">Language Competency</div>
+  <div class="cert-grid">
+    
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/Sertifikat UKBI-SK-SD-BB-1015011-20250726113036-eOuYm.pdf','Uji Kemahiran Berbahasa Indonesia')">
+      <img class="cert-thumb" src="images/cert-KementerianPendidikanDasardanMenengah-UKBI.jpg" alt="KementerianPendidikanDasardanMenengah" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Uji Kemahiran Berbahasa Indonesia</div>
+        <div class="cert-meta">Kementerian Pendidikan Dasar dan Menengah<br>Credential ID SD-BB-1015011<br>Juli 2025</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/EF SET Certificate 2026.pdf','EF SET English Proficiency Certificate')">
+      <img class="cert-thumb" src="images/cert-EF-SET.jpg" alt="EF SET English Proficiency Certificate" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">EF SET English Proficiency Certificate</div>
+        <div class="cert-meta">EF SET<br>2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/Toeic.jpg','Toeic English Proficiency Certificate')">
+      <img class="cert-thumb" src="images/cert-TOEIC.jpg" alt="TOEIC English Proficiency Certificate" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">TOEIC English Proficiency Certificate</div>
+        <div class="cert-meta">TOEIC<br>November 2020</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BAGIAN 3: WEBINARS & SEMINARS ── -->
+  <div class="group-title" style="margin-top:2.5rem">Webinars & Seminars</div>
+  <div class="cert-grid">
+    
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/E-Sertificate-Kick-Off-PGTC-2026.pdf','Webinar Pertamina Goes To Campus')">
+      <img class="cert-thumb" src="images/cert-Pertamina-Goes-To-Campus.jpg" alt="Pertamina Goes To Campus" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Webinar Pertamina Goes To Campus</div>
+        <div class="cert-meta">Mei 2026</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/Sertifikat Webinar ITB-STEI.pdf','Webinar ITB-STEI')">
+      <img class="cert-thumb" src="images/cert-ITB-STEI.jpg" alt="ITB-STEI" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Webinar ITB-STEI</div>
+        <div class="cert-meta">Humanizing Artificial Intelligence: Peta dan Masa Depan Ekosistem Kecerdasan Buatan Indonesia<br>Mei 2025</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+    <div class="cert-card cert-card-has-media" onclick="openLightbox('assets/certificate/EVELYN ANASTASIA GM MUN 8 Webinar Certificate_page-0001.jpg','Webinar Global Millenial Model United Nations 8')">
+      <img class="cert-thumb" src="images/cert-GM-MUN-8.jpg" alt="GM MUN 8" onerror="this.style.display='none'">
+      <div class="cert-body">
+        <div class="cert-name">Webinar Global Millenial Model United Nations 8</div>
+        <div class="cert-meta">Women's Participation in Ending Gender Based Violence<br>Juli 2021</div>
+        <div class="cert-view-hint">↗ Tap to view certificate</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer"><span>My Portfolio</span><span>Evelyn Anastasia &mdash; Universitas Pendidikan Indonesia</span></div>
+</div>
+
+<!-- ═══ BLOG ═══ -->
+<div id="page-blog" class="page">
+  <div class="section-flag">Editorial &mdash; Blog & Articles</div>
+  <div id="blog-list-view">
+    <h2 class="headline">Tulisan dari Meja Redaksi</h2>
+    <p class="deck">Catatan teknis, refleksi belajar, dan pengalaman di lapangan.</p>
+    <div id="blog-grid" class="blog-grid"><div class="loading-line">⟳ Loading articles...</div></div>
+  </div>
+  <div id="blog-detail-view" style="display:none">
+    <button class="blog-back" onclick="closeBlog()">← Back to Articles</button>
+    <img id="bd-hero" class="blog-hero" src="" alt="" style="display:none">
+    <iframe id="bd-video" class="blog-video" src="" frameborder="0" allowfullscreen style="display:none"></iframe>
+    <div class="section-flag" id="bd-cat">Article</div>
+    <h2 class="headline" id="bd-title"></h2>
+    <p class="deck" id="bd-meta"></p>
+    <div class="blog-content" id="bd-content"></div>
+    <div id="bd-gallery" class="media-gallery"></div>
+  </div>
+  <div class="page-footer"><span>My Portfolio</span><span>Evelyn Anastasia &mdash; Universitas Pendidikan Indonesia</span></div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div id="page-contact" class="page">
+  <div class="section-flag">Correspondence &mdash; Contact</div>
+  <h2 class="headline">Mari Berkolaborasi</h2>
+  <p class="deck">Terbuka untuk magang, kolaborasi proyek, dan diskusi teknologi.</p>
+  <div class="contact-grid">
+    <div>
+      <div class="sidebar-card">
+        <div class="sidebar-label">Contact Info</div>
+        <div class="info-row"><span class="info-key">Phone</span><span class="info-val">+62 8231 5517 254</span></div>
+        <div class="info-row"><span class="info-key">Email</span><span class="info-val"><a href="mailto:anastasia20@upi.edu">anastasia20@upi.edu</a></span></div>
+        <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val"><a href="https://www.linkedin.com/in/anstevelynnn/" target="_blank">anstevelynnn</a></span></div>
+        <div class="info-row"><span class="info-key">Location</span><span class="info-val">Bandung, West Java</span></div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-label">Availability</div>
+        <div class="info-row"><span class="info-key">Magang</span><span class="info-val">Terbuka</span></div>
+        <div class="info-row"><span class="info-key">Freelance</span><span class="info-val">Terbuka</span></div>
+        <div class="info-row"><span class="info-key">Kolaborasi</span><span class="info-val">Terbuka</span></div>
+        <div style="margin-top:.75rem"><span class="tag">Remote</span><span class="tag">Hybrid</span><span class="tag">On-site</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-card">
+        <div class="sidebar-label">Send a Message</div>
+        <div class="form-group"><label class="form-label">Full Name</label><input id="c-name" class="form-input" type="text" placeholder="Your name"></div>
+        <div class="form-group"><label class="form-label">Email</label><input id="c-email" class="form-input" type="email" placeholder="email@you.com"></div>
+        <div class="form-group"><label class="form-label">Subject</label><input id="c-subject" class="form-input" type="text" placeholder="Message topic"></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea id="c-message" class="form-textarea" placeholder="Write your message..."></textarea></div>
+        <button class="form-btn" id="c-btn" onclick="sendMsg()">Send Message →</button>
+        <div id="c-status" class="form-status"></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><span>My Portfolio</span><span>Evelyn Anastasia &mdash; Universitas Pendidikan Indonesia</span></div>
+</div>
+
+</div><!-- end content-wrap -->
+
+<!-- LIGHTBOX — support gambar & PDF -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <iframe class="lightbox-pdf" id="lightbox-pdf" src="" style="display:none"></iframe>
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<!-- JS terpisah -->
+<script type="module" src="main.js"></script>
+<script type="module" src="firebase.js"></script>
+<script nomodule src="legacy.js"></script>
+</body>
+</html>

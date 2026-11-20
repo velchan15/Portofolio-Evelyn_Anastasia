@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evelyn Anastasia — Portfolio</title>
+  <meta name="description" content="Evelyn Anastasia — Telecommunication System at Universitas Pendidikan Indonesia">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Background Glow -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- ═══ FLOATING PILL NAVBAR ═══ -->
+  <header class="nav-wrapper">
+    <nav id="main-nav" class="floating-nav">
+      <a href="#about" class="nav-link active" onclick="setActiveNav(this)">About</a>
+      <a href="#skills" class="nav-link" onclick="setActiveNav(this)">Skills</a>
+      <a href="#projects" class="nav-link" onclick="setActiveNav(this)">Projects</a>
+      <a href="#experience" class="nav-link" onclick="setActiveNav(this)">Experience</a>
+      <a href="#org" class="nav-link" onclick="setActiveNav(this)">Organization</a>
+      <a href="#certs" class="nav-link" onclick="setActiveNav(this)">Certificates</a>
+      <a href="#education" class="nav-link" onclick="setActiveNav(this)">Education</a>
+      <a href="#blog" class="nav-link" onclick="setActiveNav(this)">Blog</a>
+      <a href="#contact" class="nav-link" onclick="setActiveNav(this)">Contact</a>
+      <span id="visitor-pill" class="visitor-pill">👁 loading...</span>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ═══ HERO BANNER ═══ -->
+    <section class="hero-card">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="sakura-eyebrow">🌸 Telecommunication System &mdash; UPI</div>
+          <h1 class="hero-title">Hi, I'm <span class="text-gradient">Evelyn Anastasia</span></h1>
+          <div class="code-badge">[ Network Operations, IoT &amp; Data Analytics ]</div>
+          <p class="hero-desc">
+            Engineering the nexus of telecommunication infrastructure and intelligent digital solutions. Focusing on network reliability analysis, real-time IoT systems, and data-driven insights for real-world impact.
+          </p>
+
+          <div class="hero-actions">
+            <a href="assets/CV Evelyn Anastasia.pdf" download="CV_Evelyn_Anastasia.pdf" class="btn-primary">
+              <span>📥 Download CV</span>
+            </a>
+            <button type="button" class="btn-glass" onclick="openLightbox('assets/CV Evelyn Anastasia.pdf', 'Curriculum Vitae — Evelyn Anastasia')">
+              <span>🔍 Preview CV</span>
+            </button>
+          </div>
+
+          <div class="hero-socials">
+            <a href="mailto:anastasia20@upi.edu" class="social-chip">Email</a>
+            <a href="https://www.linkedin.com/in/anstevelynnn/" target="_blank" rel="noreferrer" class="social-chip">LinkedIn</a>
+            <a href="https://www.github.com/velchan15/" target="_blank" rel="noreferrer" class="social-chip">GitHub</a>
+            <a href="https://www.instagram.com/ivurinnn_/" target="_blank" rel="noreferrer" class="social-chip">Instagram</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-glow-ring">
+            <img src="/assets/copy.jpg" alt="Evelyn Anastasia" class="hero-avatar"
+                 onerror="this.style.display='none';document.getElementById('hero-avatar-ph').style.display='flex'">
+            <div id="hero-avatar-ph" class="hero-avatar-placeholder" style="display:none">👩‍💻</div>
+          </div>
+          <div class="floating-pill pill-top">📍 Bandung, West Java</div>
+          <div class="floating-pill pill-bottom">✨ Open to Opportunities</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT ME ═══ -->
+    <section id="about" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 About <span class="text-pink">Me</span> 🌸</h2>
+        <p class="section-subtitle">Bridging telecommunication systems, IoT hardware, and analytical intelligence.</p>
+      </div>
+
+      <div class="about-layout">
+        <!-- Left Column: Animated Pink Wi-Fi + Stats + Gallery -->
+        <div class="about-col">
+          <div class="glass-card sakura-art-card">
+            <!-- Decorative SVG Pink Neon Wi-Fi Signal (Animated) -->
+            <svg viewBox="0 0 360 220" class="sakura-fan-svg" xmlns="http://www.w3.org/2000/svg">
+              <style>
+                @keyframes wifiPulseWave {
+                  0%, 100% { opacity: 0.2; }
+                  35%, 65% { opacity: 1; }
+                }
+                @keyframes wifiTransmitter {
+                  0%, 100% { transform: scale(1); opacity: 0.85; }
+                  40% { transform: scale(1.14); opacity: 1; }
+                }
+                .wifi-core {
+                  transform-origin: 180px 168px;
+                  animation: wifiTransmitter 2.4s ease-in-out infinite;
+                }
+                .wifi-arc-1 {
+                  animation: wifiPulseWave 2.4s ease-in-out infinite 0.25s;
+                }
+                .wifi-arc-2 {
+                  animation: wifiPulseWave 2.4s ease-in-out infinite 0.6s;
+                }
+                .wifi-arc-3 {
+                  animation: wifiPulseWave 2.4s ease-in-out infinite 0.95s;
+                }
+              </style>
+
+              <defs>
+                <radialGradient id="wifiGlow" cx="50%" cy="60%" r="55%">
+                  <stop offset="0%" stop-color="#ff4d94" stop-opacity="0.45"/>
+                  <stop offset="60%" stop-color="#9d174d" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#131629" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="wifiArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ff85b3"/>
+                  <stop offset="50%" stop-color="#ff4d94"/>
+                  <stop offset="100%" stop-color="#ffd1e3"/>
+                </linearGradient>
+                <filter id="wifiNeon" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Ambient Pink Glow -->
+              <circle cx="180" cy="128" r="108" fill="url(#wifiGlow)"/>
+
+              <!-- Subtle Orbit Ring -->
+              <circle cx="180" cy="168" r="132" fill="none" stroke="#ff4d94" stroke-width="0.9" stroke-dasharray="3 6" opacity="0.25"/>
+
+              <!-- 3 Glowing Wi-Fi Signal Waves (Sequential Animation) -->
+              <g fill="none" stroke="url(#wifiArcGrad)" stroke-linecap="round" filter="url(#wifiNeon)">
+                <path class="wifi-arc-3" d="M 105 93 A 106 106 0 0 1 255 93" stroke-width="11"/>
+                <path class="wifi-arc-2" d="M 129 117 A 72 72 0 0 1 231 117" stroke-width="11"/>
+                <path class="wifi-arc-1" d="M 153 141 A 38 38 0 0 1 207 141" stroke-width="11"/>
+              </g>
+
+              <!-- Central Transmitter Dot -->
+              <g class="wifi-core" filter="url(#wifiNeon)">
+                <circle cx="180" cy="168" r="15" fill="#ff4d94" opacity="0.28"/>
+                <circle cx="180" cy="168" r="9.5" fill="#ff4d94" stroke="#ffd1e3" stroke-width="2"/>
+              </g>
+
+              <!-- Floating Sakura & Signal Sparkles -->
+              <ellipse cx="92" cy="76" rx="5.5" ry="2.8" transform="rotate(-28 92 76)" fill="#ff85b3" opacity="0.75"/>
+              <ellipse cx="268" cy="76" rx="5.5" ry="2.8" transform="rotate(28 268 76)" fill="#ff85b3" opacity="0.75"/>
+              <circle cx="118" cy="152" r="2.5" fill="#ffd1e3" opacity="0.65"/>
+              <circle cx="242" cy="152" r="2.5" fill="#ffd1e3" opacity="0.65"/>
+            </svg>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-num">5</span>
+                <span class="stat-label">Internships</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">20+</span>
+                <span class="stat-label">Certificates</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">8+</span>
+                <span class="stat-label">Projects</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">2023</span>
+                <span class="stat-label">UPI Cohort</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Highlights Carousel -->
+          <div class="glass-card flex-fill-card">
+            <div class="card-kicker">Field &amp; Campus Highlights</div>
+            <div class="carousel-container">
+              <div class="carousel-wrapper" id="about-carousel">
+                <div class="carousel-item"><img src="assets/about/gardutblg.jpg" alt="Gardu TBIG"></div>
+                <div class="carousel-item"><img src="assets/about/kerja.jpg" alt="PLN Internship"></div>
+                <div class="carousel-item"><img src="assets/about/mentoring-guru.jpg" alt="Mentoring Guru"></div>
+                <div class="carousel-item"><img src="assets/about/gardu-upi.jpg" alt="Gardu UPI"></div>
+                <div class="carousel-item"><img src="assets/about/praktikum1.jpg" alt="Praktikum 1"></div>
+                <div class="carousel-item"><img src="assets/about/kerja2.jpg" alt="PLN Field"></div>
+                <div class="carousel-item"><img src="assets/about/dispatcher.jpg" alt="Dispatcher"></div>
+                <div class="carousel-item"><img src="assets/about/praktikum2.jpg" alt="Praktikum 2"></div>
+                <div class="carousel-item"><img src="assets/about/mentoring-smk.jpg" alt="Mentoring Siswa"></div>
+              </div>
+              <button type="button" class="carousel-control-prev" onclick="moveSlide(-1)">❮</button>
+              <button type="button" class="carousel-control-next" onclick="moveSlide(1)">❯</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Bio + Equal Info Cards + Soft Skills -->
+        <div class="about-col">
+          <div class="glass-card">
+            <div class="card-kicker">Who I Am</div>
+            <p class="body-text">
+              Hello, I'm <strong>Evelyn Anastasia</strong>. I build at the intersection of network integration, programming, IoT, machine learning, and data analytics. As a <strong>Telecommunication System</strong> undergraduate student at Universitas Pendidikan Indonesia (UPI), my experience spans implementing IoT-based environmental monitoring, developing automated web synthetic monitoring systems, and optimizing 20kV distribution network reliability through data analysis during my internship at <strong>PT PLN (Persero) UP3 Bandung</strong>.
+            </p>
+            <p class="body-text" style="margin-top: 0.85rem;">
+              Technology is more than just writing code; I focus on transforming complex data into actionable insights and actively contribute to mentoring the next generation of tech enthusiasts.
+            </p>
+          </div>
+
+          <div class="info-cards-grid">
+            <div class="glass-card accent-left-pink equal-box">
+              <div>
+                <div class="card-kicker">Academic Profile</div>
+                <div class="mini-row"><span>University</span><strong>Indonesia University of Education</strong></div>
+                <div class="mini-row"><span>Program</span><strong>Telecommunication System</strong></div>
+                <div class="mini-row"><span>Location</span><strong>Bandung, West Java</strong></div>
+                <div class="mini-row"><span>Class of</span><strong>2023</strong></div>
+              </div>
+            </div>
+
+            <div class="glass-card accent-left-pink equal-box">
+              <div class="card-kicker">Curriculum Vitae</div>
+              <div class="cv-mini-wrap">
+                <img src="assets/cv_preview.png" alt="CV Preview" class="cv-mini-thumb"
+                     onerror="this.style.display='none'">
+                <div class="cv-mini-actions">
+                  <button type="button" class="btn-sm-pink" onclick="openLightbox('assets/CV Evelyn Anastasia.pdf', 'Curriculum Vitae — Evelyn Anastasia')">🔍 Preview PDF</button>
+                  <a href="assets/CV Evelyn Anastasia.pdf" download="CV_Evelyn_Anastasia.pdf" class="btn-sm-outline">📥 Download CV</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card flex-fill-card">
+            <div class="card-kicker">Soft Skills &amp; Core Strengths</div>
+            <div class="tag-cloud">
+              <span class="pill-tag">Analytical Thinking</span>
+              <span class="pill-tag">Problem Solving</span>
+              <span class="pill-tag">Technical Mentorship</span>
+              <span class="pill-tag">Cross-functional Collaboration</span>
+              <span class="pill-tag">Adaptability &amp; Continuous Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SKILLS ═══ -->
+    <section id="skills" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 Technical <span class="text-pink">Skills</span> 🌸</h2>
+        <p class="section-subtitle">From predictive algorithms and backend systems to telecommunication signals.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="glass-card skill-card">
+          <div>
+            <div class="card-kicker">Data Science &amp; Intelligence</div>
+            <div class="skill-row"><div class="skill-top"><span>Machine Learning &amp; Predictive Analytics</span><span>87%</span></div><div class="skill-track"><div class="skill-fill" style="width:87%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Natural Language Processing (NLP)</span><span>85%</span></div><div class="skill-track"><div class="skill-fill" style="width:85%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Sentiment Analysis (Matplotlib &amp; Pandas)</span><span>87%</span></div><div class="skill-track"><div class="skill-fill" style="width:87%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>R Language &amp; Data Science Foundations</span><span>80%</span></div><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Web Scraping &amp; Headless Browser Automation</span><span>92%</span></div><div class="skill-track"><div class="skill-fill" style="width:92%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Generative AI &amp; Deep Learning (PyTorch)</span><span>85%</span></div><div class="skill-track"><div class="skill-fill" style="width:85%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="glass-card skill-card">
+          <div>
+            <div class="card-kicker">Software Systems &amp; Databases</div>
+            <div class="skill-row"><div class="skill-top"><span>Laravel &amp; PHP Backend</span><span>95%</span></div><div class="skill-track"><div class="skill-fill" style="width:95%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Node.js, Express &amp; Baileys Integration</span><span>92%</span></div><div class="skill-track"><div class="skill-fill" style="width:92%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Python &amp; Automation Scripting</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Playwright &amp; Puppeteer Synthetic Testing</span><span>91%</span></div><div class="skill-track"><div class="skill-fill" style="width:91%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>PostgreSQL, MySQL &amp; Firebase</span><span>89%</span></div><div class="skill-track"><div class="skill-fill" style="width:89%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="glass-card skill-card">
+          <div>
+            <div class="card-kicker">Telecommunication &amp; IoT Engineering</div>
+            <div class="skill-row"><div class="skill-top"><span>Network Operations &amp; Reliability</span><span>95%</span></div><div class="skill-track"><div class="skill-fill" style="width:95%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>IoT Systems (ESP32 &amp; Arduino IDE)</span><span>96%</span></div><div class="skill-track"><div class="skill-fill" style="width:96%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Fiber Optics (Terminasi ODP/VFL)</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>Electrical Maintenance &amp; SCADA</span><span>87%</span></div><div class="skill-track"><div class="skill-fill" style="width:87%"></div></div></div>
+            <div class="skill-row"><div class="skill-top"><span>PCB Design (Proteus) &amp; Network Security</span><span>86%</span></div><div class="skill-track"><div class="skill-fill" style="width:86%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top: 1.25rem;">
+        <div class="card-kicker">Tools, Cloud &amp; Analytics Ecosystem</div>
+        <div class="tag-cloud">
+          <span class="pill-tag">Looker Studio</span>
+          <span class="pill-tag">Advanced Excel</span>
+          <span class="pill-tag">Power Query</span>
+          <span class="pill-tag">Playwright</span>
+          <span class="pill-tag">Puppeteer</span>
+          <span class="pill-tag">PyTorch</span>
+          <span class="pill-tag">MATLAB</span>
+          <span class="pill-tag">Google Cloud</span>
+          <span class="pill-tag">Firebase Hosting</span>
+          <span class="pill-tag">Railway</span>
+          <span class="pill-tag">Git / GitHub</span>
+          <span class="pill-tag">PostgreSQL</span>
+          <span class="pill-tag">Selenium</span>
+          <span class="pill-tag">Proteus</span>
+          <span class="pill-tag">Fritzing</span>
+          <span class="pill-tag">Wokwi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PROJECTS ═══ -->
+    <section id="projects" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 Featured <span class="text-pink">Projects</span> 🌸</h2>
+        <p class="section-subtitle">Engineering and analytical solutions built across internships and academic research.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Diskominfo Jabar -->
+        <article class="glass-card project-card">
+          <div class="project-top">
+            <div class="card-meta-top">
+              <span class="date-badge">Agu – Des 2026</span>
+              <span class="score-badge">Diskominfo Jabar</span>
+            </div>
+            <h3 class="card-title">End-to-End Synthetic Monitoring &amp; WhatsApp Alerting System</h3>
+            <div class="card-org">Bidang APTIKA — Dinas Komunikasi dan Informatika Provinsi Jawa Barat</div>
+            <p class="body-text">
+              Sistem pemantauan otomatis berbasis dual headless browser (Playwright &amp; Puppeteer) untuk menguji ketersediaan serta waktu respons layanan web pemerintah daerah, dilengkapi peringatan otomatis via WhatsApp Baileys, dashboard APTIKA Tools, dan modul aset SMKI.
+            </p>
+            <div class="tag-cloud">
+              <span class="pill-tag">Playwright</span>
+              <span class="pill-tag">Puppeteer</span>
+              <span class="pill-tag">Node.js</span>
+              <span class="pill-tag">Baileys</span>
+              <span class="pill-tag">Railway</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: FlyRank AI -->
+        <article class="glass-card project-card">
+          <div class="project-top">
+            <div class="card-meta-top">
+              <span class="date-badge">Jul – Sep 2026</span>
+              <span class="score-badge">FlyRank AI</span>
+            </div>
+            <h3 class="card-title">Automated Predictive Analytics &amp; ML Data Pipeline</h3>
+            <div class="card-org">FlyRank AI — Chicago, USA (Remote)</div>
+            <p class="body-text">
+              Pengembangan pipeline pemrosesan fitur dan pemodelan pembelajaran mesin menggunakan Python dan PyTorch untuk klasifikasi performa konten serta evaluasi metrik prediksi secara otomatis.
+            </p>
+            <div class="tag-cloud">
+              <span class="pill-tag">Python</span>
+              <span class="pill-tag">PyTorch</span>
+              <span class="pill-tag">Scikit-Learn</span>
+              <span class="pill-tag">Data Preprocessing</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: PLN UP3 Bandung -->
+        <article class="glass-card project-card">
+          <div class="project-top">
+            <div class="card-meta-top">
+              <span class="date-badge">Feb – Mar 2026</span>
+              <span class="score-badge">Score: 90.9</span>
+            </div>
+            <h3 class="card-title">Dashboard Monitoring &amp; Analisis Data Gangguan 2023–2025</h3>
+            <div class="card-org">PT PLN (Persero) UP3 Bandung</div>
+            <p class="body-text">
+              Sistem monitoring interaktif keandalan jaringan distribusi 20kV di 14 wilayah kerja UP3 Bandung. Mengolah 3.500+ segmen kabel untuk memetakan tren gangguan dan kondisi kabel (dominasi XLPE 88.3%) bagi tim Dispatcher.
+            </p>
+            <div class="tag-cloud">
+              <span class="pill-tag">Big Data Analytics</span>
+              <span class="pill-tag">Looker Studio</span>
+              <span class="pill-tag">Power Query</span>
+              <span class="pill-tag">Excel</span>
+            </div>
+          </div>
+
+          <div class="project-bottom">
+            <div class="media-row">
+              <img class="media-thumb-card" src="assets/projects/dashboard-monitoring-pln/home-dashboard.png" alt="Dashboard PLN"
+                   onclick="openLightbox(this.src, 'Dashboard Monitoring Data Gangguan 2023-2025')" onerror="this.style.display='none'">
+              <video class="media-thumb-card" controls muted playsinline poster="assets/projects/dashboard-monitoring-pln/home-dashboard.png">
+                <source src="assets/experience/Monitoring Data Gangguan 2023-2025.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="card-actions">
+              <a class="btn-sm-outline" href="assets/projects/dashboard-monitoring-pln/DATA GANGGUAN 2023-2025.xlsx" target="_blank" rel="noreferrer">📊 Excel Data</a>
+              <button type="button" class="btn-sm-pink" onclick="openLightbox('assets/projects/dashboard-monitoring-pln/MONITORING_DATA_GANGGUAN_2023-2025.pdf', 'Monitoring Data Gangguan 2023-2025')">📄 View Report</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Sentiment Analysis -->
+        <article class="glass-card project-card">
+          <div class="project-top">
+            <div class="card-meta-top">
+              <span class="date-badge">Nov – Des 2025</span>
+              <span class="score-badge">Grade: A</span>
+            </div>
+            <h3 class="card-title">Lexicon-Based Sentiment Analysis on YouTube Comments</h3>
+            <div class="card-org">Praktikum Sistem Telekomunikasi III — UPI</div>
+            <p class="body-text">
+              Analisis sentimen komprehensif pada komentar video YouTube bertema teknologi dan lingkungan menggunakan pipeline scraping otomatis dan pemrosesan bahasa alami.
+            </p>
+            <div class="tag-cloud">
+              <span class="pill-tag">Web Scraping</span>
+              <span class="pill-tag">Python</span>
+              <span class="pill-tag">Pandas</span>
+              <span class="pill-tag">NLP</span>
+              <span class="pill-tag">Matplotlib</span>
+            </div>
+          </div>
+
+          <div class="project-bottom">
+            <div class="media-row">
+              <img class="media-thumb-card" src="assets/projects/sentimen-lexicon/hasildata.jpg" alt="Hasil Data Sentimen"
+                   onclick="openLightbox(this.src, 'Lexicon-Based Sentiment Analysis')" onerror="this.style.display='none'">
+            </div>
+            <div class="card-actions">
+              <a class="btn-sm-outline" href="assets/projects/sentimen-lexicon/2312101_EVELEYN_ANASTASIA_Tugas_Scraping_Data_Komentar_di_Youtube.ipynb" download>📓 Download Notebook</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: PureStream IoT -->
+        <article class="glass-card project-card">
+          <div class="project-top">
+            <div class="card-meta-top">
+              <span class="date-badge">Okt – Des 2025</span>
+              <span class="score-badge">Grade: A-</span>
+            </div>
+            <h3 class="card-title">PureStream IoT — Pemantauan Kualitas Air Real-Time</h3>
+            <div class="card-org">Internet of Things — UPI</div>
+            <p class="body-text">
+              Sistem pemantauan kualitas air real-time berbasis ESP32 dengan integrasi sensor suhu DS18B20, pH-4502C, dan turbidity yang terhubung ke cloud dashboard Blynk IoT dengan peringatan otomatis.
+            </p>
+            <div class="tag-cloud">
+              <span class="pill-tag">ESP32</span>
+              <span class="pill-tag">C++</span>
+              <span class="pill-tag">Arduino IDE</span>
+              <span class="pill-tag">Blynk IoT</span>
+            </div>
+          </div>
+
+          <div class="project-bottom">
+            <div class="media-row">
+              <img class="media-thumb-card" src="assets/projects/purestream-iot/Skematik.jpg" alt="Skematik PureStream"
+                   onclick="openLightbox(this.src, 'Skematik PureStream IoT')" onerror="this.style.display='none'">
+              <img class="media-thumb-card" src="assets/projects/purestream-iot/InShot_20260122_082125944.jpg" alt="Rangkaian PureStream"
+                   onclick="openLightbox(this.src, 'Rangkaian Hardware PureStream IoT')" onerror="this.style.display='none'">
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: Bahterra -->
+        <article class="glass-card project-card">
+          <div class="project-top">
+            <div class="card-meta-top">
+              <span class="date-badge">Des 2024</span>
+              <span class="score-badge">Grade: A-</span>
+            </div>
+            <h3 class="card-title">Website Bahterra — Platform Administrasi Kelas</h3>
+            <div class="card-org">Algoritma dan Pemrograman — UPI</div>
+            <p class="body-text">
+              Platform administrasi dan pusat informasi kelas berbasis server Node.js, template engine EJS, dan basis data PostgreSQL.
+            </p>
+            <div class="tag-cloud">
+              <span class="pill-tag">Node.js</span>
+              <span class="pill-tag">EJS</span>
+              <span class="pill-tag">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="project-bottom">
+            <div class="media-row">
+              <img class="media-thumb-card" src="assets/projects/bahtera-web/home.png" alt="Website Bahterra"
+                   onclick="openLightbox(this.src, 'Platform Bahterra')" onerror="this.style.display='none'">
+              <img class="media-thumb-card" src="assets/projects/bahtera-web/login.png" alt="Login Bahterra"
+                   onclick="openLightbox(this.src, 'Autentikasi Bahterra')" onerror="this.style.display='none'">
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 7: Air Safe House -->
+        <article class="glass-card project-card">
+          <div class="project-top">
+            <div class="card-meta-top">
+              <span class="date-badge">Des 2024</span>
+              <span class="score-badge">Grade: A</span>
+            </div>
+            <h3 class="card-title">Air Safe House — Sistem Pendeteksi Kebocoran Gas</h3>
+            <div class="card-org">Microprocessor — UPI</div>
+            <p class="body-text">
+              Perancangan sistem dan purwarupa perangkat keras pendeteksi kebocoran gas berbasis Arduino dan sensor MQ-135 dengan indikator LCD serta alarm suara otomatis.
+            </p>
+            <div class="tag-cloud">
+              <span class="pill-tag">Arduino</span>
+              <span class="pill-tag">MQ-135</span>
+              <span class="pill-tag">Wokwi</span>
+              <span class="pill-tag">Hardware Prototype</span>
+            </div>
+          </div>
+
+          <div class="project-bottom">
+            <div class="media-row">
+              <video class="media-thumb-card" controls muted playsinline>
+                <source src="assets/projects/airsafe-house/airsafehouse.mp4" type="video/mp4">
+              </video>
+              <video class="media-thumb-card" controls muted playsinline>
+                <source src="assets/projects/airsafe-house/rangkaian.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 8: Pendataan SPP -->
+        <article class="glass-card project-card">
+          <div class="project-top">
+            <div class="card-meta-top">
+              <span class="date-badge">2022</span>
+              <span class="score-badge">Score: 88.5</span>
+            </div>
+            <h3 class="card-title">Sistem Pendataan SPP Sekolah</h3>
+            <div class="card-org">SMK Gracia Bandung</div>
+            <p class="body-text">
+              Aplikasi pengelolaan dan pencatatan administrasi sumbangan pembinaan pendidikan (SPP) sekolah berbasis Laravel dan MySQL.
+            </p>
+            <div class="tag-cloud">
+              <span class="pill-tag">Laravel</span>
+              <span class="pill-tag">PHP</span>
+              <span class="pill-tag">MySQL</span>
+              <span class="pill-tag">Bootstrap</span>
+            </div>
+          </div>
+
+          <div class="project-bottom">
+            <div class="media-row">
+              <img class="media-thumb-card" src="assets/projects/pendataan-spp/Website Pendataan SPP_page-0001.jpg" alt="Sistem SPP"
+                   onclick="openLightbox(this.src, 'Sistem Pendataan SPP')" onerror="this.style.display='none'">
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ EXPERIENCE ═══ -->
+    <section id="experience" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 Work <span class="text-pink">Experience</span> 🌸</h2>
+        <p class="section-subtitle">Hands-on industry experience across systems engineering, machine learning, and network operations.</p>
+      </div>
+
+      <div class="timeline-vertical">
+        <!-- 1. Diskominfo Jawa Barat -->
+        <div class="timeline-card glass-card">
+          <div class="timeline-dot"></div>
+          <div class="date-badge">Agustus – Desember 2026</div>
+          <h3 class="card-title">Software &amp; Systems Engineering Intern</h3>
+          <div class="card-org">Dinas Komunikasi dan Informatika Provinsi Jawa Barat (Bidang APTIKA) &bull; Bandung</div>
+          <ul class="clean-list">
+            <li>Mengembangkan <strong>End-to-End Synthetic Monitoring System</strong> berbasis <em>dual headless browser</em> (Playwright &amp; Puppeteer) untuk memantau ketersediaan dan performa aplikasi web pemerintah daerah secara otomatis.</li>
+            <li>Membangun sistem notifikasi peringatan gangguan real-time terintegrasi WhatsApp menggunakan Baileys serta deployment cloud pada Railway.</li>
+            <li>Mengembangkan fitur dashboard operasional <strong>APTIKA Tools</strong> dan modul manajemen aset keamanan informasi (SMKI).</li>
+          </ul>
+          <div class="tag-cloud">
+            <span class="pill-tag">Node.js</span>
+            <span class="pill-tag">Playwright</span>
+            <span class="pill-tag">Puppeteer</span>
+            <span class="pill-tag">WhatsApp Baileys</span>
+            <span class="pill-tag">Railway</span>
+          </div>
+        </div>
+
+        <!-- 2. FlyRank AI -->
+        <div class="timeline-card glass-card">
+          <div class="timeline-dot"></div>
+          <div class="date-badge">Juli – September 2026</div>
+          <h3 class="card-title">Machine Learning Engineering Intern</h3>
+          <div class="card-org">FlyRank AI &bull; Chicago, Illinois, USA</div>
+          <ul class="clean-list">
+            <li>Merancang dan melatih pipeline pemrosesan data serta model prediktif untuk optimasi konten dan analitik otomatis.</li>
+            <li>Melakukan eksperimen evaluasi model dan pemrosesan data berskala besar menggunakan ekosistem Python dan PyTorch.</li>
+          </ul>
+          <div class="tag-cloud">
+            <span class="pill-tag">Python</span>
+            <span class="pill-tag">PyTorch</span>
+            <span class="pill-tag">Machine Learning</span>
+            <span class="pill-tag">Data Pipeline</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-sm-pink" onclick="openLightbox('assets/certificate/FlyRank_Internship.pdf', 'Certificate of Completion — FlyRank AI')">↗ View Certificate</button>
+          </div>
+        </div>
+
+        <!-- 3. PT PLN (Persero) UP3 Bandung -->
+        <div class="timeline-card glass-card">
+          <div class="timeline-dot"></div>
+          <div class="date-badge">Januari – Mei 2026</div>
+          <h3 class="card-title">Network Operations &amp; Maintenance Intern</h3>
+          <div class="card-org">PT PLN (Persero) UP3 Bandung</div>
+          <ul class="clean-list">
+            <li>Menganalisis keandalan jaringan distribusi 20kV di 14 wilayah kerja melalui sinkronisasi Big Data histori gangguan 2023–2025.</li>
+            <li>Memetakan degradasi 3.500+ segmen kabel SKTM melalui metode Segment Profiling dan membangun dashboard interaktif Looker Studio.</li>
+            <li>Melakukan pemantauan sistem SCADA serta lokalisasi titik gangguan kabel bawah tanah di lapangan menggunakan perangkat Teleflex SX.</li>
+          </ul>
+          <div class="tag-cloud">
+            <span class="pill-tag">Looker Studio</span>
+            <span class="pill-tag">SCADA</span>
+            <span class="pill-tag">Teleflex SX</span>
+            <span class="pill-tag">Power Query</span>
+            <span class="pill-tag">Excel Advanced</span>
+          </div>
+        </div>
+
+        <!-- 4. Gracia Tech -->
+        <div class="timeline-card glass-card">
+          <div class="timeline-dot"></div>
+          <div class="date-badge">Januari – April 2022</div>
+          <h3 class="card-title">Web Development Intern &amp; Technical Tutor</h3>
+          <div class="card-org">Gracia Tech &bull; Bandung</div>
+          <ul class="clean-list">
+            <li>Merancang dan membangun aplikasi administrasi basis data sekolah menggunakan Laravel &amp; MySQL.</li>
+            <li>Menjadi tutor teknis pengembangan sistem web dan pelatihan produktivitas Microsoft Office.</li>
+          </ul>
+          <div class="card-actions">
+            <button type="button" class="btn-sm-pink" onclick="openLightbox('assets/certificate/Sertifikat Uji Kompetensi Web Development.pdf', 'Sertifikat Uji Kompetensi — Gracia Tech')">↗ View Certificate</button>
+          </div>
+        </div>
+
+        <!-- 5. Cyberlabs -->
+        <div class="timeline-card glass-card">
+          <div class="timeline-dot"></div>
+          <div class="date-badge">Agustus – November 2021</div>
+          <h3 class="card-title">Web Development Intern</h3>
+          <div class="card-org">Cyberlabs &bull; Bandung</div>
+          <p class="body-text">Mengembangkan modul aplikasi web berbasis framework Laravel serta pengelolaan skema database MySQL.</p>
+          <div class="tag-cloud">
+            <span class="pill-tag">Laravel</span>
+            <span class="pill-tag">PHP</span>
+            <span class="pill-tag">MySQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ORGANIZATION & VOLUNTEER ═══ -->
+    <section id="org" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 Organization &amp; <span class="text-pink">Community</span> 🌸</h2>
+        <p class="section-subtitle">Tap any role or event card to inspect its official certificate.</p>
+      </div>
+
+      <div class="two-col-equal">
+        <div class="flex-col">
+          <div class="group-heading">Student Organizations</div>
+          <div class="stack-list balanced-stack">
+            <div class="glass-card clickable-card org-card" onclick="openLightbox('assets/certificate/Sertifikat BEM REMA 2025 - Evelyn Anastasia.pdf', 'Staff Kementerian Sekretaris Kabinet — BEM REMA UPI')">
+              <div>
+                <div class="date-badge">Aug 2025 – Jan 2026</div>
+                <h3 class="card-title">Staff Kementerian Sekretaris Kabinet Keditjenan Administrasi</h3>
+                <div class="card-org">BEM REMA UPI Bandung</div>
+                <p class="body-text">Administrasi Kementerian Luar Negeri: proposal, surat-menyurat, dan notulensi rapat.</p>
+              </div>
+              <span class="tap-hint">↗ Tap to view certificate</span>
+            </div>
+
+            <div class="glass-card clickable-card org-card" onclick="openLightbox('assets/certificate/Sertifikat BEM REMA 2024 - Evelyn Anastasia.pdf', 'Staff Kementerian Sekretaris Kabinet — BEM REMA UPI')">
+              <div>
+                <div class="date-badge">Aug – Des 2024</div>
+                <h3 class="card-title">Staff Kementerian Sekretaris Kabinet Keditjenan Administrasi</h3>
+                <div class="card-org">BEM REMA UPI Bandung</div>
+                <p class="body-text">Administrasi Kementerian Keuangan: proposal, surat-menyurat, dan notulensi rapat.</p>
+              </div>
+              <span class="tap-hint">↗ Tap to view certificate</span>
+            </div>
+
+            <div class="glass-card clickable-card org-card" onclick="openLightbox('assets/certificate/Sertifikat HIMA Siskom - Evelyn Anastasia.pdf', 'Staff Departemen Luar Negeri — HIMA Sistem Komunikasi')">
+              <div>
+                <div class="date-badge">Feb – Des 2024</div>
+                <h3 class="card-title">Staff Departemen Luar Negeri (Sekretaris LUGRI)</h3>
+                <div class="card-org">HIMA Sistem Komunikasi — UPI Purwakarta</div>
+                <p class="body-text">Penanggung jawab program kerja Kajian Politik Sistem Telekomunikasi.</p>
+              </div>
+              <span class="tap-hint">↗ Tap to view certificate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-col">
+          <div class="group-heading">Events &amp; Volunteering</div>
+          <div class="stack-list balanced-stack">
+            <div class="glass-card clickable-card org-card" onclick="openLightbox('assets/certificate/Sertifikat Mentor - PKM Workshop Dasar Implementasi Praktik Lintas Bidang Informatika bagi Siswa SMA YWKA Bandung.pdf', 'Workshop Coding & AI — Mentor')">
+              <div>
+                <div class="date-badge">2025 &bull; Mentor</div>
+                <h3 class="card-title">Workshop Coding &amp; AI — Siswa Kelas XI SMA YWKA Bandung</h3>
+              </div>
+              <span class="tap-hint">↗ Tap to view certificate</span>
+            </div>
+
+            <div class="glass-card clickable-card org-card" onclick="openLightbox('assets/certificate/sertifikat-pemateri-pasawahan.pdf', 'Literasi Digital Guru SD Pasawahan Kidul')">
+              <div>
+                <div class="date-badge">2025 &bull; Pemateri</div>
+                <h3 class="card-title">Literasi Digital &amp; AI Guru SD Negeri Pasawahan Kidul</h3>
+              </div>
+              <span class="tap-hint">↗ Tap to view certificate</span>
+            </div>
+
+            <div class="glass-card clickable-card org-card" onclick="openLightbox('assets/certificate/Sertifikat SIMPATI - Evelyn Anastasia.pdf', 'SIMPATI 2025')">
+              <div>
+                <div class="date-badge">2025 &bull; Staf Publikasi &amp; Dokumentasi</div>
+                <h3 class="card-title">SIMPATI 2025 (SISTEL Mengunjungi Panti)</h3>
+              </div>
+              <span class="tap-hint">↗ Tap to view certificate</span>
+            </div>
+
+            <div class="glass-card clickable-card org-card" onclick="openLightbox('assets/certificate/sertifikat-metasisko-2024.pdf', 'METASISKO 2024')">
+              <div>
+                <div class="date-badge">2024 &bull; Staf Dokumentasi &amp; Content Creator</div>
+                <h3 class="card-title">METASISKO 2024</h3>
+              </div>
+              <span class="tap-hint">↗ Tap to view certificate</span>
+            </div>
+
+            <div class="glass-card clickable-card org-card" onclick="openLightbox('assets/certificate/Sertifikat Masihan Indonesia - Evelyn Anastasia.pdf', 'Masihan Indonesia Bandung 2024')">
+              <div>
+                <div class="date-badge">2024 &bull; Relawan</div>
+                <h3 class="card-title">Masihan Indonesia Bandung 2024</h3>
+              </div>
+              <span class="tap-hint">↗ Tap to view certificate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CERTIFICATES ═══ -->
+    <section id="certs" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 <span class="text-pink">Certificates</span> 🌸</h2>
+        <p class="section-subtitle">Verified technical credentials, language proficiency, and seminar participations.</p>
+      </div>
+
+      <!-- 1. IT & Development -->
+      <div class="group-heading">IT &amp; Development Certifications</div>
+      <div class="cert-cards-grid">
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/Overview_of_AI.png','Overview of AI — Huawei ICT Academy')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🤖</span><span class="year-pill">Nov 2026</span></div>
+            <h3 class="cert-heading">Overview of AI</h3>
+            <div class="cert-issuer">Huawei ICT Academy &bull; ID: ICT20261113113685</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/Overview_of_IoT_Technologies.png','Overview of IoT Technologies — Huawei ICT Academy')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">📡</span><span class="year-pill">Nov 2026</span></div>
+            <h3 class="cert-heading">Overview of IoT Technologies</h3>
+            <div class="cert-issuer">Huawei ICT Academy &bull; ID: ICT2026110900003</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/HCIA-IoT_V3.0_Course.png','HCIA-IoT V3.0 Course — Huawei ICT Academy')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🔌</span><span class="year-pill">May 2026</span></div>
+            <h3 class="cert-heading">HCIA-IoT V3.0 Course</h3>
+            <div class="cert-issuer">Huawei ICT Academy &bull; ID: EBG20260518000482</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/E-Certificate-TBIG-Connect-2026-Evelyn Anastasia.pdf','Pelatihan Teknis & Manajemen Infrastruktur Telekomunikasi — TBIG Connect 2026')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🗼</span><span class="year-pill">Oct 2026</span></div>
+            <h3 class="cert-heading">Pelatihan Teknis &amp; Manajemen Infrastruktur Telekomunikasi</h3>
+            <div class="cert-issuer">PT Tower Bersama Infrastructure Tbk &bull; No: 294/TBG-TBI-HO/CSR/05/X/2026</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/Certificate-Data_Science.pdf','Introduction to Data Science — Cisco Networking Academy')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">📊</span><span class="year-pill">Aug 2026</span></div>
+            <h3 class="cert-heading">Introduction to Data Science</h3>
+            <div class="cert-issuer">Cisco Networking Academy (BPPTIK) &bull; ID: ba614848-5d22-42dd-a149-cf81883045b7</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/certificate-Introduction to Data Science with R -DQLABBGINRWLPUEQ.pdf','Introduction to Data Science with R')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🎓</span><span class="year-pill">May 2026</span></div>
+            <h3 class="cert-heading">Introduction to Data Science with R</h3>
+            <div class="cert-issuer">DQLab &bull; ID: DQLABBGINRWLPUEQ</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/certificate-R-DQLABAI002OFFPNU.pdf','Guide to Learn R With AI at DQLab')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🎓</span><span class="year-pill">May 2026</span></div>
+            <h3 class="cert-heading">Guide to Learn R With AI at DQLab</h3>
+            <div class="cert-issuer">DQLab &bull; ID: DQLABAI002OFFPNU</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/DICODING-Spec-Driven Development dengan Kirosertifikat_course_929_1518360_240426135931.pdf','Spec-Driven Development dengan Kiro')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">💻</span><span class="year-pill">Apr 2026</span></div>
+            <h3 class="cert-heading">Spec-Driven Development dengan Kiro</h3>
+            <div class="cert-issuer">Dicoding Indonesia &bull; ID: 07Z674N7JPQR</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/DICODING-Python_sertifikat_course_86_1518360_220426153458.pdf','Memulai Pemrograman dengan Python')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🐍</span><span class="year-pill">Apr 2026</span></div>
+            <h3 class="cert-heading">Memulai Pemrograman dengan Python</h3>
+            <div class="cert-issuer">Dicoding Indonesia &bull; ID: QLZ99VG57Z5D</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/DICODING-Belajar Dasar AI_sertifikat_course_653_1518360_210426122703.pdf','Belajar Dasar AI')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🤖</span><span class="year-pill">Apr 2026</span></div>
+            <h3 class="cert-heading">Belajar Dasar AI</h3>
+            <div class="cert-issuer">Dicoding Indonesia &bull; ID: RVZK0E06OZD5</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/DICODING-DICODING-Belajar Penggunaan Generative AI_sertifikat_course_867_1518360_210426083218.pdf','Belajar Penggunaan Generative AI')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">✨</span><span class="year-pill">Apr 2026</span></div>
+            <h3 class="cert-heading">Belajar Penggunaan Generative AI</h3>
+            <div class="cert-issuer">Dicoding Indonesia &bull; ID: 1RXYW2QJQZVM</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/DICODING-AI Praktis untuk Produktivitas_Certificate_Course_862_1518360_200426104603.pdf','AI Praktis untuk Produktivitas')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">⚡</span><span class="year-pill">Apr 2026</span></div>
+            <h3 class="cert-heading">AI Praktis untuk Produktivitas</h3>
+            <div class="cert-issuer">Dicoding Indonesia &bull; ID: 6RPN7YYG8X2M</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/Certificate-of-Completion-Classical-Cryptography-for-Beginner.pdf','Classical Cryptography for Beginner')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🔐</span><span class="year-pill">Apr 2026</span></div>
+            <h3 class="cert-heading">Classical Cryptography for Beginner</h3>
+            <div class="cert-issuer">Cyber Academy Indonesia &bull; ID: CCFB01104260682</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/Certificate-of-Completion-Introduction-to-Information-Security.pdf','Introduction to Information Security')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🛡️</span><span class="year-pill">Apr 2026</span></div>
+            <h3 class="cert-heading">Introduction to Information Security</h3>
+            <div class="cert-issuer">Cyber Academy Indonesia &bull; ID: PKMI01104260630</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/229_3_389823_1753524907_Palo Alto Networks Course Certificate of Completion.pdf','Cybersecurity Fundamentals — Palo Alto Networks')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🌐</span><span class="year-pill">Jul 2025</span></div>
+            <h3 class="cert-heading">Cybersecurity Fundamentals</h3>
+            <div class="cert-issuer">Palo Alto Networks</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/228_3_389823_1753527449_Palo Alto Networks Course Certificate of Completion.pdf','Network Security Fundamentals — Palo Alto Networks')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">📡</span><span class="year-pill">Jul 2025</span></div>
+            <h3 class="cert-heading">Network Security Fundamentals</h3>
+            <div class="cert-issuer">Palo Alto Networks</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/','Cloud Security Fundamentals — Palo Alto Networks')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">☁️</span><span class="year-pill">Jul 2025</span></div>
+            <h3 class="cert-heading">Cloud Security Fundamentals</h3>
+            <div class="cert-issuer">Palo Alto Networks</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+      </div>
+
+      <!-- 2. Language Competency -->
+      <div class="group-heading" style="margin-top: 2rem;">Language Competency</div>
+      <div class="cert-cards-grid">
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/Sertifikat UKBI-SK-SD-BB-1015011-20250726113036-eOuYm.pdf','Uji Kemahiran Berbahasa Indonesia')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🇮🇩</span><span class="year-pill">Jul 2025</span></div>
+            <h3 class="cert-heading">Uji Kemahiran Berbahasa Indonesia (UKBI)</h3>
+            <div class="cert-issuer">Kemendikdasmen &bull; ID: SD-BB-1015011</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/EF SET Certificate 2026.pdf','EF SET English Proficiency Certificate')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🌍</span><span class="year-pill">2026</span></div>
+            <h3 class="cert-heading">EF SET English Proficiency Certificate</h3>
+            <div class="cert-issuer">EF Standard English Test</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/Toeic.jpg','TOEIC English Proficiency Certificate')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">📜</span><span class="year-pill">Nov 2020</span></div>
+            <h3 class="cert-heading">TOEIC English Proficiency Certificate</h3>
+            <div class="cert-issuer">ETS TOEIC</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+      </div>
+
+      <!-- 3. Webinars & Seminars -->
+      <div class="group-heading" style="margin-top: 2rem;">Webinars &amp; Seminars</div>
+      <div class="cert-cards-grid">
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/E-Sertificate-Kick-Off-PGTC-2026.pdf','Webinar Pertamina Goes To Campus')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🎤</span><span class="year-pill">May 2026</span></div>
+            <h3 class="cert-heading">Webinar Pertamina Goes To Campus</h3>
+            <div class="cert-issuer">Pertamina</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/Sertifikat Webinar ITB-STEI.pdf','Webinar ITB-STEI')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🧠</span><span class="year-pill">May 2025</span></div>
+            <h3 class="cert-heading">Webinar ITB-STEI: Humanizing AI</h3>
+            <div class="cert-issuer">Peta &amp; Masa Depan Ekosistem AI Indonesia</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+
+        <div class="glass-card cert-box" onclick="openLightbox('assets/certificate/EVELYN ANASTASIA GM MUN 8 Webinar Certificate_page-0001.jpg','Global Millennial MUN 8')">
+          <div>
+            <div class="cert-top"><span class="cert-icon">🕊️</span><span class="year-pill">Jul 2021</span></div>
+            <h3 class="cert-heading">Global Millennial Model United Nations 8</h3>
+            <div class="cert-issuer">International Youth Webinar</div>
+          </div>
+          <span class="tap-hint">↗ Tap to view</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EDUCATION & SCIENTIFIC PAPER ═══ -->
+    <section id="education" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 <span class="text-pink">Education</span> &amp; Research 🌸</h2>
+        <p class="section-subtitle">Academic foundation and published scientific inquiry.</p>
+      </div>
+
+      <div class="edu-layout">
+        <!-- Left: Glowing Sakura Branch Artwork -->
+        <div class="edu-visual glass-card">
+          <svg viewBox="0 0 280 340" class="sakura-branch-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="blossomGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff4d94" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#090a14" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="140" cy="170" r="130" fill="url(#blossomGlow)"/>
+            <!-- Branch -->
+            <path d="M35,320 Q95,220 135,160 T235,45" fill="none" stroke="#6b2146" stroke-width="5" stroke-linecap="round"/>
+            <path d="M120,185 Q175,180 220,145" fill="none" stroke="#6b2146" stroke-width="3" stroke-linecap="round"/>
+            <path d="M155,130 Q120,90 85,75" fill="none" stroke="#6b2146" stroke-width="3" stroke-linecap="round"/>
+            <!-- Sakura Flowers -->
+            <g transform="translate(135,155)">
+              <circle r="18" fill="#ff7eb3"/><circle r="12" fill="#ffc2d9"/><circle r="5" fill="#be185d"/>
+            </g>
+            <g transform="translate(220,145)">
+              <circle r="15" fill="#ff4d94"/><circle r="9" fill="#ffd6e7"/><circle r="4" fill="#9d174d"/>
+            </g>
+            <g transform="translate(85,75)">
+              <circle r="16" fill="#ff85b3"/><circle r="10" fill="#ffe4ef"/><circle r="4" fill="#be185d"/>
+            </g>
+            <g transform="translate(228,52)">
+              <circle r="14" fill="#ff4d94"/><circle r="8" fill="#ffd6e7"/><circle r="3.5" fill="#831843"/>
+            </g>
+            <g transform="translate(175,92)">
+              <circle r="11" fill="#ffa3c7"/><circle r="6" fill="#fff0f6"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right: Education & Paper Cards -->
+        <div class="stack-list balanced-stack">
+          <div class="glass-card accent-left-pink">
+            <div class="card-meta-top">
+              <span class="date-badge">2023 – Present</span>
+              <span class="score-badge">Undergraduate</span>
+            </div>
+            <h3 class="card-title">Bachelor of Science in Telecommunication System</h3>
+            <div class="card-org">Universitas Pendidikan Indonesia (UPI)</div>
+            <p class="body-text">
+              Focused on telecommunication network infrastructure, optical fiber systems, IoT hardware integration, machine learning, and data analytics.
+            </p>
+          </div>
+
+          <div class="glass-card accent-left-pink">
+            <div class="card-meta-top">
+              <span class="date-badge">2019 – 2022</span>
+              <span class="score-badge">Vocational</span>
+            </div>
+            <h3 class="card-title">Software Engineering (Rekayasa Perangkat Lunak)</h3>
+            <div class="card-org">SMK Gracia Bandung</div>
+            <p class="body-text">
+              Built strong foundations in software architecture, database administration, and application development.
+            </p>
+          </div>
+
+          <div class="glass-card clickable-card accent-left-pink" onclick="openLightbox('assets/certificate/Scientific-Paper-Asap-Rokok.pdf', 'Scientific Paper — Evelyn Anastasia')">
+            <div class="card-meta-top">
+              <span class="date-badge">Scientific Paper</span>
+              <span class="score-badge">Publication</span>
+            </div>
+            <h3 class="card-title">"Sistem Pendeteksi Asap Rokok dengan Sensor Gas untuk Pemantauan Lingkungan Publik"</h3>
+            <span class="tap-hint">↗ Tap to read paper</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BLOG ═══ -->
+    <section id="blog" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 Editorial <span class="text-pink">Blog</span> 🌸</h2>
+        <p class="section-subtitle">Technical notes, engineering reflections, and field stories.</p>
+      </div>
+
+      <div id="blog-list-view">
+        <div id="blog-grid" class="blog-grid">
+          <div class="loading-line">⟳ Loading articles...</div>
+        </div>
+      </div>
+
+      <div id="blog-detail-view" class="glass-card" style="display:none">
+        <button type="button" class="btn-sm-outline" onclick="closeBlog()" style="margin-bottom: 1rem;">← Back to Articles</button>
+        <img id="bd-hero" class="blog-hero" src="" alt="" style="display:none">
+        <iframe id="bd-video" class="blog-video" src="" frameborder="0" allowfullscreen style="display:none"></iframe>
+        <div class="date-badge" id="bd-cat">Article</div>
+        <h2 class="card-title" id="bd-title" style="font-size: 1.6rem; margin: 0.5rem 0;"></h2>
+        <p class="card-org" id="bd-meta"></p>
+        <div class="body-text" id="bd-content" style="margin-top: 1rem;"></div>
+        <div id="bd-gallery" class="media-gallery"></div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section id="contact" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">🌸 Let's <span class="text-pink">Collaborate</span> 🌸</h2>
+        <p class="section-subtitle">Open for internships, research collaborations, and technology discussions.</p>
+      </div>
+
+      <div class="two-col-equal">
+        <div class="glass-card equal-box">
+          <div>
+            <div class="card-kicker">Direct Correspondence</div>
+            <div class="mini-row"><span>Phone</span><strong>+62 895 1100 61066</strong></div>
+            <div class="mini-row"><span>Email</span><a href="mailto:anastasia20@upi.edu">anastasia20@upi.edu</a></div>
+            <div class="mini-row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/anstevelynnn/" target="_blank" rel="noreferrer">anstevelynnn</a></div>
+            <div class="mini-row"><span>Location</span><strong>Bandung, West Java</strong></div>
+          </div>
+
+          <div style="margin-top: 1.5rem;">
+            <div class="card-kicker">Availability</div>
+            <div class="tag-cloud">
+              <span class="pill-tag">Internship</span>
+              <span class="pill-tag">Collaboration</span>
+              <span class="pill-tag">Remote</span>
+              <span class="pill-tag">Hybrid</span>
+              <span class="pill-tag">On-site</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card equal-box">
+          <div>
+            <div class="card-kicker">Send a Message</div>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input id="c-name" class="form-input" type="text" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input id="c-email" class="form-input" type="email" placeholder="email@you.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input id="c-subject" class="form-input" type="text" placeholder="Message topic">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea id="c-message" class="form-textarea" placeholder="Write your message..."></textarea>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn-primary" id="c-btn" onclick="sendMsg()" style="width: 100%; justify-content: center;">Send Message →</button>
+            <div id="c-status" class="form-status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>🌸 Evelyn Anastasia &mdash; Telecommunication System</span>
+    <span>Universitas Pendidikan Indonesia</span>
+  </footer>
+
+  <!-- LIGHTBOX MODAL (Supports Images & PDFs) -->
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <iframe class="lightbox-pdf" id="lightbox-pdf" src="" style="display:none"></iframe>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+  <script type="module" src="firebase.js"></script>
+</body>
+</html>
