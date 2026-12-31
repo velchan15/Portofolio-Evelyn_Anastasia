@@ -1,0 +1,16 @@
+node_modules
+/.svelte-kit
+/build
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+npm-debug.log*
+.firebase
+firebase-debug.log
+
+# Opsional: aktifkan baris ini kalau video/PDF sudah dipindahkan ke Cloudflare R2
+# static/assets/**/*.mp4
+# static/assets/**/*.pdf
+# static/assets/**/*.xlsx
