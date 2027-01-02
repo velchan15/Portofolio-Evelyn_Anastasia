@@ -2717,3 +2717,67 @@ svg {
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
+
+@media (max-width: 768px) {
+  .osc-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    height: auto;
+    min-height: 0;
+    padding: 12px 12px 10px;
+  }
+
+  .osc-strip .osc-label,
+  .osc-strip #osc-label {
+    position: static;
+    order: 1;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .osc-strip .osc-controls {
+    position: static;
+    order: 2;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .osc-strip .osc-btn {
+    font-size: 11px;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+
+  .osc-strip #osc-canvas {
+    position: static;
+    order: 3;
+    width: 100%;
+    height: 82px;
+    display: block;
+    margin-top: 2px;
+  }
+}
+
+/* Sembunyikan floating pill saat kartu dibalik ke Engineering Spec Sheet */
+.hero-visual .floating-pill {
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.hero-visual:has(.portrait-flip-wrap.flipped) .floating-pill {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

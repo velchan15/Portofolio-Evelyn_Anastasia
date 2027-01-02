@@ -9,7 +9,7 @@ export const ORGANIZATIONS: OrgItem[] = [
 			en: 'Cabinet Secretary Staff — Administration Directorate',
 			id: 'Staff Kementerian Sekretaris Kabinet Keditjenan Administrasi'
 		},
-		org: 'BEM REMA UPI Bandung',
+		org: 'BEM REMA UPI',
 		desc: {
 			en: 'Ministry of Foreign Affairs administration: proposals, correspondence, and meeting minutes.',
 			id: 'Administrasi Kementerian Luar Negeri: proposal, surat-menyurat, dan notulensi rapat.'
@@ -25,7 +25,7 @@ export const ORGANIZATIONS: OrgItem[] = [
 			en: 'Cabinet Secretary Staff — Administration Directorate',
 			id: 'Staff Kementerian Sekretaris Kabinet Keditjenan Administrasi'
 		},
-		org: 'BEM REMA UPI Bandung',
+		org: 'BEM REMA UPI',
 		desc: {
 			en: 'Ministry of Finance administration: proposals, correspondence, and meeting minutes.',
 			id: 'Administrasi Kementerian Keuangan: proposal, surat-menyurat, dan notulensi rapat.'
@@ -41,7 +41,7 @@ export const ORGANIZATIONS: OrgItem[] = [
 			en: 'Foreign Affairs Department Staff (Secretary of LUGRI)',
 			id: 'Staff Departemen Luar Negeri (Sekretaris LUGRI)'
 		},
-		org: 'HIMA Sistem Komunikasi — UPI Purwakarta',
+		org: 'HIMA Sistem Telekpmunikasi — Universitas Pendidikan Indonesia',
 		desc: {
 			en: 'Person in charge for the Telecommunication System Political Studies program.',
 			id: 'Penanggung jawab program kerja Kajian Politik Sistem Telekomunikasi.'

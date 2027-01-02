@@ -28,8 +28,8 @@ export const ROLE_LISTS: Record<'en' | 'id', string[]> = {
 };
 
 export const SPEC_ROWS: { label: Bilingual; value: Bilingual }[] = [
-	{ label: { en: 'University', id: 'Universitas' }, value: { en: 'UPI Bandung', id: 'UPI Bandung' } },
-	{ label: { en: 'Program', id: 'Program Studi' }, value: { en: 'Telecom System', id: 'Sistem Telekomunikasi' } },
+	{ label: { en: 'University', id: 'Universitas' }, value: { en: 'Indonesia University of Education', id: 'Universitas Pendidikan Indonesia' } },
+	{ label: { en: 'Program', id: 'Program Studi' }, value: { en: 'Telecommunication System', id: 'Sistem Telekomunikasi' } },
 	{ label: { en: 'Cohort', id: 'Angkatan' }, value: { en: '2023', id: '2023' } },
 	{ label: { en: 'Internships', id: 'Magang' }, value: { en: '5 Roles', id: '5 Pengalaman' } },
 	{ label: { en: 'Certificates', id: 'Sertifikat' }, value: { en: '23 Verified', id: '23 Terverifikasi' } },
