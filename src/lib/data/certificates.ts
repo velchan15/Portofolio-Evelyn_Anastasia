@@ -1,7 +1,27 @@
 import type { CertItem } from '$lib/types';
 
 export const CERTIFICATES: CertItem[] = [
-	// IT & Development Certifications (17)
+	// IT & Development Certifications (19)
+	{
+		id: 'bnsp-ai-data',
+		cat: 'it',
+		icon: '🏅',
+		year: 'Dec 2026',
+		title: 'Sertifikasi Penerapan AI untuk Proses Data (Surat Pernyataan Kompeten)',
+		issuer: 'BNSP • LSP Ditekindo (Dispora Jabar)',
+		path: 'assets/certificate/static/assets/certificate/Surat Pernyataan Kompeten-BSNP-Sertifikasi Penerapan AI untuk Proses Data.pdf',
+		caption: 'Surat Pernyataan Kompeten — BNSP Sertifikasi Penerapan AI untuk Proses Data (LSP Ditekindo)'
+	},
+	{
+		id: 'diskominfo-jabar-aptika',
+		cat: 'it',
+		icon: '🏢',
+		year: 'Dec 2026',
+		title: 'Sertifikat Magang Software Engineer & Web Development (APTIKA)',
+		issuer: 'Diskominfo Provinsi Jawa Barat • Aug–Dec 2026',
+		path: 'assets/certificate/Sertifikat-Magang-Diskominfo-Jabar-APTIKA-2026.pdf',
+		caption: 'Sertifikat Magang Divisi APTIKA — Diskominfo Provinsi Jawa Barat'
+	},
 	{
 		id: 'huawei-ai',
 		cat: 'it',

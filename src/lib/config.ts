@@ -2,7 +2,7 @@
  * Konfigurasi terpusat URL aset.
  * Mengikuti <head> index.html:
  *   1. https://anstevelynnn.web.app/
- *   2. https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/
+ *   2. https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/static/
  *
  * Jika aset berat sudah dipindahkan ke Cloudflare R2, isi VITE_ASSET_BASE_URL di .env.
  */
@@ -24,7 +24,7 @@ export const REMOTE_ASSET_BASES: string[] = Array.from(
 		[
 			ensureTrailingSlash(rawFallbackBase),
 			'https://anstevelynnn.web.app/',
-			'https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/'
+			'https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/static/'
 		].filter(Boolean)
 	)
 );

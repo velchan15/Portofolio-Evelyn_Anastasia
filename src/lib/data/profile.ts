@@ -87,15 +87,17 @@ export const ACADEMIC_ROWS: { label: Bilingual; value: Bilingual }[] = [
 ];
 
 export const ABOUT_PHOTOS: AboutPhoto[] = [
-	{ src: 'assets/about/gardutblg.jpg', title: { en: 'Tower Bersama Infrastructure Tbk', id: 'Tower Bersama Infrastruktur Grup Tbk' }, icon: '📡' },
-	{ src: 'assets/about/kerja.jpg', title: { en: 'PLN Internship', id: 'Magang PLN' }, icon: '⚡' },
-	{ src: 'assets/about/mentoring-guru.jpg', title: { en: 'Mentoring Guru', id: 'Mentoring Guru' }, icon: '👩‍🏫' },
-	{ src: 'assets/about/gardu-upi.jpg', title: { en: 'Gardu UPI', id: 'Gardu UPI' }, icon: '🔌' },
-	{ src: 'assets/about/praktikum1.jpg', title: { en: 'Praktikum 1', id: 'Praktikum 1' }, icon: '🔬' },
-	{ src: 'assets/about/kerja2.jpg', title: { en: 'PLN Field', id: 'Lapangan PLN' }, icon: '🛠️' },
-	{ src: 'assets/about/dispatcher.jpg', title: { en: 'Dispatcher', id: 'Dispatcher' }, icon: '🖥️' },
-	{ src: 'assets/about/praktikum2.jpg', title: { en: 'Praktikum 2', id: 'Praktikum 2' }, icon: '⚙️' },
-	{ src: 'assets/about/mentoring-smk.jpg', title: { en: 'Mentoring Siswa', id: 'Mentoring Siswa' }, icon: '💻' }
+	{ src: 'assets/about/LastDay.jpg', title: { en: 'Last Day at DISKOMINFO Jabar', id: 'Hari Terakhir di DISKOMINFO Jabar' }, icon: '🏢' },
+	{ src: 'assets/about/Teamwork.jpg', title: { en: 'DISKOMINFO Jabar Team', id: 'Tim DISKOMINFO Jabar' }, icon: '🤝' },
+	{ src: 'assets/about/gardutblg.jpg', title: { en: 'TBLG Substation', id: 'Gardu TBLG' }, icon: '⚡' },
+	{ src: 'assets/about/kerja.jpg', title: { en: 'PLN Internship', id: 'Magang PLN' }, icon: '💼' },
+	{ src: 'assets/about/mentoring-guru.jpg', title: { en: 'Teacher Mentoring', id: 'Mentoring Guru' }, icon: '👩‍🏫' },
+	{ src: 'assets/about/gardu-upi.jpg', title: { en: 'UPI Substation', id: 'Gardu UPI' }, icon: '🔌' },
+	{ src: 'assets/about/praktikum1.jpg', title: { en: 'Lab Session 1', id: 'Praktikum 1' }, icon: '🔬' },
+	{ src: 'assets/about/kerja2.jpg', title: { en: 'PLN Fieldwork', id: 'Kerja Lapangan PLN' }, icon: '🛠️' },
+	{ src: 'assets/about/dispatcher.jpg', title: { en: 'PLN Dispatcher Room', id: 'Ruang Dispatcher PLN' }, icon: '🖥️' },
+	{ src: 'assets/about/praktikum2.jpg', title: { en: 'Lab Session 2', id: 'Praktikum 2' }, icon: '⚙️' },
+	{ src: 'assets/about/mentoring-smk.jpg', title: { en: 'Student Mentoring', id: 'Mentoring Siswa' }, icon: '💻' }
 ];
 
 export const SOFT_SKILLS: SoftSkillItem[] = [

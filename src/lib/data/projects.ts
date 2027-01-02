@@ -19,7 +19,21 @@ export const PROJECTS: ProjectItem[] = [
 		tags: ['Playwright', 'Puppeteer', 'Node.js', 'Baileys', 'Railway'],
 		sim: 'diskominfo',
 		media: [],
-		links: []
+		links: [
+			{
+				label: { en: '🌐 Live Web (Vercel)', id: '🌐 Live Web (Vercel)' },
+				href: 'https://frontend-production-9f80d1e2.up.railway.app/'
+			},
+			{
+				label: { en: '↗ GitHub Repo', id: '↗ Repo GitHub' },
+				href: 'https://github.com/velchan15/Monitoring_System_APTIKA'
+			},
+			{
+				label: { en: '↗ Internship Cert', id: '↗ Sertifikat Magang' },
+				lightboxSrc: 'assets/certificate/Sertifikat_Magang_DISKOMINFO.pdf',
+				lightboxCaption: 'Sertifikat Magang Divisi APTIKA — Diskominfo Provinsi Jawa Barat'
+			}
+		]
 	},
 	{
 		index: 1,
