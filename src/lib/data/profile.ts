@@ -4,7 +4,7 @@ export const PROFILE = {
 	name: 'Evelyn Anastasia',
 	monogram: 'EA',
 	email: 'anastasia20@upi.edu',
-	phone: '+62 895 1100 61066',
+	phone: '+62 823 1551 7254',
 	location: 'Bandung, West Java',
 	linkedInUrl: 'https://www.linkedin.com/in/anstevelynnn/',
 	linkedInHandle: 'anstevelynnn',
@@ -64,7 +64,7 @@ export const STATS: StatItem[] = [
 	{ target: 5, label: { en: 'Internships', id: 'Magang' } },
 	{ target: 23, label: { en: 'Certificates', id: 'Sertifikat' } },
 	{ target: 8, label: { en: 'Projects', id: 'Proyek' } },
-	{ target: 2023, label: { en: 'UPI Cohort', id: 'Angkatan UPI' } }
+	{ target: 2023, label: { en: 'Indonesia University of Education Cohort', id: 'Angkatan Universitas Pendidikan Indonesia' } }
 ];
 
 export const ACADEMIC_ROWS: { label: Bilingual; value: Bilingual }[] = [
@@ -87,7 +87,7 @@ export const ACADEMIC_ROWS: { label: Bilingual; value: Bilingual }[] = [
 ];
 
 export const ABOUT_PHOTOS: AboutPhoto[] = [
-	{ src: 'assets/about/gardutblg.jpg', title: { en: 'Gardu TBIG', id: 'Gardu TBIG' }, icon: '📡' },
+	{ src: 'assets/about/gardutblg.jpg', title: { en: 'Tower Bersama Infrastructure Tbk', id: 'Tower Bersama Infrastruktur Grup Tbk' }, icon: '📡' },
 	{ src: 'assets/about/kerja.jpg', title: { en: 'PLN Internship', id: 'Magang PLN' }, icon: '⚡' },
 	{ src: 'assets/about/mentoring-guru.jpg', title: { en: 'Mentoring Guru', id: 'Mentoring Guru' }, icon: '👩‍🏫' },
 	{ src: 'assets/about/gardu-upi.jpg', title: { en: 'Gardu UPI', id: 'Gardu UPI' }, icon: '🔌' },
