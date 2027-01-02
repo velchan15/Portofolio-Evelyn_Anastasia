@@ -1,263 +1,392 @@
-import { browser } from '$app/environment';
 import type { Lang } from './types';
 
-class I18nStore {
-	lang = $state<Lang>('en');
-
-	hydrate() {
-		if (!browser) return;
-		try {
-			const saved = localStorage.getItem('ea_lang');
-			if (saved === 'en' || saved === 'id') {
-				this.lang = saved;
-			}
-		} catch {
-			// ignore storage errors
-		}
-		document.documentElement.lang = this.lang;
-	}
-
-	set(next: Lang) {
-		this.lang = next;
-		if (!browser) return;
-		try {
-			localStorage.setItem('ea_lang', next);
-		} catch {
-			// ignore storage errors
-		}
-		document.documentElement.lang = next;
-	}
-
-	toggle() {
-		this.set(this.lang === 'en' ? 'id' : 'en');
-	}
-
-	pick<T>(text: Record<Lang, T>): T {
-		return text[this.lang];
-	}
-}
-
-export const i18n = new I18nStore();
-
-export const ui = {
-	nav: {
-		about: { en: 'About', id: 'Tentang' },
-		skills: { en: 'Skills', id: 'Keahlian' },
-		projects: { en: 'Projects', id: 'Proyek' },
-		experience: { en: 'Experience', id: 'Pengalaman' },
-		org: { en: 'Organization', id: 'Organisasi' },
-		certs: { en: 'Certificates', id: 'Sertifikat' },
-		education: { en: 'Education', id: 'Pendidikan' },
-		blog: { en: 'Blog', id: 'Blog' },
-		contact: { en: 'Contact', id: 'Kontak' }
+export const UI = {
+	en: {
+		preloaderSkip: 'Click to skip',
+		scrollTopTitle: 'Back to top',
+		nav: [
+			{ id: 'about', label: 'About' },
+			{ id: 'skills', label: 'Skills' },
+			{ id: 'projects', label: 'Projects' },
+			{ id: 'experience', label: 'Experience' },
+			{ id: 'org', label: 'Organization' },
+			{ id: 'certs', label: 'Certificates' },
+			{ id: 'education', label: 'Education' },
+			{ id: 'blog', label: 'Blog' },
+			{ id: 'contact', label: 'Contact' }
+		],
+		hero: {
+			eyebrow: '🌸 Telecommunication System — UPI',
+			greeting: "Hi, I'm ",
+			desc: 'Engineering the nexus of telecommunication infrastructure and intelligent digital solutions. Focusing on network reliability analysis, real-time IoT systems, and data-driven insights for real-world impact.',
+			downloadCv: '📥 Download CV',
+			previewCv: '🔍 Preview CV',
+			explore: '⌘K Explore',
+			cvCaption: 'Curriculum Vitae — Evelyn Anastasia',
+			specKicker: 'Engineering Spec Sheet',
+			specAvail: 'Available for Collaboration',
+			openOpp: 'Open to Opportunities',
+			flipBtn: '↻ Spec Card',
+			oscRf: 'RF Carrier',
+			oscPulse: 'Pulse IoT',
+			oscFft: 'FFT Bars',
+			oscPause: 'Pause',
+			oscLblRf: 'CH1: 2.40 GHz RF · MOVE CURSOR',
+			oscLblPulse: 'CH2: ESP32 IoT TELEMETRY',
+			oscLblFft: 'SPECTRUM ANALYZER',
+			oscLblPause: 'SCOPE PAUSED'
+		},
+		about: {
+			eyebrow: '01 / Profile & Radar',
+			titlePre: '🌸 About ',
+			titleAccent: 'Me',
+			titlePost: ' 🌸',
+			subtitle: 'Bridging telecommunication systems, IoT hardware, and analytical intelligence.',
+			radarReady: '2.4 GHz · READY',
+			radarLocked: '5.8 GHz · LOCKED',
+			radarTitle: 'Click to send radar ping!',
+			galleryTitle: 'Field & Campus Highlights',
+			polaroidTab: 'Polaroid Stack',
+			carouselTab: 'Carousel',
+			prevBtn: '← Prev',
+			nextBtn: 'Next Card ↻',
+			zoomBtn: 'Zoom ⤢',
+			whoKicker: 'Who I Am',
+			bio1: "Hello, I'm <strong>Evelyn Anastasia</strong>. I build at the intersection of network integration, programming, IoT, machine learning, and data analytics. As a <strong>Telecommunication System</strong> undergraduate student at Universitas Pendidikan Indonesia (UPI), my experience spans implementing IoT-based environmental monitoring, developing automated web synthetic monitoring systems, and optimizing 20kV distribution network reliability through data analysis during my internship at <strong>PT PLN (Persero) UP3 Bandung</strong>.",
+			bio2: 'Technology is more than just writing code; I focus on transforming complex data into actionable insights and actively contribute to mentoring the next generation of tech enthusiasts.',
+			acadKicker: 'Academic Profile',
+			cvKicker: 'Curriculum Vitae',
+			cvPreviewBtn: '🔍 Preview PDF',
+			cvDownloadBtn: '📥 Download CV',
+			softKicker: 'Soft Skills & Core Strengths'
+		},
+		skills: {
+			eyebrow: '02 / Capabilities',
+			titlePre: '🌸 Technical ',
+			titleAccent: 'Skills',
+			titlePost: ' 🌸',
+			subtitle: 'From predictive algorithms and backend systems to telecommunication signals.',
+			matrixTab: 'Skill Matrix',
+			physicsTab: 'Physics Sandbox',
+			physicsKicker: 'Drag & Throw Tool Ecosystem',
+			dropBtn: 'Drop / Reset',
+			zeroGBtn: 'Zero-G Float',
+			shakeBtn: 'Shake',
+			zeroGOn: 'Zero-G Float ON',
+			zeroGOff: 'Gravity Restored',
+			toolsKicker: 'Tools, Cloud & Analytics Ecosystem',
+			termHint: 'Type "help" or tap a quick command',
+			termPlaceholder: 'type command (help, whoami, cv, lang, matrix, sakura...)'
+		},
+		projects: {
+			eyebrow: '03 / Engineering Lab',
+			titlePre: '🌸 Featured ',
+			titleAccent: 'Projects',
+			titlePost: ' 🌸',
+			subtitleHtml: 'Click <strong>Interactive Lab →</strong> on any project to launch its dossier &amp; live concept simulator.',
+			filterAll: 'All (8)',
+			filterSystems: 'Systems & AI',
+			filterData: 'Data & Web',
+			filterIot: 'IoT & Hardware',
+			gridBtn: 'Grid',
+			listBtn: 'List',
+			labBtn: 'Interactive Lab →',
+			drawerKicker: 'INTERACTIVE LAB'
+		},
+		experience: {
+			eyebrow: '04 / Industry Track',
+			titlePre: '🌸 Work ',
+			titleAccent: 'Experience',
+			titlePost: ' 🌸',
+			subtitle: 'Hands-on industry experience across systems engineering, machine learning, and network operations.',
+			expandAll: 'Expand All',
+			collapseAll: 'Collapse All'
+		},
+		org: {
+			eyebrow: '05 / Leadership & Community',
+			titlePre: '🌸 Organization &amp; ',
+			titleAccent: 'Community',
+			titlePost: ' 🌸',
+			subtitle: 'Tap any role or event card to inspect its official certificate.',
+			filterAll: 'All (8)',
+			filterStudent: 'Student Organizations (3)',
+			filterEvent: 'Events & Volunteering (5)',
+			tapHint: '↗ Tap to view certificate'
+		},
+		certs: {
+			eyebrow: '06 / Verified Vault',
+			titlePre: '🌸 ',
+			titleAccent: 'Certificates',
+			titlePost: ' 🌸',
+			subtitle: '23 verified technical credentials, language proficiency, and seminar participations with holographic 3D tilt.',
+			filterAll: 'All (23)',
+			filterIt: 'IT & Dev (17)',
+			filterLang: 'Language (3)',
+			filterWebinar: 'Webinars (3)',
+			searchPlaceholder: 'Search Huawei, Dicoding, Cisco, DQLab...',
+			tapHint: '↗ Tap to view',
+			emptyText: 'No certificates match your search.',
+			resetBtn: 'Reset Search'
+		},
+		education: {
+			eyebrow: '07 / Academic Foundation',
+			titlePre: '🌸 ',
+			titleAccent: 'Education',
+			titlePost: ' & Research 🌸',
+			subtitle: 'Academic foundation and published scientific inquiry. Tap the sakura branch to release petals!',
+			sakuraHint: 'Tap branch for Sakura Burst 🌸',
+			paperHint: '↗ Tap to read paper'
+		},
+		blog: {
+			eyebrow: '08 / Field Notes',
+			titlePre: '🌸 Editorial ',
+			titleAccent: 'Blog',
+			titlePost: ' 🌸',
+			subtitle: 'Technical notes, engineering reflections, and field stories.',
+			loading: '⟳ Loading articles...',
+			backBtn: '← Back to Articles',
+			empty: 'No published articles yet.',
+			readMore: 'Read article →',
+			localNote: 'Local preview notes (connect Firebase env keys to load live Firestore posts).'
+		},
+		contact: {
+			eyebrow: '09 / Correspondence',
+			titlePre: "🌸 Let's ",
+			titleAccent: 'Collaborate',
+			titlePost: ' 🌸',
+			subtitle: 'Open for internships, research collaborations, and technology discussions.',
+			directKicker: 'Direct Correspondence',
+			availKicker: 'Availability',
+			phone: 'Phone',
+			email: 'Email',
+			linkedin: 'LinkedIn',
+			location: 'Location',
+			copyBtn: 'Copy',
+			availTags: ['Internship', 'Collaboration', 'Remote', 'Hybrid', 'On-site'],
+			formKicker: 'Send a Message',
+			nameLabel: 'Full Name',
+			emailLabel: 'Email',
+			subjectLabel: 'Subject',
+			messageLabel: 'Message',
+			namePh: 'Your name',
+			emailPh: 'email@you.com',
+			subjectPh: 'Message topic',
+			messagePh: 'Write your message...',
+			sendBtn: 'Send Message →',
+			sendingBtn: 'Sending...',
+			missingErr: 'Please complete your name, email, and message first.',
+			savedOk: '✓ Message sent and saved to Firestore!',
+			previewOk: '✓ Validation ready! When Firebase env keys are configured, messages save automatically to Firestore.',
+			previewToast: 'Form ready for Firestore submission!'
+		},
+		footerLeft: '🌸 Evelyn Anastasia — Telecommunication System',
+		lightbox: {
+			openFile: '↗ Open File',
+			download: '📥 Download',
+			close: '✕ Close (ESC)',
+			incompleteTitle: 'File path incomplete',
+			incompleteDetail: '— add the Cloud Security Fundamentals PDF filename in src/lib/data/certificates.ts.',
+			videoFailTitle: 'Video preview unavailable',
+			videoFailDetail: '— the file will load automatically from assets/ when hosted on Firebase / GitHub.',
+			imgFailTitle: 'Local asset preview',
+			imgFailDetail: '— the file will load automatically when assets/ is deployed on GitHub / Firebase Hosting.'
+		},
+		cmdPlaceholder: 'Search sections, 8 projects, 23 certificates, or actions...'
 	},
-	hero: {
-		eyebrow: { en: 'Telecommunication System — UPI', id: 'Sistem Telekomunikasi — UPI' },
-		greeting: { en: "Hi, I'm", id: 'Halo, aku' },
-		badge: {
-			en: '[ Network Operations, IoT & Data Analytics ]',
-			id: '[ Operasi Jaringan, IoT & Analitik Data ]'
+	id: {
+		preloaderSkip: 'Klik untuk lewati',
+		scrollTopTitle: 'Kembali ke atas',
+		nav: [
+			{ id: 'about', label: 'Tentang' },
+			{ id: 'skills', label: 'Keahlian' },
+			{ id: 'projects', label: 'Proyek' },
+			{ id: 'experience', label: 'Pengalaman' },
+			{ id: 'org', label: 'Organisasi' },
+			{ id: 'certs', label: 'Sertifikat' },
+			{ id: 'education', label: 'Pendidikan' },
+			{ id: 'blog', label: 'Blog' },
+			{ id: 'contact', label: 'Kontak' }
+		],
+		hero: {
+			eyebrow: '🌸 Sistem Telekomunikasi — UPI',
+			greeting: 'Halo, saya ',
+			desc: 'Menggabungkan infrastruktur telekomunikasi dengan solusi digital cerdas. Berfokus pada analisis keandalan jaringan, sistem IoT real-time, dan wawasan berbasis data untuk dampak nyata.',
+			downloadCv: '📥 Unduh CV',
+			previewCv: '🔍 Pratinjau CV',
+			explore: '⌘K Jelajahi',
+			cvCaption: 'Daftar Riwayat Hidup — Evelyn Anastasia',
+			specKicker: 'Lembar Spesifikasi Teknik',
+			specAvail: 'Siap Berkolaborasi',
+			openOpp: 'Terbuka untuk Peluang',
+			flipBtn: '↻ Kartu Spec',
+			oscRf: 'Sinyal RF',
+			oscPulse: 'Pulsa IoT',
+			oscFft: 'Grafik FFT',
+			oscPause: 'Jeda',
+			oscLblRf: 'CH1: 2.40 GHz RF · GERAKKAN KURSOR',
+			oscLblPulse: 'CH2: TELEMETRI ESP32 IoT',
+			oscLblFft: 'ANALISATOR SPEKTRUM',
+			oscLblPause: 'OSILOSKOP DIJEDA'
 		},
-		desc: {
-			en: 'Engineering the nexus of telecommunication infrastructure and intelligent digital solutions. Focusing on network reliability analysis, real-time IoT systems, and data-driven insights for real-world impact.',
-			id: 'Merancang jembatan antara infrastruktur telekomunikasi dan solusi digital cerdas. Berfokus pada analisis keandalan jaringan, sistem IoT real-time, serta insight berbasis data untuk dampak nyata.'
+		about: {
+			eyebrow: '01 / Profil & Radar',
+			titlePre: '🌸 Tentang ',
+			titleAccent: 'Saya',
+			titlePost: ' 🌸',
+			subtitle: 'Menghubungkan sistem telekomunikasi, perangkat keras IoT, dan kecerdasan analitik.',
+			radarReady: '2.4 GHz · SIAP',
+			radarLocked: '5.8 GHz · TERKUNCI',
+			radarTitle: 'Klik untuk kirim ping radar!',
+			galleryTitle: 'Dokumentasi Lapangan & Kampus',
+			polaroidTab: 'Tumpukan Polaroid',
+			carouselTab: 'Karusel',
+			prevBtn: '← Sebel.',
+			nextBtn: 'Berikutnya ↻',
+			zoomBtn: 'Perbesar ⤢',
+			whoKicker: 'Siapa Saya',
+			bio1: 'Halo, saya <strong>Evelyn Anastasia</strong>. Saya berkarya di irisan integrasi jaringan, pemrograman, IoT, pembelajaran mesin, dan analitik data. Sebagai mahasiswi <strong>Sistem Telekomunikasi</strong> di Universitas Pendidikan Indonesia (UPI), pengalaman saya mencakup implementasi pemantauan lingkungan berbasis IoT, pengembangan sistem synthetic monitoring web otomatis, hingga optimalisasi keandalan jaringan distribusi 20kV melalui analisis data saat magang di <strong>PT PLN (Persero) UP3 Bandung</strong>.',
+			bio2: 'Teknologi lebih dari sekadar menulis kode; saya berfokus mengubah data kompleks menjadi wawasan yang dapat ditindaklanjuti serta aktif berkontribusi dalam membimbing generasi pegiat teknologi berikutnya.',
+			acadKicker: 'Profil Akademik',
+			cvKicker: 'Daftar Riwayat Hidup',
+			cvPreviewBtn: '🔍 Pratinjau PDF',
+			cvDownloadBtn: '📥 Unduh CV',
+			softKicker: 'Soft Skills & Kekuatan Utama'
 		},
-		downloadCv: { en: 'Download CV', id: 'Unduh CV' },
-		previewCv: { en: 'Preview CV', id: 'Pratinjau CV' },
-		location: { en: 'Bandung, West Java', id: 'Bandung, Jawa Barat' },
-		status: { en: 'Open to Opportunities', id: 'Terbuka untuk Peluang' },
-		quickJump: { en: 'Quick Jump', id: 'Navigasi Cepat' }
-	},
-	about: {
-		titlePrefix: { en: 'About', id: 'Tentang' },
-		titleAccent: { en: 'Me', id: 'Saya' },
-		subtitle: {
-			en: 'Bridging telecommunication systems, IoT hardware, and analytical intelligence.',
-			id: 'Menghubungkan sistem telekomunikasi, perangkat keras IoT, dan kecerdasan analitik.'
+		skills: {
+			eyebrow: '02 / Keahlian',
+			titlePre: '🌸 Keahlian ',
+			titleAccent: 'Teknis',
+			titlePost: ' 🌸',
+			subtitle: 'Dari algoritma prediktif dan sistem backend hingga sinyal telekomunikasi.',
+			matrixTab: 'Matriks Keahlian',
+			physicsTab: 'Arena Fisika',
+			physicsKicker: 'Tarik & Lempar Ekosistem Tools',
+			dropBtn: 'Jatuhkan / Reset',
+			zeroGBtn: 'Mode Tanpa Gravitasi',
+			shakeBtn: 'Guncang',
+			zeroGOn: 'Mode Tanpa Gravitasi AKTIF',
+			zeroGOff: 'Gravitasi Dipulihkan',
+			toolsKicker: 'Ekosistem Tools, Cloud & Analitik',
+			termHint: 'Ketik "help" atau ketuk perintah cepat',
+			termPlaceholder: 'ketik perintah (help, whoami, cv, lang, matrix, sakura...)'
 		},
-		oscLabel: { en: 'Live Signal Scope', id: 'Osiloskop Sinyal' },
-		highlightsTitle: { en: 'Field & Campus Highlights', id: 'Sorotan Lapangan & Kampus' },
-		modeStack: { en: 'Polaroid Stack', id: 'Tumpukan Polaroid' },
-		modeCarousel: { en: 'Carousel', id: 'Karusel' },
-		prev: { en: '← Prev', id: '← Sebelumnya' },
-		nextCard: { en: 'Next Card ↻', id: 'Berikutnya ↻' },
-		zoom: { en: 'Zoom ↗', id: 'Perbesar ↗' },
-		whoKicker: { en: 'Who I Am', id: 'Siapa Saya' },
-		academicKicker: { en: 'Academic Profile', id: 'Profil Akademik' },
-		cvKicker: { en: 'Curriculum Vitae', id: 'Curriculum Vitae' },
-		softSkillsKicker: {
-			en: 'Soft Skills & Core Strengths',
-			id: 'Soft Skills & Keunggulan Utama'
+		projects: {
+			eyebrow: '03 / Lab Rekayasa',
+			titlePre: '🌸 Proyek ',
+			titleAccent: 'Unggulan',
+			titlePost: ' 🌸',
+			subtitleHtml: 'Klik <strong>Lab Interaktif →</strong> pada proyek mana pun untuk membuka detail &amp; simulator konsep langsung.',
+			filterAll: 'Semua (8)',
+			filterSystems: 'Sistem & AI',
+			filterData: 'Data & Web',
+			filterIot: 'IoT & Perangkat Keras',
+			gridBtn: 'Kotak',
+			listBtn: 'Daftar',
+			labBtn: 'Lab Interaktif →',
+			drawerKicker: 'LAB INTERAKTIF'
 		},
-		universityLabel: { en: 'University', id: 'Universitas' },
-		programLabel: { en: 'Program', id: 'Program Studi' },
-		locationLabel: { en: 'Location', id: 'Lokasi' },
-		cohortLabel: { en: 'Class of', id: 'Angkatan' }
-	},
-	skills: {
-		titlePrefix: { en: 'Technical', id: 'Keahlian' },
-		titleAccent: { en: 'Skills', id: 'Teknis' },
-		subtitle: {
-			en: 'From predictive algorithms and backend systems to telecommunication signals.',
-			id: 'Dari algoritma prediktif dan sistem backend hingga sinyal telekomunikasi.'
+		experience: {
+			eyebrow: '04 / Perjalanan Industri',
+			titlePre: '🌸 Pengalaman ',
+			titleAccent: 'Kerja',
+			titlePost: ' 🌸',
+			subtitle: 'Pengalaman langsung di bidang rekayasa sistem, pembelajaran mesin, dan operasi jaringan.',
+			expandAll: 'Buka Semua',
+			collapseAll: 'Tutup Semua'
 		},
-		toolsKicker: {
-			en: 'Tools, Cloud & Analytics Ecosystem',
-			id: 'Ekosistem Tools, Cloud & Analitik'
+		org: {
+			eyebrow: '05 / Kepemimpinan & Komunitas',
+			titlePre: '🌸 Organisasi &amp; ',
+			titleAccent: 'Komunitas',
+			titlePost: ' 🌸',
+			subtitle: 'Ketuk kartu peran atau kegiatan mana pun untuk melihat sertifikat resminya.',
+			filterAll: 'Semua (8)',
+			filterStudent: 'Organisasi Mahasiswa (3)',
+			filterEvent: 'Acara & Relawan (5)',
+			tapHint: '↗ Ketuk untuk lihat sertifikat'
 		},
-		terminalKicker: {
-			en: 'Interactive CLI Terminal',
-			id: 'Terminal CLI Interaktif'
+		certs: {
+			eyebrow: '06 / Brankas Terverifikasi',
+			titlePre: '🌸 ',
+			titleAccent: 'Sertifikat',
+			titlePost: ' 🌸',
+			subtitle: '23 kredensial teknis terverifikasi, kemahiran bahasa, dan partisipasi seminar dengan efek holografik 3D.',
+			filterAll: 'Semua (23)',
+			filterIt: 'IT & Dev (17)',
+			filterLang: 'Bahasa (3)',
+			filterWebinar: 'Webinar (3)',
+			searchPlaceholder: 'Cari Huawei, Dicoding, Cisco, DQLab...',
+			tapHint: '↗ Ketuk untuk lihat',
+			emptyText: 'Tidak ada sertifikat yang cocok dengan pencarianmu.',
+			resetBtn: 'Reset Pencarian'
 		},
-		terminalHint: {
-			en: 'Type "help" to explore projects, skills, language, or contact.',
-			id: 'Ketik "help" untuk jelajahi proyek, skill, bahasa, atau kontak.'
-		}
-	},
-	projects: {
-		titlePrefix: { en: 'Featured', id: 'Proyek' },
-		titleAccent: { en: 'Projects', id: 'Unggulan' },
-		subtitle: {
-			en: 'Engineering and analytical solutions built across internships and academic research. Click any card to launch its Interactive Lab.',
-			id: 'Solusi rekayasa dan analitik dari magang serta riset akademik. Klik kartu mana pun untuk membuka Lab Interaktif.'
+		education: {
+			eyebrow: '07 / Fondasi Akademik',
+			titlePre: '🌸 ',
+			titleAccent: 'Pendidikan',
+			titlePost: ' & Riset 🌸',
+			subtitle: 'Fondasi akademik dan publikasi karya ilmiah. Ketuk ranting sakura untuk melepaskan kelopak!',
+			sakuraHint: 'Ketuk ranting untuk Sakura Burst 🌸',
+			paperHint: '↗ Ketuk untuk baca paper'
 		},
-		openLab: { en: 'Open Interactive Lab →', id: 'Buka Lab Interaktif →' },
-		all: { en: 'All', id: 'Semua' },
-		systems: { en: 'Systems & Infra', id: 'Sistem & Infra' },
-		ml: { en: 'ML & Data', id: 'ML & Data' },
-		iot: { en: 'IoT & Hardware', id: 'IoT & Hardware' },
-		web: { en: 'Web App', id: 'Aplikasi Web' },
-		mediaTitle: { en: 'Documentation & Media', id: 'Dokumentasi & Media' },
-		simTitle: { en: 'Interactive Lab Simulator', id: 'Simulator Lab Interaktif' },
-		docsTitle: { en: 'Files & Reports', id: 'Berkas & Laporan' },
-		close: { en: 'Close', id: 'Tutup' }
-	},
-	experience: {
-		titlePrefix: { en: 'Work', id: 'Pengalaman' },
-		titleAccent: { en: 'Experience', id: 'Kerja' },
-		subtitle: {
-			en: 'Hands-on industry experience across systems engineering, machine learning, and network operations.',
-			id: 'Pengalaman industri langsung di rekayasa sistem, machine learning, dan operasi jaringan.'
+		blog: {
+			eyebrow: '08 / Catatan Lapangan',
+			titlePre: '🌸 Blog ',
+			titleAccent: 'Editorial',
+			titlePost: ' 🌸',
+			subtitle: 'Catatan teknis, refleksi rekayasa, dan cerita dari lapangan.',
+			loading: '⟳ Memuat artikel...',
+			backBtn: '← Kembali ke Artikel',
+			empty: 'Belum ada artikel yang dipublikasikan.',
+			readMore: 'Baca artikel →',
+			localNote: 'Catatan pratinjau lokal (isi konfigurasi Firebase di .env untuk memuat artikel Firestore).'
 		},
-		viewCert: { en: '↗ View Certificate', id: '↗ Lihat Sertifikat' },
-		showLess: { en: 'Hide details', id: 'Ringkas' },
-		showMore: { en: 'Show details', id: 'Lihat detail' }
-	},
-	org: {
-		titlePrefix: { en: 'Organization &', id: 'Organisasi &' },
-		titleAccent: { en: 'Community', id: 'Komunitas' },
-		subtitle: {
-			en: 'Tap any role or event card to inspect its official certificate.',
-			id: 'Ketuk kartu peran atau kegiatan untuk melihat sertifikat resminya.'
+		contact: {
+			eyebrow: '09 / Korespondensi',
+			titlePre: '🌸 Mari ',
+			titleAccent: 'Berkolaborasi',
+			titlePost: ' 🌸',
+			subtitle: 'Terbuka untuk kesempatan magang, kolaborasi riset, dan diskusi teknologi.',
+			directKicker: 'Korespondensi Langsung',
+			availKicker: 'Ketersediaan',
+			phone: 'Telepon',
+			email: 'Email',
+			linkedin: 'LinkedIn',
+			location: 'Lokasi',
+			copyBtn: 'Salin',
+			availTags: ['Magang', 'Kolaborasi', 'Jarak Jauh', 'Hibrid', 'Di Lokasi'],
+			formKicker: 'Kirim Pesan',
+			nameLabel: 'Nama Lengkap',
+			emailLabel: 'Email',
+			subjectLabel: 'Subjek',
+			messageLabel: 'Pesan',
+			namePh: 'Nama kamu',
+			emailPh: 'email@kamu.com',
+			subjectPh: 'Topik pesan',
+			messagePh: 'Tulis pesanmu...',
+			sendBtn: 'Kirim Pesan →',
+			sendingBtn: 'Mengirim...',
+			missingErr: 'Mohon lengkapi nama, email, dan pesan terlebih dahulu.',
+			savedOk: '✓ Pesan berhasil dikirim & tersimpan ke Firestore!',
+			previewOk: '✓ Validasi siap! Saat konfigurasi Firebase di .env aktif, pesan otomatis tersimpan ke Firestore.',
+			previewToast: 'Formulir siap dikirim ke Firestore!'
 		},
-		studentHeading: { en: 'Student Organizations', id: 'Organisasi Kemahasiswaan' },
-		eventHeading: { en: 'Events & Volunteering', id: 'Kegiatan & Kerelawanan' },
-		tapHint: { en: '↗ Tap to view certificate', id: '↗ Ketuk untuk lihat sertifikat' }
-	},
-	certs: {
-		titleAccent: { en: 'Certificates', id: 'Sertifikat' },
-		subtitle: {
-			en: 'Verified technical credentials, language proficiency, and seminar participations.',
-			id: 'Kredensial teknis terverifikasi, kompetensi bahasa, dan partisipasi seminar.'
+		footerLeft: '🌸 Evelyn Anastasia — Sistem Telekomunikasi',
+		lightbox: {
+			openFile: '↗ Buka File',
+			download: '📥 Unduh',
+			close: '✕ Tutup (ESC)',
+			incompleteTitle: 'Path file belum lengkap',
+			incompleteDetail: '— isi nama file PDF sertifikat Cloud Security Fundamentals di src/lib/data/certificates.ts.',
+			videoFailTitle: 'Pratinjau video tidak tersedia',
+			videoFailDetail: '— file akan tampil otomatis dari folder assets/ saat dihosting di Firebase / GitHub.',
+			imgFailTitle: 'Pratinjau aset lokal',
+			imgFailDetail: '— file akan tampil otomatis saat folder assets/ berada di repo GitHub / Firebase Hosting.'
 		},
-		searchPlaceholder: {
-			en: 'Search title, issuer, or credential ID...',
-			id: 'Cari judul, penyelenggara, atau ID kredensial...'
-		},
-		all: { en: 'All', id: 'Semua' },
-		it: { en: 'IT & Dev', id: 'IT & Dev' },
-		language: { en: 'Language', id: 'Bahasa' },
-		webinar: { en: 'Webinars', id: 'Webinar' },
-		tapView: { en: '↗ Tap to view', id: '↗ Ketuk untuk lihat' },
-		pathMissing: {
-			en: 'PDF filename not linked yet in certificates.ts',
-			id: 'Nama file PDF belum diisi di certificates.ts'
-		},
-		empty: {
-			en: 'No certificates match your search.',
-			id: 'Tidak ada sertifikat yang cocok dengan pencarian.'
-		}
-	},
-	education: {
-		titleAccent: { en: 'Education', id: 'Pendidikan' },
-		titleSuffix: { en: '& Research', id: '& Riset' },
-		subtitle: {
-			en: 'Academic foundation and scientific inquiry.',
-			id: 'Fondasi akademik dan publikasi ilmiah.'
-		},
-		readPaper: { en: '↗ Tap to read paper', id: '↗ Ketuk untuk baca paper' },
-		paperBadge: { en: 'Scientific Paper', id: 'Karya Ilmiah' },
-		pubBadge: { en: 'Publication', id: 'Publikasi' }
-	},
-	blog: {
-		titlePrefix: { en: 'Editorial', id: 'Blog' },
-		titleAccent: { en: 'Blog', id: 'Catatan' },
-		subtitle: {
-			en: 'Technical notes, engineering reflections, and field stories.',
-			id: 'Catatan teknis, refleksi rekayasa, dan cerita lapangan.'
-		},
-		back: { en: '← Back to Articles', id: '← Kembali ke Artikel' },
-		readMore: { en: 'Read article →', id: 'Baca artikel →' },
-		seedNotice: {
-			en: 'Showing local notes (connect Firestore in .env to load live blog posts).',
-			id: 'Menampilkan catatan lokal (hubungkan Firestore di .env untuk memuat artikel live).'
-		}
-	},
-	contact: {
-		titlePrefix: { en: "Let's", id: 'Mari' },
-		titleAccent: { en: 'Collaborate', id: 'Berkolaborasi' },
-		subtitle: {
-			en: 'Open for internships, research collaborations, and technology discussions.',
-			id: 'Terbuka untuk magang, kolaborasi riset, dan diskusi teknologi.'
-		},
-		directKicker: { en: 'Direct Correspondence', id: 'Kontak Langsung' },
-		availKicker: { en: 'Availability', id: 'Ketersediaan' },
-		formKicker: { en: 'Send a Message', id: 'Kirim Pesan' },
-		phone: { en: 'Phone', id: 'Telepon' },
-		email: { en: 'Email', id: 'Email' },
-		location: { en: 'Location', id: 'Lokasi' },
-		nameLabel: { en: 'Full Name', id: 'Nama Lengkap' },
-		namePh: { en: 'Your name', id: 'Nama kamu' },
-		emailPh: { en: 'email@you.com', id: 'email@kamu.com' },
-		subjectLabel: { en: 'Subject', id: 'Subjek' },
-		subjectPh: { en: 'Message topic', id: 'Topik pesan' },
-		msgLabel: { en: 'Message', id: 'Pesan' },
-		msgPh: { en: 'Write your message...', id: 'Tulis pesan kamu...' },
-		sendBtn: { en: 'Send Message →', id: 'Kirim Pesan →' },
-		sending: { en: 'Sending...', id: 'Mengirim...' },
-		sentOk: {
-			en: 'Message saved! Thank you for reaching out.',
-			id: 'Pesan terkirim! Terima kasih sudah menghubungi.'
-		},
-		sentMailto: {
-			en: 'Firestore is not configured yet — opening your email app as fallback.',
-			id: 'Firestore belum dikonfigurasi — membuka aplikasi email sebagai cadangan.'
-		},
-		requiredErr: {
-			en: 'Please fill in name, email, and message first.',
-			id: 'Mohon isi nama, email, dan pesan terlebih dahulu.'
-		}
-	},
-	lightbox: {
-		openNew: { en: 'Open File ↗', id: 'Buka File ↗' },
-		download: { en: 'Download', id: 'Unduh' },
-		close: { en: '✕ Close', id: '✕ Tutup' },
-		fallbackMsg: {
-			en: 'File could not be loaded from local or fallback host.',
-			id: 'Berkas gagal dimuat dari lokal maupun host cadangan.'
-		}
-	},
-	palette: {
-		placeholder: {
-			en: 'Jump to section, project, certificate, or toggle language...',
-			id: 'Lompat ke bagian, proyek, sertifikat, atau ganti bahasa...'
-		},
-		empty: { en: 'No matching commands.', id: 'Tidak ada perintah yang cocok.' }
-	},
-	footer: {
-		right: {
-			en: 'Universitas Pendidikan Indonesia',
-			id: 'Universitas Pendidikan Indonesia'
-		}
+		cmdPlaceholder: 'Cari bagian, 8 proyek, 23 sertifikat, atau aksi...'
 	}
 } as const;
+
+export function uiFor(lang: Lang) {
+	return UI[lang];
+}

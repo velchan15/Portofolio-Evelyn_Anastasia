@@ -1,93 +1,64 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { skillCategories, toolTags } from '$lib/data/skills';
-	import { i18n, ui } from '$lib/i18n.svelte';
-	import SectionHeader from '../atoms/SectionHeader.svelte';
-	import GlassCard from '../atoms/GlassCard.svelte';
-	import PillTag from '../atoms/PillTag.svelte';
-	import SkillBar from '../molecules/SkillBar.svelte';
+	import SectionHeader from '$lib/components/atoms/SectionHeader.svelte';
+	import SkillBar from '$lib/components/molecules/SkillBar.svelte';
 	import InteractiveTerminal from './InteractiveTerminal.svelte';
+	import { SKILL_CATEGORIES, TOOL_LIST } from '$lib/data/skills';
+	import { appState } from '$lib/state.svelte';
+	import { uiFor } from '$lib/i18n.svelte';
 
-	interface Props {
-		onJump: (sectionId: string) => void;
-		onOpenProject: (projectId: string) => void;
-	}
+	const t = $derived(uiFor(appState.lang).skills);
 
-	let { onJump, onOpenProject }: Props = $props();
-
-	let sectionEl: HTMLDivElement | undefined = $state();
-	let barsVisible = $state(false);
-	let selectedTool = $state<string | null>(null);
+	let matrixEl: HTMLDivElement | undefined = $state();
+	let barsAnimated = $state(false);
 
 	onMount(() => {
-		if (!sectionEl || !('IntersectionObserver' in window)) {
-			barsVisible = true;
-			return;
-		}
-		const io = new IntersectionObserver(
+		const obs = new IntersectionObserver(
 			(entries) => {
-				if (entries[0]?.isIntersecting) {
-					barsVisible = true;
-					io.disconnect();
+				if (entries.some((e) => e.isIntersecting)) {
+					barsAnimated = true;
+					obs.disconnect();
 				}
 			},
-			{ threshold: 0.12 }
+			{ threshold: 0.15 }
 		);
-		io.observe(sectionEl);
-		return () => io.disconnect();
+		if (matrixEl) obs.observe(matrixEl);
+		return () => obs.disconnect();
 	});
 </script>
 
-<div bind:this={sectionEl}>
+<!-- ═══ TECHNICAL SKILLS ═══ -->
+<section id="skills" class="section-block">
 	<SectionHeader
-		prefix={i18n.pick(ui.skills.titlePrefix)}
-		accent={i18n.pick(ui.skills.titleAccent)}
-		subtitle={i18n.pick(ui.skills.subtitle)}
+		eyebrow={t.eyebrow}
+		titlePre={t.titlePre}
+		titleAccent={t.titleAccent}
+		titlePost={t.titlePost}
+		subtitle={t.subtitle}
 	/>
 
-	<div class="skills-grid">
-		{#each skillCategories as cat (cat.id)}
-			<GlassCard hoverable>
-				<div class="card-kicker">{i18n.pick(cat.title)}</div>
-				{#each cat.skills as s (s.name)}
-					<SkillBar name={s.name} level={s.level} visible={barsVisible} />
-				{/each}
-			</GlassCard>
-		{/each}
-	</div>
-
-	<GlassCard class="tools-card">
-		<div class="card-kicker">{i18n.pick(ui.skills.toolsKicker)}</div>
-		<div class="tag-cloud">
-			{#each toolTags as tag}
-				<PillTag
-					interactive
-					active={selectedTool === tag}
-					onclick={() => (selectedTool = selectedTool === tag ? null : tag)}
-				>
-					{tag}
-				</PillTag>
+	<div id="skill-matrix-wrap" bind:this={matrixEl}>
+		<div class="skills-grid">
+			{#each SKILL_CATEGORIES as cat (cat.id)}
+				<div class="glass-card">
+					<div class="card-kicker">{cat.title[appState.lang]}</div>
+					{#each cat.items as item (item.name)}
+						<SkillBar {item} animated={barsAnimated} />
+					{/each}
+				</div>
 			{/each}
 		</div>
-	</GlassCard>
+	</div>
 
-	<InteractiveTerminal {onJump} {onOpenProject} />
-</div>
+	<!-- Tools Cloud -->
+	<div class="glass-card" style="padding:18px 20px;margin-top:16px;">
+		<span class="card-kicker" style="display:block;margin-bottom:10px;">{t.toolsKicker}</span>
+		<div class="tag-cloud" id="tools-cloud">
+			{#each TOOL_LIST as tool (tool)}
+				<span class="pill-tag">{tool}</span>
+			{/each}
+		</div>
+	</div>
 
-<style>
-	.skills-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem;
-	}
-
-	:global(.tools-card) {
-		margin-top: 1.25rem;
-	}
-
-	@media (max-width: 980px) {
-		.skills-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+	<InteractiveTerminal />
+</section>

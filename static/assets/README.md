@@ -1,8 +1,12 @@
 # Folder Aset Portofolio
 
-Salin folder aset lama dari `public/assets/` ke sini (`static/assets/`).
+Salin seluruh isi folder aset lama (`assets/` atau `public/assets/`) ke dalam folder ini (`static/assets/`).
 
-Tips agar ukuran repo tetap ramping (jauh di bawah 100 MB):
-1. **Foto `.jpg`/`.png`** → konversi ke `.webp` (lebar maks 1000 px, kualitas ~78%).
-2. **Video `.mp4`** (`Monitoring Data Gangguan 2023-2025.mp4`, `airsafehouse.mp4`, `rangkaian.mp4`) dan **PDF berukuran besar** → simpan di **Cloudflare R2** lalu isi `VITE_ASSET_BASE_URL` pada file `.env`.
-3. Saat `VITE_ASSET_BASE_URL` kosong, komponen tetap otomatis mencari file di `/assets/...` dan fallback ke `https://anstevelynnn.web.app/assets/...`.
+Tips:
+1. Semua path aset di kode otomatis mencoba URL lokal terlebih dahulu, lalu fallback ke:
+   - `https://anstevelynnn.web.app/`
+   - `https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/`
+2. Jika ingin memindahkan video `.mp4` / PDF besar ke Cloudflare R2, isi `VITE_ASSET_BASE_URL` di `.env`.
+3. Periksa 2 path sensitif yang sengaja dipertahankan persis seperti `index.html`:
+   - Sertifikat `Cloud Security Fundamentals — Palo Alto Networks`: `assets/certificate/` (isi nama file PDF-nya di `src/lib/data/certificates.ts`).
+   - Notebook Sentiment Analysis: `assets/projects/sentimen-lexicon/2312101_EVELEYN_ANASTASIA_Tugas_Scraping_Data_Komentar_di_Youtube.ipynb`.

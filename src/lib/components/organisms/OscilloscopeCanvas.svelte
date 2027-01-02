@@ -1,213 +1,157 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { i18n, ui } from '$lib/i18n.svelte';
+	import { sfx } from '$lib/audio';
+	import { appState } from '$lib/state.svelte';
+	import { uiFor } from '$lib/i18n.svelte';
 
-	type Mode = 'sine' | 'psk' | 'noise' | 'wifi';
+	type OscMode = 'rf' | 'pulse' | 'fft' | 'pause';
 
-	let canvasEl: HTMLCanvasElement | undefined = $state();
-	let wrapperEl: HTMLDivElement | undefined = $state();
-	let mode = $state<Mode>('sine');
-	let freq = $state(2.2);
+	let oscMode = $state<OscMode>('rf');
+	let canvas: HTMLCanvasElement | undefined = $state();
+	let oscT = 0;
+	let oscAmp = 1;
+	let oscFreq = 1;
 
-	const modes: { id: Mode; label: string }[] = [
-		{ id: 'sine', label: 'Sine' },
-		{ id: 'psk', label: 'PSK' },
-		{ id: 'wifi', label: 'Mod' },
-		{ id: 'noise', label: 'Noise' }
-	];
+	const t = $derived(uiFor(appState.lang).hero);
+	const oscLabel = $derived(
+		oscMode === 'rf'
+			? t.oscLblRf
+			: oscMode === 'pulse'
+				? t.oscLblPulse
+				: oscMode === 'fft'
+					? t.oscLblFft
+					: t.oscLblPause
+	);
+
+	function setMode(mode: OscMode) {
+		oscMode = mode;
+		sfx('tick');
+	}
 
 	onMount(() => {
-		if (!canvasEl || !wrapperEl) return;
-		const ctx = canvasEl.getContext('2d');
+		if (!canvas) return;
+		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
 
-		let raf = 0;
-		let t = 0;
-		let inView = true;
+		let heroVisible = true;
+		let rafId = 0;
+		const host = canvas.closest('.hero-card') as HTMLElement | null;
 
-		function resize() {
-			if (!canvasEl) return;
-			const rect = canvasEl.getBoundingClientRect();
-			const dpr = Math.min(window.devicePixelRatio || 1, 2);
-			canvasEl.width = Math.max(1, Math.floor(rect.width * dpr));
-			canvasEl.height = Math.max(1, Math.floor(rect.height * dpr));
-			ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-		}
-
-		resize();
-		window.addEventListener('resize', resize);
-
-		const io = new IntersectionObserver(
+		const obs = new IntersectionObserver(
 			(entries) => {
-				inView = entries[0]?.isIntersecting ?? true;
-				if (inView && !raf) raf = requestAnimationFrame(draw);
+				heroVisible = entries.some((e) => e.isIntersecting);
 			},
 			{ threshold: 0.05 }
 		);
-		io.observe(wrapperEl);
+		if (host) obs.observe(host);
 
-		function draw() {
-			if (!canvasEl || !inView) {
-				raf = 0;
-				return;
-			}
-			const w = canvasEl.clientWidth;
-			const h = canvasEl.clientHeight;
-			const mid = h / 2;
+		const onMove = (e: MouseEvent) => {
+			if (!host) return;
+			const r = host.getBoundingClientRect();
+			oscFreq = 0.7 + ((e.clientX - r.left) / Math.max(1, r.width)) * 1.1;
+			oscAmp = 0.65 + (1 - (e.clientY - r.top) / Math.max(1, r.height)) * 0.7;
+		};
+		host?.addEventListener('mousemove', onMove, { passive: true });
 
-			ctx!.clearRect(0, 0, w, h);
-
-			// Subtle grid lines
-			ctx!.strokeStyle = 'rgba(255, 77, 148, 0.1)';
-			ctx!.lineWidth = 1;
-			ctx!.beginPath();
-			ctx!.moveTo(0, mid);
-			ctx!.lineTo(w, mid);
-			for (let gx = 40; gx < w; gx += 40) {
-				ctx!.moveTo(gx, 0);
-				ctx!.lineTo(gx, h);
-			}
-			ctx!.stroke();
-
-			// Waveform
-			ctx!.strokeStyle = '#ff4d94';
-			ctx!.lineWidth = 2.2;
-			ctx!.beginPath();
-			const steps = Math.min(w, 260);
-			for (let i = 0; i <= steps; i++) {
-				const x = (i / steps) * w;
-				const nx = (i / steps) * Math.PI * 2 * freq;
-				let y = mid;
-				if (mode === 'sine') {
-					y = mid + Math.sin(nx - t) * (h * 0.31);
-				} else if (mode === 'psk') {
-					const bit = Math.floor((nx - t) / 2.2) % 2 === 0 ? 1 : -1;
-					y = mid + Math.sin(nx * 2.4 - t * 1.4) * bit * (h * 0.3);
-				} else if (mode === 'wifi') {
-					const carrier = Math.sin(nx * 3.1 - t * 1.8);
-					const env = 0.55 + 0.45 * Math.sin(nx * 0.65 - t * 0.55);
-					y = mid + carrier * env * (h * 0.34);
-				} else {
-					const n = Math.sin(i * 1.9 + t * 5) * 0.35 + Math.cos(i * 0.7 - t * 3.2) * 0.25;
-					y = mid + (Math.sin(nx - t) * 0.45 + n * 0.55) * (h * 0.31);
+		const render = () => {
+			if (heroVisible && !document.hidden && canvas) {
+				const dpr = Math.min(window.devicePixelRatio || 1, 2);
+				const w = canvas.clientWidth || 800;
+				const h = canvas.clientHeight || 82;
+				if (canvas.width !== Math.floor(w * dpr)) {
+					canvas.width = Math.floor(w * dpr);
+					canvas.height = Math.floor(h * dpr);
 				}
-				if (i === 0) ctx!.moveTo(x, y);
-				else ctx!.lineTo(x, y);
+				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+				ctx.clearRect(0, 0, w, h);
+
+				ctx.strokeStyle = 'rgba(255,77,148,0.09)';
+				ctx.lineWidth = 1;
+				for (let x = 0; x < w; x += 44) {
+					ctx.beginPath();
+					ctx.moveTo(x, 0);
+					ctx.lineTo(x, h);
+					ctx.stroke();
+				}
+				ctx.beginPath();
+				ctx.moveTo(0, h / 2);
+				ctx.lineTo(w, h / 2);
+				ctx.stroke();
+
+				if (oscMode !== 'pause') oscT += 0.045;
+				if (oscMode === 'fft') {
+					const bars = 38;
+					const bw = w / bars;
+					for (let i = 0; i < bars; i++) {
+						const v =
+							Math.abs(Math.sin(oscT * 1.4 + i * 0.34 * oscFreq)) *
+							Math.cos(oscT * 0.6 + i * 0.14);
+						const bh = Math.max(4, Math.abs(v) * (h - 16) * oscAmp);
+						const grad = ctx.createLinearGradient(0, h - bh, 0, h);
+						grad.addColorStop(0, '#ffd1e3');
+						grad.addColorStop(0.5, '#ff4d94');
+						grad.addColorStop(1, 'rgba(247,37,133,0.2)');
+						ctx.fillStyle = grad;
+						ctx.fillRect(i * bw + 3, h - bh - 4, bw - 6, bh);
+					}
+				} else {
+					ctx.beginPath();
+					ctx.lineWidth = 2;
+					ctx.strokeStyle = oscMode === 'pulse' ? '#ff85b3' : '#ff4d94';
+					ctx.shadowColor = '#ff4d94';
+					ctx.shadowBlur = 10;
+					for (let x = 0; x <= w; x += 4) {
+						const p = x / w;
+						let y = h / 2;
+						if (oscMode === 'rf') {
+							const env = Math.sin(p * Math.PI);
+							y =
+								h / 2 +
+								Math.sin(x * 0.032 * oscFreq + oscT * 1.9) *
+									Math.cos(x * 0.011 - oscT) *
+									24 *
+									env *
+									oscAmp;
+						} else if (oscMode === 'pulse') {
+							const ph = (x * 0.025 + oscT * 1.1) % (Math.PI * 2);
+							const spike =
+								ph > 1.0 && ph < 1.35 ? -24 : ph >= 1.35 && ph < 1.6 ? 12 : 0;
+							y = h / 2 + spike * oscAmp + Math.sin(x * 0.08 + oscT) * 2;
+						}
+						if (x === 0) ctx.moveTo(x, y);
+						else ctx.lineTo(x, y);
+					}
+					ctx.stroke();
+					ctx.shadowBlur = 0;
+				}
 			}
-			ctx!.stroke();
+			rafId = requestAnimationFrame(render);
+		};
 
-			// Secondary harmonic echo
-			ctx!.strokeStyle = 'rgba(255, 209, 227, 0.35)';
-			ctx!.lineWidth = 1.2;
-			ctx!.beginPath();
-			for (let i = 0; i <= steps; i++) {
-				const x = (i / steps) * w;
-				const nx = (i / steps) * Math.PI * 2 * freq;
-				const y = mid + Math.sin(nx * 0.5 - t * 0.7 + 0.9) * (h * 0.16);
-				if (i === 0) ctx!.moveTo(x, y);
-				else ctx!.lineTo(x, y);
-			}
-			ctx!.stroke();
-
-			t += 0.045;
-			raf = requestAnimationFrame(draw);
-		}
-
-		raf = requestAnimationFrame(draw);
-
+		rafId = requestAnimationFrame(render);
 		return () => {
-			cancelAnimationFrame(raf);
-			window.removeEventListener('resize', resize);
-			io.disconnect();
+			cancelAnimationFrame(rafId);
+			obs.disconnect();
+			host?.removeEventListener('mousemove', onMove);
 		};
 	});
 </script>
 
-<div class="osc-box" bind:this={wrapperEl}>
-	<div class="osc-top">
-		<span class="card-kicker" style="margin-bottom:0">{i18n.pick(ui.about.oscLabel)}</span>
-		<div class="osc-modes">
-			{#each modes as m}
-				<button
-					type="button"
-					class="mode-btn"
-					class:active={mode === m.id}
-					onclick={() => (mode = m.id)}
-				>
-					{m.label}
-				</button>
-			{/each}
-		</div>
-	</div>
-
-	<canvas bind:this={canvasEl} class="osc-canvas" aria-label="Interactive signal waveform"></canvas>
-
+<div class="osc-strip">
 	<div class="osc-controls">
-		<label for="osc-freq" class="freq-label">Freq: {freq.toFixed(1)}× </label>
-		<input id="osc-freq" type="range" min="1" max="5" step="0.2" bind:value={freq} class="freq-slider" />
+		<button type="button" class="osc-btn" class:active={oscMode === 'rf'} onclick={() => setMode('rf')}>
+			{t.oscRf}
+		</button>
+		<button type="button" class="osc-btn" class:active={oscMode === 'pulse'} onclick={() => setMode('pulse')}>
+			{t.oscPulse}
+		</button>
+		<button type="button" class="osc-btn" class:active={oscMode === 'fft'} onclick={() => setMode('fft')}>
+			{t.oscFft}
+		</button>
+		<button type="button" class="osc-btn" class:active={oscMode === 'pause'} onclick={() => setMode('pause')}>
+			{t.oscPause}
+		</button>
 	</div>
+	<div class="osc-label" id="osc-label">{oscLabel}</div>
+	<canvas id="osc-canvas" aria-label="Interactive signal oscilloscope" bind:this={canvas}></canvas>
 </div>
-
-<style>
-	.osc-box {
-		display: flex;
-		flex-direction: column;
-		gap: 0.7rem;
-	}
-
-	.osc-top {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.osc-modes {
-		display: flex;
-		gap: 0.3rem;
-	}
-
-	.mode-btn {
-		padding: 0.24rem 0.56rem;
-		border-radius: var(--radius-pill);
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		background: var(--bg-btn-subtle);
-		border: 1px solid rgba(255, 133, 179, 0.32);
-		color: var(--text-secondary);
-		transition: background-color 0.16s ease, color 0.16s ease;
-	}
-
-	.mode-btn.active {
-		background: var(--pink-bright);
-		border-color: transparent;
-		color: #ffffff;
-	}
-
-	.osc-canvas {
-		width: 100%;
-		height: 112px;
-		border-radius: 12px;
-		background: #0a0610;
-		border: 1px solid rgba(255, 77, 148, 0.24);
-	}
-
-	.osc-controls {
-		display: flex;
-		align-items: center;
-		gap: 0.7rem;
-	}
-
-	.freq-label {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		color: var(--pink-soft);
-		min-width: 78px;
-	}
-
-	.freq-slider {
-		flex: 1;
-		accent-color: var(--pink-bright);
-	}
-</style>

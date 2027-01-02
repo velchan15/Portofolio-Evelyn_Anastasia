@@ -1,75 +1,74 @@
 import type { ExperienceItem } from '$lib/types';
 
-export const experiences: ExperienceItem[] = [
+export const EXPERIENCES: ExperienceItem[] = [
 	{
-		id: 'diskominfo-jabar',
-		date: 'Agustus – Desember 2026',
-		role: {
+		id: 'diskominfo',
+		date: { en: 'August – December 2026', id: 'Agustus – Desember 2026' },
+		title: {
 			en: 'Software & Systems Engineering Intern',
-			id: 'Software & Systems Engineering Intern'
+			id: 'Magang Software & Systems Engineering'
 		},
-		org: 'Dinas Komunikasi dan Informatika Provinsi Jawa Barat (Bidang APTIKA)',
-		location: 'Bandung',
+		org: 'Dinas Komunikasi dan Informatika Provinsi Jawa Barat (Bidang APTIKA) • Bandung',
 		bullets: [
 			{
-				en: 'Developed an End-to-End Synthetic Monitoring System using dual headless browsers (Playwright & Puppeteer) to automatically track availability and performance of regional government web apps.',
-				id: 'Mengembangkan End-to-End Synthetic Monitoring System berbasis dual headless browser (Playwright & Puppeteer) untuk memantau ketersediaan dan performa aplikasi web pemerintah daerah secara otomatis.'
+				en: 'Developed an <strong>End-to-End Synthetic Monitoring System</strong> using <em>dual headless browsers</em> (Playwright &amp; Puppeteer) to automatically track availability and performance of regional government web apps.',
+				id: 'Mengembangkan <strong>End-to-End Synthetic Monitoring System</strong> berbasis <em>dual headless browser</em> (Playwright &amp; Puppeteer) untuk memantau ketersediaan dan performa aplikasi web pemerintah daerah secara otomatis.'
 			},
 			{
-				en: 'Built real-time outage alerting integrated with WhatsApp via Baileys and cloud deployment on Railway.',
+				en: 'Built a real-time incident alert notification service integrated with WhatsApp via Baileys and deployed to the cloud on Railway.',
 				id: 'Membangun sistem notifikasi peringatan gangguan real-time terintegrasi WhatsApp menggunakan Baileys serta deployment cloud pada Railway.'
 			},
 			{
-				en: 'Delivered operational dashboard features for APTIKA Tools and information security asset management (SMKI) modules.',
-				id: 'Mengembangkan fitur dashboard operasional APTIKA Tools dan modul manajemen aset keamanan informasi (SMKI).'
+				en: 'Engineered operational dashboard features for <strong>APTIKA Tools</strong> and an information security asset management module (SMKI).',
+				id: 'Mengembangkan fitur dashboard operasional <strong>APTIKA Tools</strong> dan modul manajemen aset keamanan informasi (SMKI).'
 			}
 		],
 		tags: ['Node.js', 'Playwright', 'Puppeteer', 'WhatsApp Baileys', 'Railway']
 	},
 	{
-		id: 'flyrank-ai',
-		date: 'Juli – September 2026',
-		role: {
+		id: 'flyrank',
+		date: { en: 'July – September 2026', id: 'Juli – September 2026' },
+		title: {
 			en: 'Machine Learning Engineering Intern',
-			id: 'Machine Learning Engineering Intern'
+			id: 'Magang Machine Learning Engineering'
 		},
-		org: 'FlyRank AI',
-		location: 'Chicago, Illinois, USA',
+		org: 'FlyRank AI • Chicago, Illinois, USA',
 		bullets: [
 			{
-				en: 'Designed and trained data-processing pipelines and predictive models for automated content optimization and analytics.',
+				en: 'Designed and trained data processing pipelines and predictive models for automated content optimization and analytics.',
 				id: 'Merancang dan melatih pipeline pemrosesan data serta model prediktif untuk optimasi konten dan analitik otomatis.'
 			},
 			{
-				en: 'Ran model evaluation experiments and large-scale preprocessing with Python and PyTorch.',
+				en: 'Conducted model evaluation experiments and large-scale data preprocessing using the Python and PyTorch ecosystem.',
 				id: 'Melakukan eksperimen evaluasi model dan pemrosesan data berskala besar menggunakan ekosistem Python dan PyTorch.'
 			}
 		],
 		tags: ['Python', 'PyTorch', 'Machine Learning', 'Data Pipeline'],
 		cert: {
 			href: 'assets/certificate/FlyRank_Internship.pdf',
-			title: 'Certificate of Completion — FlyRank AI'
+			caption: 'Certificate of Completion — FlyRank AI',
+			btnLabel: { en: '↗ View Certificate', id: '↗ Lihat Sertifikat' }
 		}
 	},
 	{
-		id: 'pln-up3-bandung',
-		date: 'Januari – Mei 2026',
-		role: {
+		id: 'pln',
+		date: { en: 'January – May 2026', id: 'Januari – Mei 2026' },
+		title: {
 			en: 'Network Operations & Maintenance Intern',
-			id: 'Network Operations & Maintenance Intern'
+			id: 'Magang Network Operations & Maintenance'
 		},
 		org: 'PT PLN (Persero) UP3 Bandung',
 		bullets: [
 			{
-				en: 'Analyzed 20kV distribution network reliability across 14 service areas by synchronizing 2023–2025 Big Data outage logs.',
+				en: 'Analyzed 20kV distribution network reliability across 14 working areas by synchronizing Big Data outage histories from 2023–2025.',
 				id: 'Menganalisis keandalan jaringan distribusi 20kV di 14 wilayah kerja melalui sinkronisasi Big Data histori gangguan 2023–2025.'
 			},
 			{
-				en: 'Profiled degradation across 3,500+ underground cable segments (SKTM) and built an interactive Looker Studio dashboard.',
+				en: 'Mapped degradation across 3,500+ underground SKTM cable segments using Segment Profiling and built interactive Looker Studio dashboards.',
 				id: 'Memetakan degradasi 3.500+ segmen kabel SKTM melalui metode Segment Profiling dan membangun dashboard interaktif Looker Studio.'
 			},
 			{
-				en: 'Monitored SCADA telemetry and supported underground cable fault localization in the field using Teleflex SX.',
+				en: 'Monitored SCADA systems and performed field underground cable fault localization using Teleflex SX equipment.',
 				id: 'Melakukan pemantauan sistem SCADA serta lokalisasi titik gangguan kabel bawah tanah di lapangan menggunakan perangkat Teleflex SX.'
 			}
 		],
@@ -77,41 +76,38 @@ export const experiences: ExperienceItem[] = [
 	},
 	{
 		id: 'gracia-tech',
-		date: 'Januari – April 2022',
-		role: {
+		date: { en: 'January – April 2022', id: 'Januari – April 2022' },
+		title: {
 			en: 'Web Development Intern & Technical Tutor',
-			id: 'Web Development Intern & Technical Tutor'
+			id: 'Magang Web Development & Tutor Teknis'
 		},
-		org: 'Gracia Tech',
-		location: 'Bandung',
+		org: 'Gracia Tech • Bandung',
 		bullets: [
 			{
-				en: 'Designed and built a school database administration web app using Laravel & MySQL.',
+				en: 'Designed and built a school database administration web application using Laravel & MySQL.',
 				id: 'Merancang dan membangun aplikasi administrasi basis data sekolah menggunakan Laravel & MySQL.'
 			},
 			{
-				en: 'Served as technical tutor for web development and Microsoft Office productivity training.',
+				en: 'Served as a technical tutor for web development fundamentals and Microsoft Office productivity training.',
 				id: 'Menjadi tutor teknis pengembangan sistem web dan pelatihan produktivitas Microsoft Office.'
 			}
 		],
-		tags: ['Laravel', 'MySQL', 'Tutoring'],
 		cert: {
 			href: 'assets/certificate/Sertifikat Uji Kompetensi Web Development.pdf',
-			title: 'Sertifikat Uji Kompetensi — Gracia Tech'
+			caption: 'Sertifikat Uji Kompetensi — Gracia Tech',
+			btnLabel: { en: '↗ View Certificate', id: '↗ Lihat Sertifikat' }
 		}
 	},
 	{
 		id: 'cyberlabs',
-		date: 'Agustus – November 2021',
-		role: {
+		date: { en: 'August – November 2021', id: 'Agustus – November 2021' },
+		title: {
 			en: 'Web Development Intern',
-			id: 'Web Development Intern'
+			id: 'Magang Web Development'
 		},
-		org: 'Cyberlabs',
-		location: 'Bandung',
-		bullets: [],
-		summary: {
-			en: 'Developed web application modules using Laravel and managed MySQL database schemas.',
+		org: 'Cyberlabs • Bandung',
+		text: {
+			en: 'Developed web application modules using the Laravel framework and managed MySQL database schemas.',
 			id: 'Mengembangkan modul aplikasi web berbasis framework Laravel serta pengelolaan skema database MySQL.'
 		},
 		tags: ['Laravel', 'PHP', 'MySQL']

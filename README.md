@@ -1,42 +1,41 @@
-# Portofolio Evelyn Anastasia — SvelteKit + Atomic Design
+# Portofolio Evelyn Anastasia — SvelteKit + Atomic Design (Paritas Penuh `index.html`)
 
-Versi migrasi penuh portofolio `anstevelynnn.web.app` ke **SvelteKit 2 + Svelte 5 (Runes) + TypeScript** dengan arsitektur **Atomic Design**, tetap mempertahankan tema **Obsidian Black & Signature Pink** dan mendukung deploy statis gratis ke **Firebase Hosting**.
+Migrasi penuh `index.html` ke **SvelteKit 2 + Svelte 5 (Runes) + TypeScript** dengan arsitektur **Atomic Design** dan tema **Obsidian Black & Signature Pink** (`#060508`, `#ff4d94`, `#F72585`, `#ff85b3`, `#ffd1e3`) yang dipertahankan sama persis.
 
-## Fitur Utama
-- **Atomic Design rapi**: `atoms/` → `molecules/` → `organisms/` → `templates/` → `src/routes/+page.svelte` (Pages).
-- **Data terpisah dari tampilan**: seluruh proyek, pengalaman, organisasi, pendidikan, dan 23 sertifikat ada di `src/lib/data/`.
-- **Bilingual `EN | ID` Toggle** di navbar (tersimpan di `localStorage`).
-- **Tanpa `EA_` di navbar**, nama **Evelyn Anastasia** bersih tanpa efek acak huruf.
-- **Scroll ringan & mulus**: gradient ambien statis (tanpa blur orbital berat), tanpa `backdrop-filter: blur` per kartu, dan osiloskop otomatis pause saat keluar layar.
-- **Polaroid Stack + Carousel** dengan tombol kontrol (`← Prev`, `Next Card ↻`, `Zoom ↗`) yang jelas dan berjarak lega.
-- **Interactive Lab Drawer** di 8 proyek (simulator konsep APTIKA, FlyRank, PLN 20kV, Sentiment, PureStream IoT, Bahterra, Air Safe House, SPP) + galeri media & dokumen.
-- **Interactive CLI Terminal**, **`⌘K` Command Palette**, **Certificates Search & Filter Vault**, **Blog Reader** (Firestore + fallback catatan lokal), **Contact Form** (Firestore + fallback `mailto:`).
-- **Path aset terpusat (`src/lib/config.ts`)** agar mudah pindah aset berat ke **Cloudflare R2**.
+## Paritas dengan `index.html`
+- **Desain & Tipografi**: CSS disalin utuh dari `index.html` (1.274 baris + animasi Wi-Fi radar SVG), memuat font `Bricolage Grotesque`, `Instrument Sans`, `Fira Code` (400–700), dan `Plus Jakarta Sans`, dengan `theme-color: #060508`.
+- **Global Shell & FX**: Preloader *signal-lock* (klik untuk skip, auto-exit 1.3s/1.8s), neon scroll progress bar, canvas konstelasi + Sakura Burst, cursor magnetik desktop, scroll-to-top, toast, dan SFX Web Audio API (`ping`, `alarm`, `click`, `tick`; default `SFX OFF`).
+- **Hero & Oscilloscope**: Live WIB clock, role mengetik bilingual, tombol Download/Preview CV & `⌘K Explore`, kartu foto 3D *flip* ke *Engineering Spec Sheet*, osiloskop RF (`rf`, `pulse`, `fft`, `pause`), dan marquee.
+- **About**: Wi-Fi radar SVG klikable (hover `5.8 GHz · LOCKED`, sonar ripple ping), 4 statistik *count-up*, galeri dua mode (**Polaroid Stack** drag & **#about-carousel** 9 foto), bio, Academic Profile, CV mini preview, dan 5 chip Soft Skills interaktif.
+- **Skills & Terminal**: Filter **Skill Matrix** (klik bar langsung loncat & filter proyek) / **Physics Sandbox** (`Drop / Reset`, `Zero-G Float`, `Shake`), 16 tools cloud, dan CLI **EVELYN.SYS TERMINAL v3.0**.
+- **Projects (8) & Interactive Lab Drawer**: Filter `all | systems | data | iot`, toggle **Grid / List**, dan drawer simulator interaktif per proyek (`diskominfo`, `flyrank`, `pln`, `sentiment`, `purestream`, `bahterra`, `airsafe`, `spp`).
+- **Experience (5), Organization (8), Certificates (23), Education**: Timeline vertikal dengan progres rail scroll & Expand/Collapse All, filter Organisasi (3 student / 5 event), 23 sertifikat dengan filter (`all | it | lang | webinar`) + search + tilt 3D holografik, serta ranting sakura burst + 2 pendidikan + 1 karya ilmiah.
+- **Blog & Contact (Firestore Ready)**: Terhubung ke koleksi `meta/visitors` (pakai `sessionStorage` `ea_visited`), `posts`, dan `messages`. Jika `.env` Firebase belum diisi, menampilkan 3 artikel catatan cadangan dari `src/lib/data/blog.ts` dan status validasi formulir siap kirim.
+- **Command Palette (`⌘K` / `Ctrl+K`) & Lightbox**: Pencarian 9 section, aksi cepat, 8 proyek lab, dan 23 sertifikat; Lightbox mendukung gambar (zoom `1x / 1.75x`), video, PDF, tombol Open File & Download, serta guard path belum lengkap.
+- **Fallback Aset**: `src/lib/assets.ts` mengikuti logika `<head>` `index.html` (`https://anstevelynnn.web.app/` dan `https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/`).
 
-## Cara Menjalankan di Lokal (`D:\App\Portofolio-Evelyn_Anastasia`)
+## Struktur Atomic Design
+- `src/lib/components/atoms/` — `Badge`, `Button`, `GlassCard`, `PillTag`, `SectionHeader`, `LanguageToggle`
+- `src/lib/components/molecules/` — `StatBox`, `MiniRow`, `FilterBar`, `SkillBar`, `PolaroidCard`, `ProjectCard`, `CertCard`
+- `src/lib/components/organisms/` — `Preloader`, `BackgroundCanvas`, `MagneticCursor`, `FloatingNavbar`, `HeroBanner`, `OscilloscopeCanvas`, `AboutSection`, `PolaroidDeck`, `SkillsSection`, `InteractiveTerminal`, `ProjectsSection`, `ProjectDrawer`, `ExperienceTimeline`, `OrganizationSection`, `CertificatesVault`, `EducationSection`, `BlogSection`, `ContactSection`, `LightboxModal`, `CommandPalette`, `Toast`, `ScrollTopButton`
+- `src/lib/components/templates/` — `PortfolioLayout`, `SectionBlock`
+- `src/routes/+page.svelte` — Halaman utama yang merakit semua section
 
-1. Backup dulu folder lama (atau buat branch baru `feat/sveltekit-atomic`).
-2. Ekstrak isi ZIP ini ke folder proyek (pertahankan file `.firebaserc` lama milikmu).
-3. Salin isi `public/assets/` lama ke `static/assets/` (kecuali file video/PDF besar jika ingin dipindahkan ke Cloudflare R2).
-4. Salin `.env.example` menjadi `.env`, lalu isi `VITE_FIREBASE_*` (opsional) dan `VITE_ASSET_BASE_URL` (jika memakai R2).
-5. Install dependency dan jalankan:
+## Cara Menjalankan
+1. Ekstrak isi ZIP ke folder proyek.
+2. Salin seluruh aset lama ke `static/assets/`.
+3. Salin `.env.example` menjadi `.env`, lalu isi `VITE_FIREBASE_*` jika ingin mengaktifkan Firestore (dan `VITE_ASSET_BASE_URL` jika memakai R2).
+4. Jalankan perintah berikut di terminal lokal:
    ```powershell
    npm install
    npm run dev
    ```
-6. Cek tipe & build statis:
+5. Cek tipe TypeScript/Svelte lalu build statis:
    ```powershell
    npm run check
    npm run build
    ```
-7. Deploy ke Firebase Hosting (`firebase.json` sudah diarahkan ke folder `build`):
+6. Deploy ke Firebase Hosting (`firebase.json` mengarah ke folder `build`):
    ```powershell
    firebase deploy --only hosting
    ```
-
-## Catatan Penting
-- Sertifikat **Cloud Security Fundamentals** (`id: 'palo-cloud'`) di `src/lib/data/certificates.ts` masih memakai path `'assets/certificate/'` mengikuti HTML lama—silakan tambahkan nama file PDF-nya di sana.
-- Untuk mengecek 15 file terbesar di aset lama sebelum dipindahkan ke R2 / dikompres:
-  ```powershell
-  Get-ChildItem -Path public\assets -Recurse -File | Sort-Object Length -Descending | Select-Object -First 15 @{N='MB';E={[math]::Round($_.Length/1MB,2)}}, FullName
-  ```

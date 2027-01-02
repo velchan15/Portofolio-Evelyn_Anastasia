@@ -1,38 +1,34 @@
 /**
- * Konfigurasi terpusat untuk path aset.
- * - Saat file masih berada di static/assets/, biarkan VITE_ASSET_BASE_URL kosong.
- * - Saat video/PDF sudah dipindahkan ke Cloudflare R2, isi VITE_ASSET_BASE_URL di .env
- *   tanpa perlu mengubah satu per satu komponen.
+ * Konfigurasi terpusat URL aset.
+ * Mengikuti <head> index.html:
+ *   1. https://anstevelynnn.web.app/
+ *   2. https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/
+ *
+ * Jika aset berat sudah dipindahkan ke Cloudflare R2, isi VITE_ASSET_BASE_URL di .env.
  */
-const rawBase = (import.meta.env.VITE_ASSET_BASE_URL as string | undefined) ?? '';
-const rawFallback = (import.meta.env.VITE_FALLBACK_ASSET_BASE_URL as string | undefined) ?? 'https://anstevelynnn.web.app';
+const rawAssetBase = (import.meta.env.VITE_ASSET_BASE_URL as string | undefined) ?? '';
+const rawFallbackBase =
+	(import.meta.env.VITE_FALLBACK_ASSET_BASE_URL as string | undefined) ??
+	'https://anstevelynnn.web.app/';
 
-export const ASSET_BASE_URL = rawBase.replace(/\/+$/, '');
-export const FALLBACK_ASSET_BASE_URL = rawFallback.replace(/\/+$/, '');
-export const GITHUB_RAW_BASE_URL =
-	'https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/public';
+export const ASSET_BASE_URL = rawAssetBase.trim().replace(/\/+$/, '');
 
-export function assetUrl(path: string): string {
-	if (!path) return '';
-	if (/^(https?:|mailto:|data:|blob:)/.test(path)) return path;
-	const clean = path.replace(/^\/+/, '');
-	if (ASSET_BASE_URL) return `${ASSET_BASE_URL}/${encodeURI(clean)}`;
-	return `/${encodeURI(clean)}`;
+function ensureTrailingSlash(url: string): string {
+	const trimmed = url.trim();
+	if (!trimmed) return '';
+	return trimmed.endsWith('/') ? trimmed : trimmed + '/';
 }
 
-export function getFallbackCandidates(path: string): string[] {
-	if (!path || /^(https?:|data:|blob:)/.test(path)) return [];
-	const clean = encodeURI(path.replace(/^\/+/, ''));
-	const list: string[] = [];
-	if (FALLBACK_ASSET_BASE_URL) list.push(`${FALLBACK_ASSET_BASE_URL}/${clean}`);
-	list.push(`${GITHUB_RAW_BASE_URL}/${clean}`);
-	return list;
-}
+export const REMOTE_ASSET_BASES: string[] = Array.from(
+	new Set(
+		[
+			ensureTrailingSlash(rawFallbackBase),
+			'https://anstevelynnn.web.app/',
+			'https://raw.githubusercontent.com/velchan15/Portofolio-Evelyn_Anastasia/main/'
+		].filter(Boolean)
+	)
+);
 
-export function isPdfPath(path: string): boolean {
-	return /\.pdf($|\?)/i.test(path);
-}
-
-export function isIncompleteAsset(path: string): boolean {
-	return !path || /\/$/.test(path.trim());
-}
+export const HERO_AVATAR_PATH = '/assets/copy.jpg';
+export const CV_PDF_PATH = 'assets/CV Evelyn Anastasia.pdf';
+export const CV_PREVIEW_PATH = 'assets/cv_preview.png';

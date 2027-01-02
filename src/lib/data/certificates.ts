@@ -1,233 +1,240 @@
 import type { CertItem } from '$lib/types';
 
-export const certificates: CertItem[] = [
-	// 1. IT & Development Certifications (17)
+export const CERTIFICATES: CertItem[] = [
+	// IT & Development Certifications (17)
 	{
 		id: 'huawei-ai',
-		category: 'it',
+		cat: 'it',
 		icon: '🤖',
-		date: 'Nov 2026',
+		year: 'Nov 2026',
 		title: 'Overview of AI',
-		issuer: 'Huawei ICT Academy',
-		credentialId: 'ICT20261113113685',
-		href: 'assets/certificate/Overview_of_AI.png'
+		issuer: 'Huawei ICT Academy • ID: ICT20261113113685',
+		path: 'assets/certificate/Overview_of_AI.png',
+		caption: 'Overview of AI — Huawei ICT Academy'
 	},
 	{
-		id: 'huawei-iot',
-		category: 'it',
+		id: 'huawei-iot-overview',
+		cat: 'it',
 		icon: '📡',
-		date: 'Nov 2026',
+		year: 'Nov 2026',
 		title: 'Overview of IoT Technologies',
-		issuer: 'Huawei ICT Academy',
-		credentialId: 'ICT2026110900003',
-		href: 'assets/certificate/Overview_of_IoT_Technologies.png'
+		issuer: 'Huawei ICT Academy • ID: ICT2026110900003',
+		path: 'assets/certificate/Overview_of_IoT_Technologies.png',
+		caption: 'Overview of IoT Technologies — Huawei ICT Academy'
 	},
 	{
 		id: 'huawei-hcia-iot',
-		category: 'it',
+		cat: 'it',
 		icon: '🔌',
-		date: 'May 2026',
+		year: 'May 2026',
 		title: 'HCIA-IoT V3.0 Course',
-		issuer: 'Huawei ICT Academy',
-		credentialId: 'EBG20260518000482',
-		href: 'assets/certificate/HCIA-IoT_V3.0_Course.png'
+		issuer: 'Huawei ICT Academy • ID: EBG20260518000482',
+		path: 'assets/certificate/HCIA-IoT_V3.0_Course.png',
+		caption: 'HCIA-IoT V3.0 Course — Huawei ICT Academy'
 	},
 	{
-		id: 'tbig-2026',
-		category: 'it',
+		id: 'tbig-connect',
+		cat: 'it',
 		icon: '🗼',
-		date: 'Oct 2026',
+		year: 'Oct 2026',
 		title: 'Pelatihan Teknis & Manajemen Infrastruktur Telekomunikasi',
-		issuer: 'PT Tower Bersama Infrastructure Tbk',
-		credentialId: '294/TBG-TBI-HO/CSR/05/X/2026',
-		href: 'assets/certificate/E-Certificate-TBIG-Connect-2026-Evelyn Anastasia.pdf'
+		issuer: 'PT Tower Bersama Infrastructure Tbk • No: 294/TBG-TBI-HO/CSR/05/X/2026',
+		path: 'assets/certificate/E-Certificate-TBIG-Connect-2026-Evelyn Anastasia.pdf',
+		caption: 'Pelatihan Teknis & Manajemen Infrastruktur Telekomunikasi — TBIG Connect 2026'
 	},
 	{
 		id: 'cisco-ds',
-		category: 'it',
+		cat: 'it',
 		icon: '📊',
-		date: 'Aug 2026',
+		year: 'Aug 2026',
 		title: 'Introduction to Data Science',
-		issuer: 'Cisco Networking Academy (BPPTIK)',
-		credentialId: 'ba614848-5d22-42dd-a149-cf81883045b7',
-		href: 'assets/certificate/Certificate-Data_Science.pdf'
+		issuer: 'Cisco Networking Academy (BPPTIK) • ID: ba614848-5d22-42dd-a149-cf81883045b7',
+		path: 'assets/certificate/Certificate-Data_Science.pdf',
+		caption: 'Introduction to Data Science — Cisco Networking Academy'
 	},
 	{
-		id: 'dqlab-r-intro',
-		category: 'it',
+		id: 'dqlab-r',
+		cat: 'it',
 		icon: '🎓',
-		date: 'May 2026',
+		year: 'May 2026',
 		title: 'Introduction to Data Science with R',
-		issuer: 'DQLab',
-		credentialId: 'DQLABBGINRWLPUEQ',
-		href: 'assets/certificate/certificate-Introduction to Data Science with R -DQLABBGINRWLPUEQ.pdf'
+		issuer: 'DQLab • ID: DQLABBGINRWLPUEQ',
+		path: 'assets/certificate/certificate-Introduction to Data Science with R -DQLABBGINRWLPUEQ.pdf',
+		caption: 'Introduction to Data Science with R'
 	},
 	{
 		id: 'dqlab-r-ai',
-		category: 'it',
+		cat: 'it',
 		icon: '🎓',
-		date: 'May 2026',
+		year: 'May 2026',
 		title: 'Guide to Learn R With AI at DQLab',
-		issuer: 'DQLab',
-		credentialId: 'DQLABAI002OFFPNU',
-		href: 'assets/certificate/certificate-R-DQLABAI002OFFPNU.pdf'
+		issuer: 'DQLab • ID: DQLABAI002OFFPNU',
+		path: 'assets/certificate/certificate-R-DQLABAI002OFFPNU.pdf',
+		caption: 'Guide to Learn R With AI at DQLab'
 	},
 	{
 		id: 'dicoding-kiro',
-		category: 'it',
+		cat: 'it',
 		icon: '💻',
-		date: 'Apr 2026',
+		year: 'Apr 2026',
 		title: 'Spec-Driven Development dengan Kiro',
-		issuer: 'Dicoding Indonesia',
-		credentialId: '07Z674N7JPQR',
-		href: 'assets/certificate/DICODING-Spec-Driven Development dengan Kirosertifikat_course_929_1518360_240426135931.pdf'
+		issuer: 'Dicoding Indonesia • ID: 07Z674N7JPQR',
+		path: 'assets/certificate/DICODING-Spec-Driven Development dengan Kirosertifikat_course_929_1518360_240426135931.pdf',
+		caption: 'Spec-Driven Development dengan Kiro'
 	},
 	{
 		id: 'dicoding-python',
-		category: 'it',
+		cat: 'it',
 		icon: '🐍',
-		date: 'Apr 2026',
+		year: 'Apr 2026',
 		title: 'Memulai Pemrograman dengan Python',
-		issuer: 'Dicoding Indonesia',
-		credentialId: 'QLZ99VG57Z5D',
-		href: 'assets/certificate/DICODING-Python_sertifikat_course_86_1518360_220426153458.pdf'
+		issuer: 'Dicoding Indonesia • ID: QLZ99VG57Z5D',
+		path: 'assets/certificate/DICODING-Python_sertifikat_course_86_1518360_220426153458.pdf',
+		caption: 'Memulai Pemrograman dengan Python'
 	},
 	{
 		id: 'dicoding-ai',
-		category: 'it',
+		cat: 'it',
 		icon: '🤖',
-		date: 'Apr 2026',
+		year: 'Apr 2026',
 		title: 'Belajar Dasar AI',
-		issuer: 'Dicoding Indonesia',
-		credentialId: 'RVZK0E06OZD5',
-		href: 'assets/certificate/DICODING-Belajar Dasar AI_sertifikat_course_653_1518360_210426122703.pdf'
+		issuer: 'Dicoding Indonesia • ID: RVZK0E06OZD5',
+		path: 'assets/certificate/DICODING-Belajar Dasar AI_sertifikat_course_653_1518360_210426122703.pdf',
+		caption: 'Belajar Dasar AI'
 	},
 	{
 		id: 'dicoding-genai',
-		category: 'it',
+		cat: 'it',
 		icon: '✨',
-		date: 'Apr 2026',
+		year: 'Apr 2026',
 		title: 'Belajar Penggunaan Generative AI',
-		issuer: 'Dicoding Indonesia',
-		credentialId: '1RXYW2QJQZVM',
-		href: 'assets/certificate/DICODING-DICODING-Belajar Penggunaan Generative AI_sertifikat_course_867_1518360_210426083218.pdf'
+		issuer: 'Dicoding Indonesia • ID: 1RXYW2QJQZVM',
+		path: 'assets/certificate/DICODING-Belajar Penggunaan Generative AI_sertifikat_course_867_1518360_210426083218.pdf',
+		caption: 'Belajar Penggunaan Generative AI'
 	},
 	{
 		id: 'dicoding-prod-ai',
-		category: 'it',
+		cat: 'it',
 		icon: '⚡',
-		date: 'Apr 2026',
+		year: 'Apr 2026',
 		title: 'AI Praktis untuk Produktivitas',
-		issuer: 'Dicoding Indonesia',
-		credentialId: '6RPN7YYG8X2M',
-		href: 'assets/certificate/DICODING-AI Praktis untuk Produktivitas_Certificate_Course_862_1518360_200426104603.pdf'
+		issuer: 'Dicoding Indonesia • ID: 6RPN7YYG8X2M',
+		path: 'assets/certificate/DICODING-AI Praktis untuk Produktivitas_Certificate_Course_862_1518360_200426104603.pdf',
+		caption: 'AI Praktis untuk Produktivitas'
 	},
 	{
 		id: 'cyber-crypto',
-		category: 'it',
+		cat: 'it',
 		icon: '🔐',
-		date: 'Apr 2026',
+		year: 'Apr 2026',
 		title: 'Classical Cryptography for Beginner',
-		issuer: 'Cyber Academy Indonesia',
-		credentialId: 'CCFB01104260682',
-		href: 'assets/certificate/Certificate-of-Completion-Classical-Cryptography-for-Beginner.pdf'
+		issuer: 'Cyber Academy Indonesia • ID: CCFB01104260682',
+		path: 'assets/certificate/Certificate-of-Completion-Classical-Cryptography-for-Beginner.pdf',
+		caption: 'Classical Cryptography for Beginner'
 	},
 	{
 		id: 'cyber-infosec',
-		category: 'it',
+		cat: 'it',
 		icon: '🛡️',
-		date: 'Apr 2026',
+		year: 'Apr 2026',
 		title: 'Introduction to Information Security',
-		issuer: 'Cyber Academy Indonesia',
-		credentialId: 'PKMI01104260630',
-		href: 'assets/certificate/Certificate-of-Completion-Introduction-to-Information-Security.pdf'
+		issuer: 'Cyber Academy Indonesia • ID: PKMI01104260630',
+		path: 'assets/certificate/Certificate-of-Completion-Introduction-to-Information-Security.pdf',
+		caption: 'Introduction to Information Security'
 	},
 	{
 		id: 'palo-cyber',
-		category: 'it',
+		cat: 'it',
 		icon: '🌐',
-		date: 'Jul 2025',
+		year: 'Jul 2025',
 		title: 'Cybersecurity Fundamentals',
 		issuer: 'Palo Alto Networks',
-		href: 'assets/certificate/229_3_389823_1753524907_Palo Alto Networks Course Certificate of Completion.pdf'
+		path: 'assets/certificate/229_3_389823_1753524907_Palo Alto Networks Course Certificate of Completion.pdf',
+		caption: 'Cybersecurity Fundamentals — Palo Alto Networks'
 	},
 	{
 		id: 'palo-netsec',
-		category: 'it',
+		cat: 'it',
 		icon: '📡',
-		date: 'Jul 2025',
+		year: 'Jul 2025',
 		title: 'Network Security Fundamentals',
 		issuer: 'Palo Alto Networks',
-		href: 'assets/certificate/228_3_389823_1753527449_Palo Alto Networks Course Certificate of Completion.pdf'
+		path: 'assets/certificate/228_3_389823_1753527449_Palo Alto Networks Course Certificate of Completion.pdf',
+		caption: 'Network Security Fundamentals — Palo Alto Networks'
 	},
 	{
 		id: 'palo-cloud',
-		category: 'it',
+		cat: 'it',
 		icon: '☁️',
-		date: 'Jul 2025',
+		year: 'Jul 2025',
 		title: 'Cloud Security Fundamentals',
 		issuer: 'Palo Alto Networks',
-		// TODO: Tambahkan nama file PDF di sini (pada HTML lama masih tertulis 'assets/certificate/')
-		href: 'assets/certificate/',
+		path: 'assets/certificate/',
+		caption: 'Cloud Security Fundamentals — Palo Alto Networks',
 		incompletePath: true
 	},
 
-	// 2. Language Competency (3)
+	// Language (3)
 	{
 		id: 'ukbi',
-		category: 'language',
+		cat: 'lang',
 		icon: '🇮🇩',
-		date: 'Jul 2025',
+		year: 'Jul 2025',
 		title: 'Uji Kemahiran Berbahasa Indonesia (UKBI)',
-		issuer: 'Kemendikdasmen',
-		credentialId: 'SD-BB-1015011',
-		href: 'assets/certificate/Sertifikat UKBI-SK-SD-BB-1015011-20250726113036-eOuYm.pdf'
+		issuer: 'Kemendikdasmen • ID: SD-BB-1015011',
+		path: 'assets/certificate/Sertifikat UKBI-SK-SD-BB-1015011-20250726113036-eOuYm.pdf',
+		caption: 'Uji Kemahiran Berbahasa Indonesia'
 	},
 	{
-		id: 'efset-2026',
-		category: 'language',
+		id: 'ef-set',
+		cat: 'lang',
 		icon: '🌍',
-		date: '2026',
+		year: '2026',
 		title: 'EF SET English Proficiency Certificate',
 		issuer: 'EF Standard English Test',
-		href: 'assets/certificate/EF SET Certificate 2026.pdf'
+		path: 'assets/certificate/EF SET Certificate 2026.pdf',
+		caption: 'EF SET English Proficiency Certificate'
 	},
 	{
 		id: 'toeic',
-		category: 'language',
+		cat: 'lang',
 		icon: '📜',
-		date: 'Nov 2020',
+		year: 'Nov 2020',
 		title: 'TOEIC English Proficiency Certificate',
 		issuer: 'ETS TOEIC',
-		href: 'assets/certificate/Toeic.jpg'
+		path: 'assets/certificate/Toeic.jpg',
+		caption: 'TOEIC English Proficiency Certificate'
 	},
 
-	// 3. Webinars & Seminars (3)
+	// Webinars (3)
 	{
-		id: 'pgtc-2026',
-		category: 'webinar',
+		id: 'pertamina-pgtc',
+		cat: 'webinar',
 		icon: '🎤',
-		date: 'May 2026',
+		year: 'May 2026',
 		title: 'Webinar Pertamina Goes To Campus',
 		issuer: 'Pertamina',
-		href: 'assets/certificate/E-Sertificate-Kick-Off-PGTC-2026.pdf'
+		path: 'assets/certificate/E-Sertificate-Kick-Off-PGTC-2026.pdf',
+		caption: 'Webinar Pertamina Goes To Campus'
 	},
 	{
-		id: 'itb-stei-2025',
-		category: 'webinar',
-		icon: '🧠',
-		date: 'May 2025',
+		id: 'itb-stei',
+		cat: 'webinar',
+		icon: '🤖',
+		year: 'May 2025',
 		title: 'Webinar ITB-STEI: Humanizing AI',
 		issuer: 'Peta & Masa Depan Ekosistem AI Indonesia',
-		href: 'assets/certificate/Sertifikat Webinar ITB-STEI.pdf'
+		path: 'assets/certificate/Sertifikat Webinar ITB-STEI.pdf',
+		caption: 'Webinar ITB-STEI'
 	},
 	{
 		id: 'gm-mun-8',
-		category: 'webinar',
+		cat: 'webinar',
 		icon: '🕊️',
-		date: 'Jul 2021',
+		year: 'Jul 2021',
 		title: 'Global Millennial Model United Nations 8',
 		issuer: 'International Youth Webinar',
-		href: 'assets/certificate/EVELYN ANASTASIA GM MUN 8 Webinar Certificate_page-0001.jpg'
+		path: 'assets/certificate/EVELYN ANASTASIA GM MUN 8 Webinar Certificate_page-0001.jpg',
+		caption: 'Global Millennial MUN 8'
 	}
 ];

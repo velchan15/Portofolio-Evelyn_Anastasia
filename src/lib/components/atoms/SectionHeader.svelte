@@ -1,42 +1,38 @@
 <script lang="ts">
-	interface Props {
-		prefix?: string;
-		accent: string;
-		suffix?: string;
-		subtitle?: string;
-	}
+	import type { Snippet } from 'svelte';
 
-	let { prefix = '', accent, suffix = '', subtitle = '' }: Props = $props();
+	let {
+		eyebrow,
+		titlePre,
+		titleAccent,
+		titlePost,
+		subtitle,
+		subtitleHtml,
+		rightSlot
+	}: {
+		eyebrow: string;
+		titlePre: string;
+		titleAccent: string;
+		titlePost: string;
+		subtitle?: string;
+		subtitleHtml?: string;
+		rightSlot?: Snippet;
+	} = $props();
 </script>
 
 <div class="section-header">
+	<span class="section-eyebrow">{eyebrow}</span>
 	<h2 class="section-title">
-		{#if prefix}{prefix}{' '}{/if}<span class="text-pink">{accent}</span>{#if suffix}{' '}{suffix}{/if}
+		{@html titlePre}<span class="text-pink">{titleAccent}</span>{@html titlePost}
 	</h2>
-	{#if subtitle}
+	{#if subtitleHtml}
+		<p class="section-subtitle">{@html subtitleHtml}</p>
+	{:else if subtitle}
 		<p class="section-subtitle">{subtitle}</p>
 	{/if}
+	{#if rightSlot}
+		<div style="margin-top:16px;display:flex;justify-content:center;">
+			{@render rightSlot()}
+		</div>
+	{/if}
 </div>
-
-<style>
-	.section-header {
-		text-align: center;
-		max-width: 680px;
-		margin: 0 auto 2.2rem;
-	}
-
-	.section-title {
-		font-family: var(--font-display);
-		font-size: clamp(1.7rem, 3.2vw, 2.35rem);
-		font-weight: 800;
-		letter-spacing: -0.02em;
-		color: var(--text-primary);
-		line-height: 1.2;
-	}
-
-	.section-subtitle {
-		margin-top: 0.55rem;
-		color: var(--text-secondary);
-		font-size: 0.96rem;
-	}
-</style>

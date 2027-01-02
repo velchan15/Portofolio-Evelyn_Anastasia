@@ -1,6 +1,11 @@
 declare global {
-	namespace App {
-		// Add custom app types here if needed
+	namespace App {}
+	interface Window {
+		openLightbox?: (src: string, caption?: string) => void;
+		closeLightbox?: () => void;
+		closeBlog?: () => void;
+		sendMsg?: () => void;
+		triggerSakuraBurst?: () => void;
 	}
 }
 

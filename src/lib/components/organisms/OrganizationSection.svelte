@@ -1,81 +1,67 @@
 <script lang="ts">
-	import { organizations } from '$lib/data/organization';
-	import { i18n, ui } from '$lib/i18n.svelte';
-	import SectionHeader from '../atoms/SectionHeader.svelte';
-	import GlassCard from '../atoms/GlassCard.svelte';
-	import Badge from '../atoms/Badge.svelte';
+	import SectionHeader from '$lib/components/atoms/SectionHeader.svelte';
+	import FilterBar from '$lib/components/molecules/FilterBar.svelte';
+	import { ORGANIZATIONS } from '$lib/data/organization';
+	import { sfx } from '$lib/audio';
+	import { appState, openLightbox } from '$lib/state.svelte';
+	import { uiFor } from '$lib/i18n.svelte';
 
-	interface Props {
-		onOpenPdf: (href: string, title: string) => void;
+	const t = $derived(uiFor(appState.lang).org);
+	let filter = $state<'all' | 'student' | 'event'>('all');
+
+	const filterOpts = $derived([
+		{ value: 'all', label: t.filterAll },
+		{ value: 'student', label: t.filterStudent },
+		{ value: 'event', label: t.filterEvent }
+	]);
+
+	const filtered = $derived(
+		filter === 'all' ? ORGANIZATIONS : ORGANIZATIONS.filter((o) => o.group === filter)
+	);
+
+	function handleSelect(val: string) {
+		filter = val as 'all' | 'student' | 'event';
+		sfx('tick');
 	}
-
-	let { onOpenPdf }: Props = $props();
-
-	const studentOrgs = $derived(organizations.filter((o) => o.group === 'student'));
-	const events = $derived(organizations.filter((o) => o.group === 'event'));
 </script>
 
-<SectionHeader
-	prefix={i18n.pick(ui.org.titlePrefix)}
-	accent={i18n.pick(ui.org.titleAccent)}
-	subtitle={i18n.pick(ui.org.subtitle)}
-/>
+<!-- ═══ ORGANIZATION & VOLUNTEER ═══ -->
+<section id="org" class="section-block">
+	<SectionHeader
+		eyebrow={t.eyebrow}
+		titlePre={t.titlePre}
+		titleAccent={t.titleAccent}
+		titlePost={t.titlePost}
+		subtitle={t.subtitle}
+	/>
 
-<div class="two-col">
-	<div class="col">
-		<div class="group-heading">{i18n.pick(ui.org.studentHeading)}</div>
-		<div class="stack">
-			{#each studentOrgs as item (item.id)}
-				<GlassCard clickable onclick={() => onOpenPdf(item.certHref, item.certTitle)}>
-					<Badge variant="date">{item.date}</Badge>
-					<h3 class="card-title item-title">{i18n.pick(item.role)}</h3>
-					{#if item.org}
-						<div class="card-org">{item.org}</div>
-					{/if}
-					{#if item.desc}
-						<p class="body-text">{i18n.pick(item.desc)}</p>
-					{/if}
-					<span class="tap-hint">{i18n.pick(ui.org.tapHint)}</span>
-				</GlassCard>
-			{/each}
-		</div>
+	<FilterBar
+		options={filterOpts}
+		active={filter}
+		onselect={handleSelect}
+		ariaLabel="Filter organizations"
+	/>
+
+	<div class="two-col-equal" id="org-grid">
+		{#each filtered as org (org.id)}
+			<!-- svelte-ignore a11y_click_events_have_key_events -->
+			<!-- svelte-ignore a11y_no_static_element_interactions -->
+			<div
+				class="glass-card clickable-card org-item"
+				data-org-cat={org.group}
+				data-cursor="VIEW"
+				onclick={() => openLightbox(org.certHref, org.certCaption)}
+			>
+				<div class="date-badge" style="margin-bottom:8px;">{org.date[appState.lang]}</div>
+				<h3 class="card-title">{org.title[appState.lang]}</h3>
+				{#if org.org}
+					<div class="card-org">{org.org}</div>
+				{/if}
+				{#if org.desc}
+					<p class="body-text">{org.desc[appState.lang]}</p>
+				{/if}
+				<span class="tap-hint">{t.tapHint}</span>
+			</div>
+		{/each}
 	</div>
-
-	<div class="col">
-		<div class="group-heading">{i18n.pick(ui.org.eventHeading)}</div>
-		<div class="stack">
-			{#each events as item (item.id)}
-				<GlassCard clickable padding="sm" onclick={() => onOpenPdf(item.certHref, item.certTitle)}>
-					<Badge variant="date">{item.date}</Badge>
-					<h3 class="card-title item-title">{i18n.pick(item.role)}</h3>
-					<span class="tap-hint">{i18n.pick(ui.org.tapHint)}</span>
-				</GlassCard>
-			{/each}
-		</div>
-	</div>
-</div>
-
-<style>
-	.two-col {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.35rem;
-	}
-
-	.stack {
-		display: flex;
-		flex-direction: column;
-		gap: 0.95rem;
-	}
-
-	.item-title {
-		margin-top: 0.55rem;
-		font-size: 1.04rem;
-	}
-
-	@media (max-width: 860px) {
-		.two-col {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+</section>

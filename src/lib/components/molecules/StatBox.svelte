@@ -1,41 +1,41 @@
 <script lang="ts">
-	interface Props {
-		value: string;
-		label: string;
-	}
+	import { onMount } from 'svelte';
+	import { appState } from '$lib/state.svelte';
+	import type { StatItem } from '$lib/types';
 
-	let { value, label }: Props = $props();
+	let { item }: { item: StatItem } = $props();
+	let el: HTMLDivElement | undefined = $state();
+	let displayVal = $state(0);
+	let animated = false;
+
+	onMount(() => {
+		if (!el) return;
+		const obs = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting && !animated) {
+						animated = true;
+						const target = item.target;
+						const start = target > 100 ? target - 25 : 0;
+						const t0 = performance.now();
+						const step = (now: number) => {
+							const p = Math.min(1, (now - t0) / 900);
+							displayVal = Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3)));
+							if (p < 1) requestAnimationFrame(step);
+						};
+						requestAnimationFrame(step);
+						obs.disconnect();
+					}
+				}
+			},
+			{ threshold: 0.25 }
+		);
+		obs.observe(el);
+		return () => obs.disconnect();
+	});
 </script>
 
-<div class="stat-box">
-	<span class="stat-num">{value}</span>
-	<span class="stat-label">{label}</span>
+<div class="stat-box" bind:this={el}>
+	<span class="stat-num">{displayVal}</span>
+	<span class="stat-label">{item.label[appState.lang]}</span>
 </div>
-
-<style>
-	.stat-box {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		padding: 0.7rem 0.5rem;
-		border-radius: var(--radius-sm);
-		background: rgba(255, 77, 148, 0.08);
-		border: 1px solid rgba(255, 133, 179, 0.24);
-		text-align: center;
-	}
-
-	.stat-num {
-		font-family: var(--font-display);
-		font-size: 1.35rem;
-		font-weight: 800;
-		color: var(--pink-bright);
-		line-height: 1.1;
-	}
-
-	.stat-label {
-		font-size: 0.72rem;
-		color: var(--text-secondary);
-		margin-top: 0.2rem;
-	}
-</style>

@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { profile } from '$lib/data/profile';
+	import { onMount } from 'svelte';
+	import SectionHeader from '$lib/components/atoms/SectionHeader.svelte';
+	import { PROFILE } from '$lib/data/profile';
 	import { isFirebaseConfigured, submitContactMessage } from '$lib/firebase';
-	import { i18n, ui } from '$lib/i18n.svelte';
-	import SectionHeader from '../atoms/SectionHeader.svelte';
-	import GlassCard from '../atoms/GlassCard.svelte';
-	import Input from '../atoms/Input.svelte';
-	import Button from '../atoms/Button.svelte';
-	import PillTag from '../atoms/PillTag.svelte';
-	import MiniRow from '../molecules/MiniRow.svelte';
+	import { sfx } from '$lib/audio';
+	import { appState, copyValue, showToast } from '$lib/state.svelte';
+	import { uiFor } from '$lib/i18n.svelte';
+
+	const t = $derived(uiFor(appState.lang).contact);
 
 	let name = $state('');
 	let email = $state('');
@@ -15,138 +15,136 @@
 	let message = $state('');
 	let sending = $state(false);
 	let statusText = $state('');
-	let statusOk = $state(true);
+	let statusColor = $state('var(--blossom)');
 
-	async function handleSubmit(e: SubmitEvent) {
-		e.preventDefault();
-		if (!name.trim() || !email.trim() || !message.trim()) {
-			statusOk = false;
-			statusText = i18n.pick(ui.contact.requiredErr);
+	async function sendMsg() {
+		const n = name.trim();
+		const e = email.trim();
+		const s = subject.trim();
+		const m = message.trim();
+		if (!n || !e || !m) {
+			statusText = t.missingErr;
+			statusColor = '#ff6b9d';
+			sfx('alarm');
 			return;
 		}
-
 		sending = true;
 		statusText = '';
-
 		if (isFirebaseConfigured()) {
-			const ok = await submitContactMessage({
-				name: name.trim(),
-				email: email.trim(),
-				subject: subject.trim() || 'Portfolio Inquiry',
-				message: message.trim()
-			});
+			const ok = await submitContactMessage({ name: n, email: e, subject: s, message: m });
 			sending = false;
 			if (ok) {
-				statusOk = true;
-				statusText = i18n.pick(ui.contact.sentOk);
+				statusText = t.savedOk;
+				statusColor = '#6ee7b7';
 				name = '';
 				email = '';
 				subject = '';
 				message = '';
+				sfx('ping');
+				showToast(t.savedOk);
 				return;
 			}
 		}
-
-		// Graceful fallback via mailto if Firestore env isn't set
 		sending = false;
-		statusOk = true;
-		statusText = i18n.pick(ui.contact.sentMailto);
-		const mailHref = `mailto:${profile.email}?subject=${encodeURIComponent(
-			subject.trim() || `Hello from ${name.trim()}`
-		)}&body=${encodeURIComponent(`${message.trim()}\n\n— ${name.trim()} (${email.trim()})`)}`;
-		window.location.href = mailHref;
+		statusText = t.previewOk;
+		statusColor = '#6ee7b7';
+		sfx('ping');
+		showToast(t.previewToast);
 	}
+
+	function handleSubmit(e: SubmitEvent) {
+		e.preventDefault();
+		sendMsg();
+	}
+
+	onMount(() => {
+		window.sendMsg = sendMsg;
+	});
 </script>
 
-<SectionHeader
-	prefix={i18n.pick(ui.contact.titlePrefix)}
-	accent={i18n.pick(ui.contact.titleAccent)}
-	subtitle={i18n.pick(ui.contact.subtitle)}
-/>
+<section id="contact" class="section-block">
+	<SectionHeader
+		eyebrow={t.eyebrow}
+		titlePre={t.titlePre}
+		titleAccent={t.titleAccent}
+		titlePost={t.titlePost}
+		subtitle={t.subtitle}
+	/>
 
-<div class="contact-grid">
-	<GlassCard class="contact-card">
-		<div>
-			<div class="card-kicker">{i18n.pick(ui.contact.directKicker)}</div>
-			<MiniRow label={i18n.pick(ui.contact.phone)} value={profile.phone} href="tel:+62895110061066" />
-			<MiniRow label={i18n.pick(ui.contact.email)} value={profile.email} href="mailto:{profile.email}" />
-			<MiniRow
-				label="LinkedIn"
-				value="anstevelynnn"
-				href="https://www.linkedin.com/in/anstevelynnn/"
-				external
-			/>
-			<MiniRow
-				label="GitHub"
-				value="velchan15"
-				href="https://www.github.com/velchan15/"
-				external
-			/>
-			<MiniRow label={i18n.pick(ui.contact.location)} value={profile.location} />
-		</div>
+	<div class="two-col-equal">
+		<div class="glass-card">
+			<div class="card-kicker">{t.directKicker}</div>
+			<div class="mini-row">
+				<span>{t.phone}</span>
+				<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+					<strong>{PROFILE.phone}</strong>
+					<button
+						type="button"
+						class="btn-sm-outline"
+						style="padding:3px 8px;font-size:10px;"
+						onclick={() => copyValue(PROFILE.phone)}
+						data-cursor="COPY"
+					>
+						{t.copyBtn}
+					</button>
+				</div>
+			</div>
+			<div class="mini-row">
+				<span>{t.email}</span>
+				<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+					<a href="mailto:{PROFILE.email}">{PROFILE.email}</a>
+					<button
+						type="button"
+						class="btn-sm-outline"
+						style="padding:3px 8px;font-size:10px;"
+						onclick={() => copyValue(PROFILE.email)}
+						data-cursor="COPY"
+					>
+						{t.copyBtn}
+					</button>
+				</div>
+			</div>
+			<div class="mini-row">
+				<span>{t.linkedin}</span>
+				<a href={PROFILE.linkedInUrl} target="_blank" rel="noreferrer">{PROFILE.linkedInHandle}</a>
+			</div>
+			<div class="mini-row">
+				<span>{t.location}</span>
+				<strong>{PROFILE.location}</strong>
+			</div>
 
-		<div style="margin-top:1.5rem">
-			<div class="card-kicker">{i18n.pick(ui.contact.availKicker)}</div>
-			<div class="tag-cloud">
-				{#each profile.availability as a}
-					<PillTag>{a}</PillTag>
-				{/each}
+			<div style="margin-top:1.5rem;">
+				<div class="card-kicker">{t.availKicker}</div>
+				<div class="tag-cloud">
+					{#each t.availTags as tag (tag)}
+						<span class="pill-tag">{tag}</span>
+					{/each}
+				</div>
 			</div>
 		</div>
-	</GlassCard>
 
-	<GlassCard>
-		<form class="form-stack" onsubmit={handleSubmit} novalidate>
-			<div class="card-kicker" style="margin-bottom:0">{i18n.pick(ui.contact.formKicker)}</div>
-			<Input id="c-name" label={i18n.pick(ui.contact.nameLabel)} placeholder={i18n.pick(ui.contact.namePh)} bind:value={name} required />
-			<Input id="c-email" type="email" label="Email" placeholder={i18n.pick(ui.contact.emailPh)} bind:value={email} required />
-			<Input id="c-subject" label={i18n.pick(ui.contact.subjectLabel)} placeholder={i18n.pick(ui.contact.subjectPh)} bind:value={subject} />
-			<Input id="c-message" type="textarea" label={i18n.pick(ui.contact.msgLabel)} placeholder={i18n.pick(ui.contact.msgPh)} bind:value={message} required />
-
-			<Button type="submit" variant="primary" fullWidth disabled={sending}>
-				{sending ? i18n.pick(ui.contact.sending) : i18n.pick(ui.contact.sendBtn)}
-			</Button>
-
-			{#if statusText}
-				<p class="form-status" class:err={!statusOk} role="status">{statusText}</p>
-			{/if}
+		<form class="glass-card" onsubmit={handleSubmit}>
+			<div class="card-kicker">{t.formKicker}</div>
+			<div class="form-group">
+				<label class="form-label" for="c-name">{t.nameLabel}</label>
+				<input id="c-name" class="form-input" type="text" placeholder={t.namePh} bind:value={name} />
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="c-email">{t.emailLabel}</label>
+				<input id="c-email" class="form-input" type="email" placeholder={t.emailPh} bind:value={email} />
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="c-subject">{t.subjectLabel}</label>
+				<input id="c-subject" class="form-input" type="text" placeholder={t.subjectPh} bind:value={subject} />
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="c-message">{t.messageLabel}</label>
+				<textarea id="c-message" class="form-textarea" placeholder={t.messagePh} bind:value={message}></textarea>
+			</div>
+			<button type="submit" id="c-btn" class="btn-primary" style="width:100%;" disabled={sending} data-cursor="OPEN">
+				{sending ? t.sendingBtn : t.sendBtn}
+			</button>
+			<div id="c-status" class="form-status" style="color:{statusColor};">{statusText}</div>
 		</form>
-	</GlassCard>
-</div>
-
-<style>
-	.contact-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.25rem;
-	}
-
-	:global(.contact-card) {
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-	}
-
-	.form-stack {
-		display: flex;
-		flex-direction: column;
-		gap: 0.9rem;
-	}
-
-	.form-status {
-		font-size: 0.82rem;
-		font-family: var(--font-mono);
-		color: #ffd1e3;
-		text-align: center;
-	}
-
-	.form-status.err {
-		color: #ff6b9e;
-	}
-
-	@media (max-width: 840px) {
-		.contact-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+	</div>
+</section>

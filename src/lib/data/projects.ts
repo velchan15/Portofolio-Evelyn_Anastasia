@@ -1,62 +1,65 @@
 import type { ProjectItem } from '$lib/types';
 
-export const projects: ProjectItem[] = [
+export const PROJECTS: ProjectItem[] = [
 	{
-		id: 'diskominfo-monitoring',
-		category: 'systems',
-		date: 'Agu – Des 2026',
-		badge: 'Diskominfo Jabar',
+		index: 0,
+		id: 'diskominfo',
+		cat: 'systems',
+		period: { en: 'Aug – Dec 2026', id: 'Agu – Des 2026' },
+		badge: { en: 'Diskominfo Jabar', id: 'Diskominfo Jabar' },
 		title: {
 			en: 'End-to-End Synthetic Monitoring & WhatsApp Alerting System',
-			id: 'End-to-End Synthetic Monitoring & WhatsApp Alerting System'
+			id: 'Sistem Synthetic Monitoring End-to-End & Peringatan WhatsApp'
 		},
 		org: 'Bidang APTIKA — Dinas Komunikasi dan Informatika Provinsi Jawa Barat',
-		summary: {
-			en: 'Automated monitoring system powered by dual headless browsers (Playwright & Puppeteer) to test regional government web availability and response latency, integrated with WhatsApp Baileys alerts, APTIKA Tools dashboard, and SMKI asset modules.',
+		desc: {
+			en: 'Automated monitoring system powered by dual headless browsers (Playwright & Puppeteer) to test regional government web service availability and latency, complete with WhatsApp Baileys alerts, APTIKA Tools dashboard, and SMKI asset module.',
 			id: 'Sistem pemantauan otomatis berbasis dual headless browser (Playwright & Puppeteer) untuk menguji ketersediaan serta waktu respons layanan web pemerintah daerah, dilengkapi peringatan otomatis via WhatsApp Baileys, dashboard APTIKA Tools, dan modul aset SMKI.'
 		},
 		tags: ['Playwright', 'Puppeteer', 'Node.js', 'Baileys', 'Railway'],
-		sim: 'aptika',
+		sim: 'diskominfo',
 		media: [],
-		docs: []
+		links: []
 	},
 	{
-		id: 'flyrank-ml',
-		category: 'ml',
-		date: 'Jul – Sep 2026',
-		badge: 'FlyRank AI',
+		index: 1,
+		id: 'flyrank',
+		cat: 'systems',
+		period: { en: 'Jul – Sep 2026', id: 'Jul – Sep 2026' },
+		badge: { en: 'FlyRank AI', id: 'FlyRank AI' },
 		title: {
 			en: 'Automated Predictive Analytics & ML Data Pipeline',
-			id: 'Automated Predictive Analytics & ML Data Pipeline'
+			id: 'Pipeline Analitik Prediktif Otomatis & Data ML'
 		},
 		org: 'FlyRank AI — Chicago, USA (Remote)',
-		summary: {
-			en: 'Built feature-processing pipelines and predictive ML models with Python and PyTorch for content performance classification and automated metric evaluation.',
+		desc: {
+			en: 'Developed a feature processing and machine learning modeling pipeline using Python and PyTorch for content performance classification and automated predictive metric evaluation.',
 			id: 'Pengembangan pipeline pemrosesan fitur dan pemodelan pembelajaran mesin menggunakan Python dan PyTorch untuk klasifikasi performa konten serta evaluasi metrik prediksi secara otomatis.'
 		},
 		tags: ['Python', 'PyTorch', 'Scikit-Learn', 'Data Preprocessing'],
 		sim: 'flyrank',
 		media: [],
-		docs: [
+		links: [
 			{
-				label: { en: 'View Internship Cert', id: 'Lihat Sertifikat Magang' },
-				href: 'assets/certificate/FlyRank_Internship.pdf',
-				mode: 'lightbox'
+				label: { en: '↗ Internship Cert', id: '↗ Sertifikat Magang' },
+				lightboxSrc: 'assets/certificate/FlyRank_Internship.pdf',
+				lightboxCaption: 'Certificate of Completion — FlyRank AI'
 			}
 		]
 	},
 	{
-		id: 'pln-dashboard',
-		category: 'ml',
-		date: 'Feb – Mar 2026',
-		badge: 'Score: 90.9',
+		index: 2,
+		id: 'pln',
+		cat: 'data',
+		period: { en: 'Feb – Mar 2026', id: 'Feb – Mar 2026' },
+		badge: { en: 'Score: 90.9', id: 'Skor: 90.9' },
 		title: {
-			en: 'Monitoring Dashboard & 2023–2025 Outage Data Analysis',
+			en: 'Outage Data Monitoring & Analysis Dashboard 2023–2025',
 			id: 'Dashboard Monitoring & Analisis Data Gangguan 2023–2025'
 		},
 		org: 'PT PLN (Persero) UP3 Bandung',
-		summary: {
-			en: 'Interactive 20kV distribution network reliability dashboard across 14 UP3 Bandung service areas, processing 3,500+ cable segments to map outage trends and cable composition (88.3% XLPE) for Dispatcher teams.',
+		desc: {
+			en: 'Interactive reliability monitoring system for 20kV distribution networks across 14 UP3 Bandung working areas, analyzing 3,500+ cable segments (XLPE dominant at 88.3%) for the Dispatcher team.',
 			id: 'Sistem monitoring interaktif keandalan jaringan distribusi 20kV di 14 wilayah kerja UP3 Bandung. Mengolah 3.500+ segmen kabel untuk memetakan tren gangguan dan kondisi kabel (dominasi XLPE 88.3%) bagi tim Dispatcher.'
 		},
 		tags: ['Big Data Analytics', 'Looker Studio', 'Power Query', 'Excel'],
@@ -65,40 +68,43 @@ export const projects: ProjectItem[] = [
 			{
 				type: 'image',
 				src: 'assets/projects/dashboard-monitoring-pln/home-dashboard.png',
-				alt: 'Dashboard Monitoring Data Gangguan 2023-2025'
+				alt: 'Dashboard PLN',
+				label: 'Dashboard Monitoring Data Gangguan 2023-2025',
+				icon: '📊'
 			},
 			{
 				type: 'video',
 				src: 'assets/experience/Monitoring Data Gangguan 2023-2025.mp4',
-				alt: 'Demo Video Monitoring Data Gangguan',
-				poster: 'assets/projects/dashboard-monitoring-pln/home-dashboard.png'
+				poster: 'assets/projects/dashboard-monitoring-pln/home-dashboard.png',
+				label: 'Monitoring Data Gangguan 2023-2025',
+				icon: '🎬'
 			}
 		],
-		docs: [
+		links: [
 			{
-				label: { en: 'Excel Data', id: 'Data Excel' },
-				href: 'assets/projects/dashboard-monitoring-pln/DATA GANGGUAN 2023-2025.xlsx',
-				mode: 'external'
+				label: { en: '📊 Excel Data', id: '📊 Data Excel' },
+				href: 'assets/projects/dashboard-monitoring-pln/DATA GANGGUAN 2023-2025.xlsx'
 			},
 			{
-				label: { en: 'View Report PDF', id: 'Lihat Laporan PDF' },
-				href: 'assets/projects/dashboard-monitoring-pln/MONITORING_DATA_GANGGUAN_2023-2025.pdf',
-				mode: 'lightbox'
+				label: { en: '📄 View Report', id: '📄 Lihat Laporan' },
+				lightboxSrc: 'assets/projects/dashboard-monitoring-pln/MONITORING_DATA_GANGGUAN_2023-2025.pdf',
+				lightboxCaption: 'Monitoring Data Gangguan 2023-2025'
 			}
 		]
 	},
 	{
-		id: 'sentiment-youtube',
-		category: 'ml',
-		date: 'Nov – Des 2025',
-		badge: 'Grade: A',
+		index: 3,
+		id: 'sentiment',
+		cat: 'data',
+		period: { en: 'Nov – Dec 2025', id: 'Nov – Des 2025' },
+		badge: { en: 'Grade: A', id: 'Nilai: A' },
 		title: {
 			en: 'Lexicon-Based Sentiment Analysis on YouTube Comments',
-			id: 'Lexicon-Based Sentiment Analysis on YouTube Comments'
+			id: 'Analisis Sentimen Berbasis Leksikon pada Komentar YouTube'
 		},
 		org: 'Praktikum Sistem Telekomunikasi III — UPI',
-		summary: {
-			en: 'Comprehensive sentiment analysis of YouTube comments covering technology and environment topics via automated scraping pipelines and NLP scoring.',
+		desc: {
+			en: 'Comprehensive sentiment analysis on technology and environmental YouTube video comments using an automated scraping pipeline and natural language processing.',
 			id: 'Analisis sentimen komprehensif pada komentar video YouTube bertema teknologi dan lingkungan menggunakan pipeline scraping otomatis dan pemrosesan bahasa alami.'
 		},
 		tags: ['Web Scraping', 'Python', 'Pandas', 'NLP', 'Matplotlib'],
@@ -107,29 +113,32 @@ export const projects: ProjectItem[] = [
 			{
 				type: 'image',
 				src: 'assets/projects/sentimen-lexicon/hasildata.jpg',
-				alt: 'Lexicon-Based Sentiment Analysis'
+				alt: 'Hasil Data Sentimen',
+				label: 'Lexicon-Based Sentiment Analysis',
+				icon: '💬'
 			}
 		],
-		docs: [
+		links: [
 			{
-				label: { en: 'Download Notebook', id: 'Unduh Notebook' },
+				label: { en: '📓 Download Notebook', id: '📓 Unduh Notebook' },
 				href: 'assets/projects/sentimen-lexicon/2312101_EVELEYN_ANASTASIA_Tugas_Scraping_Data_Komentar_di_Youtube.ipynb',
-				mode: 'download'
+				download: true
 			}
 		]
 	},
 	{
-		id: 'purestream-iot',
-		category: 'iot',
-		date: 'Okt – Des 2025',
-		badge: 'Grade: A-',
+		index: 4,
+		id: 'purestream',
+		cat: 'iot',
+		period: { en: 'Oct – Dec 2025', id: 'Okt – Des 2025' },
+		badge: { en: 'Grade: A-', id: 'Nilai: A-' },
 		title: {
 			en: 'PureStream IoT — Real-Time Water Quality Monitoring',
 			id: 'PureStream IoT — Pemantauan Kualitas Air Real-Time'
 		},
 		org: 'Internet of Things — UPI',
-		summary: {
-			en: 'Real-time water quality telemetry built on ESP32 integrating DS18B20 temperature, pH-4502C, and turbidity sensors connected to a Blynk IoT dashboard with automated alerts.',
+		desc: {
+			en: 'Real-time water quality monitoring system built with ESP32 integrating DS18B20 temperature, pH-4502C, and turbidity sensors connected to a Blynk IoT cloud dashboard with automated alerts.',
 			id: 'Sistem pemantauan kualitas air real-time berbasis ESP32 dengan integrasi sensor suhu DS18B20, pH-4502C, dan turbidity yang terhubung ke cloud dashboard Blynk IoT dengan peringatan otomatis.'
 		},
 		tags: ['ESP32', 'C++', 'Arduino IDE', 'Blynk IoT'],
@@ -138,28 +147,33 @@ export const projects: ProjectItem[] = [
 			{
 				type: 'image',
 				src: 'assets/projects/purestream-iot/Skematik.jpg',
-				alt: 'Skematik PureStream IoT'
+				alt: 'Skematik PureStream',
+				label: 'Skematik PureStream IoT',
+				icon: '💧'
 			},
 			{
 				type: 'image',
 				src: 'assets/projects/purestream-iot/InShot_20260122_082125944.jpg',
-				alt: 'Rangkaian Hardware PureStream IoT'
+				alt: 'Rangkaian PureStream',
+				label: 'Rangkaian Hardware PureStream IoT',
+				icon: '🔌'
 			}
 		],
-		docs: []
+		links: []
 	},
 	{
-		id: 'bahterra-web',
-		category: 'web',
-		date: 'Des 2024',
-		badge: 'Grade: A-',
+		index: 5,
+		id: 'bahterra',
+		cat: 'data',
+		period: { en: 'Dec 2024', id: 'Des 2024' },
+		badge: { en: 'Grade: A-', id: 'Nilai: A-' },
 		title: {
-			en: 'Website Bahterra — Class Administration Platform',
+			en: 'Bahterra Website — Class Administration Platform',
 			id: 'Website Bahterra — Platform Administrasi Kelas'
 		},
 		org: 'Algoritma dan Pemrograman — UPI',
-		summary: {
-			en: 'Full-stack class administration and information hub built with Node.js, EJS template engine, and PostgreSQL database.',
+		desc: {
+			en: 'Class administration and information hub powered by a Node.js server, EJS template engine, and PostgreSQL database.',
 			id: 'Platform administrasi dan pusat informasi kelas berbasis server Node.js, template engine EJS, dan basis data PostgreSQL.'
 		},
 		tags: ['Node.js', 'EJS', 'PostgreSQL'],
@@ -168,28 +182,33 @@ export const projects: ProjectItem[] = [
 			{
 				type: 'image',
 				src: 'assets/projects/bahtera-web/home.png',
-				alt: 'Platform Bahterra'
+				alt: 'Website Bahterra',
+				label: 'Platform Bahterra',
+				icon: '🌐'
 			},
 			{
 				type: 'image',
 				src: 'assets/projects/bahtera-web/login.png',
-				alt: 'Autentikasi Bahterra'
+				alt: 'Login Bahterra',
+				label: 'Autentikasi Bahterra',
+				icon: '🔐'
 			}
 		],
-		docs: []
+		links: []
 	},
 	{
-		id: 'airsafe-house',
-		category: 'iot',
-		date: 'Des 2024',
-		badge: 'Grade: A',
+		index: 6,
+		id: 'airsafe',
+		cat: 'iot',
+		period: { en: 'Dec 2024', id: 'Des 2024' },
+		badge: { en: 'Grade: A', id: 'Nilai: A' },
 		title: {
-			en: 'Air Safe House — Gas Leak Detection Prototype',
+			en: 'Air Safe House — Gas Leak Detection System',
 			id: 'Air Safe House — Sistem Pendeteksi Kebocoran Gas'
 		},
 		org: 'Microprocessor — UPI',
-		summary: {
-			en: 'System design and hardware prototype for detecting gas leaks using Arduino and MQ-135 sensor with LCD readout and automated buzzer alarm.',
+		desc: {
+			en: 'Hardware prototype and system design for indoor gas leak detection using Arduino and an MQ-135 sensor with an LCD indicator and automatic buzzer alarm.',
 			id: 'Perancangan sistem dan purwarupa perangkat keras pendeteksi kebocoran gas berbasis Arduino dan sensor MQ-135 dengan indikator LCD serta alarm suara otomatis.'
 		},
 		tags: ['Arduino', 'MQ-135', 'Wokwi', 'Hardware Prototype'],
@@ -198,28 +217,31 @@ export const projects: ProjectItem[] = [
 			{
 				type: 'video',
 				src: 'assets/projects/airsafe-house/airsafehouse.mp4',
-				alt: 'Demo Air Safe House'
+				label: 'Demo Air Safe House',
+				icon: '🎬'
 			},
 			{
 				type: 'video',
 				src: 'assets/projects/airsafe-house/rangkaian.mp4',
-				alt: 'Rangkaian Air Safe House'
+				label: 'Rangkaian Air Safe House',
+				icon: '🎬'
 			}
 		],
-		docs: []
+		links: []
 	},
 	{
-		id: 'pendataan-spp',
-		category: 'web',
-		date: '2022',
-		badge: 'Score: 88.5',
+		index: 7,
+		id: 'spp',
+		cat: 'data',
+		period: { en: '2022', id: '2022' },
+		badge: { en: 'Score: 88.5', id: 'Skor: 88.5' },
 		title: {
-			en: 'School Tuition (SPP) Data Management System',
+			en: 'School Tuition (SPP) Management System',
 			id: 'Sistem Pendataan SPP Sekolah'
 		},
 		org: 'SMK Gracia Bandung',
-		summary: {
-			en: 'Web application for recording and managing school tuition administration built with Laravel and MySQL.',
+		desc: {
+			en: 'School tuition (SPP) administration and payment record web application built with Laravel and MySQL.',
 			id: 'Aplikasi pengelolaan dan pencatatan administrasi sumbangan pembinaan pendidikan (SPP) sekolah berbasis Laravel dan MySQL.'
 		},
 		tags: ['Laravel', 'PHP', 'MySQL', 'Bootstrap'],
@@ -228,9 +250,11 @@ export const projects: ProjectItem[] = [
 			{
 				type: 'image',
 				src: 'assets/projects/pendataan-spp/Website Pendataan SPP_page-0001.jpg',
-				alt: 'Sistem Pendataan SPP'
+				alt: 'Sistem SPP',
+				label: 'Sistem Pendataan SPP',
+				icon: '🧾'
 			}
 		],
-		docs: []
+		links: []
 	}
 ];

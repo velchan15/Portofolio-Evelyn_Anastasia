@@ -1,60 +1,137 @@
-import type { AboutPhoto, StatItem } from '$lib/types';
+import type { AboutPhoto, Bilingual, SoftSkillItem, StatItem } from '$lib/types';
 
-export const profile = {
+export const PROFILE = {
 	name: 'Evelyn Anastasia',
-	shortBrand: 'Evelyn Anastasia',
-	program: 'Telecommunication System',
-	university: 'Indonesia University of Education',
-	universityId: 'Universitas Pendidikan Indonesia (UPI)',
-	cohort: '2023',
-	location: 'Bandung, West Java',
-	phone: '+62 895 1100 61066',
+	monogram: 'EA',
 	email: 'anastasia20@upi.edu',
-	avatar: 'assets/copy.jpg',
-	cvPdf: 'assets/CV Evelyn Anastasia.pdf',
-	cvDownloadName: 'CV_Evelyn_Anastasia.pdf',
-	cvPreview: 'assets/cv_preview.png',
-	socials: [
-		{ label: 'Email', href: 'mailto:anastasia20@upi.edu', external: false },
-		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/anstevelynnn/', external: true },
-		{ label: 'GitHub', href: 'https://www.github.com/velchan15/', external: true },
-		{ label: 'Instagram', href: 'https://www.instagram.com/ivurinnn_/', external: true }
+	phone: '+62 895 1100 61066',
+	location: 'Bandung, West Java',
+	linkedInUrl: 'https://www.linkedin.com/in/anstevelynnn/',
+	linkedInHandle: 'anstevelynnn',
+	githubUrl: 'https://www.github.com/velchan15/',
+	instagramUrl: 'https://www.instagram.com/ivurinnn_/'
+};
+
+export const ROLE_LISTS: Record<'en' | 'id', string[]> = {
+	en: [
+		'Network Operations & Reliability',
+		'IoT Hardware & Embedded ESP32',
+		'End-to-End Synthetic Monitoring',
+		'Data Analytics & ML Pipelines'
 	],
-	availability: ['Internship', 'Collaboration', 'Remote', 'Hybrid', 'On-site'],
-	bio: {
-		en: [
-			"Hello, I'm Evelyn Anastasia. I build at the intersection of network integration, programming, IoT, machine learning, and data analytics. As a Telecommunication System undergraduate student at Universitas Pendidikan Indonesia (UPI), my experience spans implementing IoT-based environmental monitoring, developing automated web synthetic monitoring systems, and optimizing 20kV distribution network reliability through data analysis during my internship at PT PLN (Persero) UP3 Bandung.",
-			'Technology is more than just writing code; I focus on transforming complex data into actionable insights and actively contribute to mentoring the next generation of tech enthusiasts.'
-		],
-		id: [
-			'Halo, saya Evelyn Anastasia. Saya berkarya di persimpangan integrasi jaringan, pemrograman, IoT, machine learning, dan analitik data. Sebagai mahasiswi Sistem Telekomunikasi di Universitas Pendidikan Indonesia (UPI), pengalaman saya mencakup implementasi pemantauan lingkungan berbasis IoT, pengembangan sistem synthetic monitoring web otomatis, hingga optimasi keandalan jaringan distribusi 20kV melalui analisis data saat magang di PT PLN (Persero) UP3 Bandung.',
-			'Teknologi bagi saya lebih dari sekadar menulis kode; saya berfokus mengubah data kompleks menjadi insight yang dapat ditindaklanjuti serta aktif mendampingi generasi baru penggiat teknologi.'
-		]
-	},
-	softSkills: [
-		{ en: 'Analytical Thinking', id: 'Berpikir Analitis' },
-		{ en: 'Problem Solving', id: 'Pemecahan Masalah' },
-		{ en: 'Technical Mentorship', id: 'Mentoring Teknis' },
-		{ en: 'Cross-functional Collaboration', id: 'Kolaborasi Lintas Tim' },
-		{ en: 'Adaptability & Continuous Learning', id: 'Adaptif & Pembelajar Aktif' }
+	id: [
+		'Operasi & Keandalan Jaringan',
+		'Perangkat IoT & ESP32',
+		'Synthetic Monitoring End-to-End',
+		'Analitik Data & Pipeline ML'
 	]
 };
 
-export const stats: StatItem[] = [
-	{ value: '5', label: { en: 'Internships', id: 'Magang' } },
-	{ value: '20+', label: { en: 'Certificates', id: 'Sertifikat' } },
-	{ value: '8+', label: { en: 'Projects', id: 'Proyek' } },
-	{ value: '2023', label: { en: 'UPI Cohort', id: 'Angkatan UPI' } }
+export const SPEC_ROWS: { label: Bilingual; value: Bilingual }[] = [
+	{ label: { en: 'University', id: 'Universitas' }, value: { en: 'UPI Bandung', id: 'UPI Bandung' } },
+	{ label: { en: 'Program', id: 'Program Studi' }, value: { en: 'Telecom System', id: 'Sistem Telekomunikasi' } },
+	{ label: { en: 'Cohort', id: 'Angkatan' }, value: { en: '2023', id: '2023' } },
+	{ label: { en: 'Internships', id: 'Magang' }, value: { en: '5 Roles', id: '5 Pengalaman' } },
+	{ label: { en: 'Certificates', id: 'Sertifikat' }, value: { en: '23 Verified', id: '23 Terverifikasi' } },
+	{ label: { en: 'Projects', id: 'Proyek' }, value: { en: '8 Featured', id: '8 Unggulan' } },
+	{ label: { en: 'Location', id: 'Lokasi' }, value: { en: 'Bandung, ID', id: 'Bandung, ID' } }
 ];
 
-export const aboutPhotos: AboutPhoto[] = [
-	{ src: 'assets/about/gardutblg.jpg', caption: 'Gardu TBIG', tag: { en: 'Field Visit', id: 'Kunjungan Lapangan' } },
-	{ src: 'assets/about/kerja.jpg', caption: 'PLN Internship', tag: { en: 'Internship', id: 'Magang PLN' } },
-	{ src: 'assets/about/mentoring-guru.jpg', caption: 'Mentoring Guru', tag: { en: 'Speaker', id: 'Pemateri' } },
-	{ src: 'assets/about/gardu-upi.jpg', caption: 'Gardu UPI', tag: { en: 'Inspection', id: 'Inspeksi' } },
-	{ src: 'assets/about/praktikum1.jpg', caption: 'Praktikum 1', tag: { en: 'Lab Work', id: 'Praktikum' } },
-	{ src: 'assets/about/kerja2.jpg', caption: 'PLN Field', tag: { en: 'Field Work', id: 'Lapangan' } },
-	{ src: 'assets/about/dispatcher.jpg', caption: 'Dispatcher', tag: { en: 'SCADA Room', id: 'Ruang Dispatcher' } },
-	{ src: 'assets/about/praktikum2.jpg', caption: 'Praktikum 2', tag: { en: 'Lab Work', id: 'Praktikum' } },
-	{ src: 'assets/about/mentoring-smk.jpg', caption: 'Mentoring Siswa', tag: { en: 'Mentor', id: 'Mentor' } }
+export const MARQUEE_ITEMS: Record<'en' | 'id', string[]> = {
+	en: [
+		'PT PLN (Persero) UP3 Bandung',
+		'Diskominfo Jabar • APTIKA',
+		'FlyRank AI • Chicago',
+		'ESP32 & Arduino IDE',
+		'Playwright & Puppeteer',
+		'Looker Studio & Big Data',
+		'PyTorch & NLP',
+		'Fiber Optics & SCADA'
+	],
+	id: [
+		'PT PLN (Persero) UP3 Bandung',
+		'Diskominfo Jabar • APTIKA',
+		'FlyRank AI • Chicago',
+		'ESP32 & Arduino IDE',
+		'Playwright & Puppeteer',
+		'Looker Studio & Big Data',
+		'PyTorch & NLP',
+		'Serat Optik & SCADA'
+	]
+};
+
+export const STATS: StatItem[] = [
+	{ target: 5, label: { en: 'Internships', id: 'Magang' } },
+	{ target: 23, label: { en: 'Certificates', id: 'Sertifikat' } },
+	{ target: 8, label: { en: 'Projects', id: 'Proyek' } },
+	{ target: 2023, label: { en: 'UPI Cohort', id: 'Angkatan UPI' } }
+];
+
+export const ACADEMIC_ROWS: { label: Bilingual; value: Bilingual }[] = [
+	{
+		label: { en: 'University', id: 'Universitas' },
+		value: { en: 'Indonesia University of Education', id: 'Universitas Pendidikan Indonesia' }
+	},
+	{
+		label: { en: 'Program', id: 'Program Studi' },
+		value: { en: 'Telecommunication System', id: 'Sistem Telekomunikasi' }
+	},
+	{
+		label: { en: 'Location', id: 'Lokasi' },
+		value: { en: 'Bandung, West Java', id: 'Bandung, Jawa Barat' }
+	},
+	{
+		label: { en: 'Class of', id: 'Angkatan' },
+		value: { en: '2023', id: '2023' }
+	}
+];
+
+export const ABOUT_PHOTOS: AboutPhoto[] = [
+	{ src: 'assets/about/gardutblg.jpg', title: { en: 'Gardu TBIG', id: 'Gardu TBIG' }, icon: '📡' },
+	{ src: 'assets/about/kerja.jpg', title: { en: 'PLN Internship', id: 'Magang PLN' }, icon: '⚡' },
+	{ src: 'assets/about/mentoring-guru.jpg', title: { en: 'Mentoring Guru', id: 'Mentoring Guru' }, icon: '👩‍🏫' },
+	{ src: 'assets/about/gardu-upi.jpg', title: { en: 'Gardu UPI', id: 'Gardu UPI' }, icon: '🔌' },
+	{ src: 'assets/about/praktikum1.jpg', title: { en: 'Praktikum 1', id: 'Praktikum 1' }, icon: '🔬' },
+	{ src: 'assets/about/kerja2.jpg', title: { en: 'PLN Field', id: 'Lapangan PLN' }, icon: '🛠️' },
+	{ src: 'assets/about/dispatcher.jpg', title: { en: 'Dispatcher', id: 'Dispatcher' }, icon: '🖥️' },
+	{ src: 'assets/about/praktikum2.jpg', title: { en: 'Praktikum 2', id: 'Praktikum 2' }, icon: '⚙️' },
+	{ src: 'assets/about/mentoring-smk.jpg', title: { en: 'Mentoring Siswa', id: 'Mentoring Siswa' }, icon: '💻' }
+];
+
+export const SOFT_SKILLS: SoftSkillItem[] = [
+	{
+		label: { en: 'Analytical Thinking', id: 'Berpikir Analitis' },
+		insight: {
+			en: 'Evaluated 3,500+ 20kV cable segments at PT PLN UP3 Bandung to isolate failure trends.',
+			id: 'Mengevaluasi 3.500+ segmen kabel 20kV di PT PLN UP3 Bandung untuk memetakan tren gangguan.'
+		}
+	},
+	{
+		label: { en: 'Problem Solving', id: 'Pemecahan Masalah' },
+		insight: {
+			en: 'Diagnosed synthetic monitoring edge cases across Playwright & Puppeteer at Diskominfo Jabar.',
+			id: 'Mendiagnosis edge case synthetic monitoring di Playwright & Puppeteer pada Diskominfo Jabar.'
+		}
+	},
+	{
+		label: { en: 'Technical Mentorship', id: 'Mentorship Teknis' },
+		insight: {
+			en: 'Mentored SMA YWKA students, SD Pasawahan Kidul teachers, and junior web developers.',
+			id: 'Membimbing siswa SMA YWKA, guru SD Pasawahan Kidul, dan pengembang web pemula.'
+		}
+	},
+	{
+		label: { en: 'Cross-functional Collaboration', id: 'Kolaborasi Lintas Fungsi' },
+		insight: {
+			en: 'Collaborated across BEM REMA UPI, Diskominfo APTIKA, FlyRank AI remote team, and PLN dispatchers.',
+			id: 'Berkolaborasi bersama BEM REMA UPI, Diskominfo APTIKA, tim jarak jauh FlyRank AI, dan dispatcher PLN.'
+		}
+	},
+	{
+		label: { en: 'Adaptability & Continuous Learning', id: 'Adaptabilitas & Belajar Berkelanjutan' },
+		insight: {
+			en: 'Earned 23 verified certifications spanning AI, IoT, Data Science, Cloud, and Cybersecurity.',
+			id: 'Meraih 23 sertifikasi terverifikasi di bidang AI, IoT, Sains Data, Cloud, dan Keamanan Siber.'
+		}
+	}
 ];

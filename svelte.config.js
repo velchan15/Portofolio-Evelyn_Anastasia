@@ -11,7 +11,13 @@ const config = {
 			fallback: 'index.html',
 			precompress: false,
 			strict: false
-		})
+		}),
+		prerender: {
+			handleHttpError: ({ path, message }) => {
+				if (path.startsWith('/assets/')) return;
+				throw new Error(message);
+			}
+		}
 	}
 };
 

@@ -1,61 +1,60 @@
-import { browser } from '$app/environment';
+import type { SfxType } from './types';
 
-let ctx: AudioContext | null = null;
-let enabled = false;
+let audioCtx: AudioContext | null = null;
+let sfxEnabled = false;
 
-export function isSfxEnabled(): boolean {
-	return enabled;
+export function setSfxState(next: boolean): void {
+	sfxEnabled = next;
+	if (next) sfx('ping');
 }
 
-export function setSfxEnabled(next: boolean): void {
-	enabled = next;
-	if (browser) {
-		try {
-			localStorage.setItem('ea_sfx', next ? '1' : '0');
-		} catch {
-			// ignore storage restrictions
-		}
-	}
-	if (next) playTone(620, 0.055, 'sine', 0.03);
+export function getSfxState(): boolean {
+	return sfxEnabled;
 }
 
-export function hydrateSfx(): boolean {
-	if (!browser) return false;
-	try {
-		enabled = localStorage.getItem('ea_sfx') === '1';
-	} catch {
-		enabled = false;
-	}
-	return enabled;
-}
-
-export function playTone(
-	freq = 520,
-	duration = 0.045,
-	type: OscillatorType = 'triangle',
-	volume = 0.025
-): void {
-	if (!browser || !enabled) return;
+/**
+ * Exact Web Audio API synthesizer matching index.html (ping / alarm / click / tick).
+ */
+export function sfx(type: SfxType = 'click'): void {
+	if (!sfxEnabled || typeof window === 'undefined') return;
 	try {
 		const AudioCtor =
 			window.AudioContext ||
-			(window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+			(window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 		if (!AudioCtor) return;
-		if (!ctx) ctx = new AudioCtor();
-		if (ctx.state === 'suspended') {
-			ctx.resume().catch(() => {});
+		if (!audioCtx) audioCtx = new AudioCtor();
+		if (audioCtx.state === 'suspended') {
+			audioCtx.resume().catch(() => {});
 		}
-		const osc = ctx.createOscillator();
-		const gain = ctx.createGain();
-		osc.type = type;
-		osc.frequency.setValueAtTime(freq, ctx.currentTime);
-		gain.gain.setValueAtTime(volume, ctx.currentTime);
-		gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-		osc.connect(gain);
-		gain.connect(ctx.destination);
-		osc.start();
-		osc.stop(ctx.currentTime + duration);
+		const o = audioCtx.createOscillator();
+		const g = audioCtx.createGain();
+		o.connect(g);
+		g.connect(audioCtx.destination);
+		const now = audioCtx.currentTime;
+		if (type === 'ping') {
+			o.type = 'sine';
+			o.frequency.setValueAtTime(760, now);
+			o.frequency.exponentialRampToValueAtTime(1180, now + 0.12);
+			g.gain.setValueAtTime(0.06, now);
+			g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+			o.start(now);
+			o.stop(now + 0.26);
+		} else if (type === 'alarm') {
+			o.type = 'sawtooth';
+			o.frequency.setValueAtTime(220, now);
+			g.gain.setValueAtTime(0.05, now);
+			g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+			o.start(now);
+			o.stop(now + 0.17);
+		} else {
+			o.type = 'triangle';
+			o.frequency.setValueAtTime(type === 'click' ? 600 : 880, now);
+			g.gain.setValueAtTime(0.035, now);
+			g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+			o.start(now);
+			o.stop(now + 0.05);
+		}
 	} catch {
-		// ignore audio block errors
+		// Ignore Web Audio blocks or unsupported browsers
 	}
 }

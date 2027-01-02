@@ -1,142 +1,153 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import SectionHeader from '$lib/components/atoms/SectionHeader.svelte';
 	import { fallbackPosts } from '$lib/data/blog';
 	import { fetchBlogPosts, isFirebaseConfigured } from '$lib/firebase';
+	import { resolveAssetUrl } from '$lib/assets';
+	import { sfx } from '$lib/audio';
+	import { appState, openLightbox } from '$lib/state.svelte';
+	import { uiFor } from '$lib/i18n.svelte';
 	import type { BlogPost } from '$lib/types';
-	import { i18n, ui } from '$lib/i18n.svelte';
-	import SectionHeader from '../atoms/SectionHeader.svelte';
-	import GlassCard from '../atoms/GlassCard.svelte';
-	import Badge from '../atoms/Badge.svelte';
-	import Button from '../atoms/Button.svelte';
 
-	let posts = $state<BlogPost[]>(fallbackPosts);
-	let selected = $state<BlogPost | null>(null);
-	let usingSeed = $state(true);
+	const t = $derived(uiFor(appState.lang).blog);
 
-	onMount(async () => {
-		if (!isFirebaseConfigured()) return;
-		const remote = await fetchBlogPosts();
-		if (remote && remote.length > 0) {
-			posts = remote;
-			usingSeed = false;
+	let loading = $state(true);
+	let usingFallback = $state(false);
+	let posts = $state<BlogPost[]>([]);
+	let activePost = $state<BlogPost | null>(null);
+
+	function openPost(post: BlogPost) {
+		activePost = post;
+		sfx('click');
+		if (typeof document !== 'undefined') {
+			document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
 		}
+	}
+
+	function closeBlog() {
+		activePost = null;
+		sfx('click');
+	}
+
+	onMount(() => {
+		window.closeBlog = closeBlog;
+		(async () => {
+			if (!isFirebaseConfigured()) {
+				posts = fallbackPosts;
+				usingFallback = true;
+				loading = false;
+				return;
+			}
+			const live = await fetchBlogPosts();
+			if (live === null) {
+				posts = fallbackPosts;
+				usingFallback = true;
+			} else {
+				posts = live;
+				usingFallback = false;
+			}
+			loading = false;
+		})();
 	});
 </script>
 
-<SectionHeader
-	prefix={i18n.pick(ui.blog.titlePrefix)}
-	accent={i18n.pick(ui.blog.titleAccent)}
-	subtitle={i18n.pick(ui.blog.subtitle)}
-/>
+<section id="blog" class="section-block">
+	<SectionHeader
+		eyebrow={t.eyebrow}
+		titlePre={t.titlePre}
+		titleAccent={t.titleAccent}
+		titlePost={t.titlePost}
+		subtitle={t.subtitle}
+	/>
 
-{#if usingSeed}
-	<p class="seed-note">{i18n.pick(ui.blog.seedNotice)}</p>
-{/if}
-
-{#if selected}
-	<GlassCard padding="lg">
-		<div style="margin-bottom:1rem">
-			<Button variant="outline" size="sm" onclick={() => (selected = null)}>
-				{i18n.pick(ui.blog.back)}
-			</Button>
+	{#if !activePost}
+		<div id="blog-list-view">
+			<div id="blog-grid" class="blog-grid">
+				{#if loading}
+					<div class="loading-line">{t.loading}</div>
+				{:else if posts.length === 0}
+					<div class="loading-line">{t.empty}</div>
+				{:else}
+					{#if usingFallback}
+						<div class="loading-line" style="padding:8px 0 4px;color:var(--muted);">{t.localNote}</div>
+					{/if}
+					{#each posts as post (post.id)}
+						<button
+							type="button"
+							class="glass-card blog-card-click"
+							style="width:100%;text-align:left;"
+							onclick={() => openPost(post)}
+						>
+							{#if post.heroImage}
+								<img
+									src={resolveAssetUrl(post.heroImage)}
+									alt={post.title}
+									class="blog-hero"
+									style="max-height:190px;margin-bottom:6px;"
+									loading="lazy"
+								/>
+							{/if}
+							<div>
+								<div class="cert-top" style="margin-bottom:8px;">
+									<span class="date-badge">{post.category}</span>
+									<span style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);">{post.date}</span>
+								</div>
+								<div class="card-title" style="font-size:1.05rem;margin-bottom:6px;">{post.title}</div>
+								<p class="body-text" style="font-size:13px;">{post.excerpt}</p>
+							</div>
+							<div style="font-family:var(--font-mono);font-size:11px;color:var(--pink);margin-top:6px;">
+								{t.readMore} · {post.readTime}
+							</div>
+						</button>
+					{/each}
+				{/if}
+			</div>
 		</div>
-		{#if selected.heroImage}
-			<img src={selected.heroImage} alt={selected.title} class="detail-hero" loading="lazy" />
-		{/if}
-		{#if selected.videoEmbed}
-			<iframe src={selected.videoEmbed} title={selected.title} class="detail-video" allowfullscreen></iframe>
-		{/if}
-		<Badge variant="date">{selected.category}</Badge>
-		<h3 class="detail-title">{selected.title}</h3>
-		<p class="card-org">{selected.date} &bull; {selected.readTime}</p>
-		<div class="detail-body">
-			{#each selected.content as p}
-				<p class="body-text">{p}</p>
-			{/each}
-		</div>
-	</GlassCard>
-{:else}
-	<div class="blog-grid">
-		{#each posts as post (post.id)}
-			<GlassCard clickable hoverable onclick={() => (selected = post)}>
-				<div class="post-meta">
-					<Badge variant="date">{post.category}</Badge>
-					<span class="read-time">{post.date} &bull; {post.readTime}</span>
+	{:else}
+		<div id="blog-detail-view" class="glass-card" style="display:block;">
+			<button type="button" class="btn-sm-outline" onclick={closeBlog} style="margin-bottom:1rem;">
+				{t.backBtn}
+			</button>
+			{#if activePost.heroImage}
+				<img
+					id="bd-hero"
+					class="blog-hero"
+					alt={activePost.title}
+					src={resolveAssetUrl(activePost.heroImage)}
+				/>
+			{/if}
+			{#if activePost.videoEmbed}
+				<iframe
+					id="bd-video"
+					class="blog-video"
+					src={activePost.videoEmbed}
+					title={activePost.title}
+					frameborder="0"
+					allowfullscreen
+				></iframe>
+			{/if}
+			<div class="date-badge" id="bd-cat">{activePost.category}</div>
+			<h2 class="card-title" id="bd-title" style="font-size:1.6rem;margin:0.5rem 0;">{activePost.title}</h2>
+			<p class="card-org" id="bd-meta">{activePost.date} — by Evelyn Anastasia</p>
+			<div class="body-text" id="bd-content" style="margin-top:1rem;">
+				{#each activePost.content as para, pi (pi)}
+					<p style="margin-bottom:12px;">{para}</p>
+				{/each}
+			</div>
+			{#if activePost.gallery && activePost.gallery.length > 0}
+				<div id="bd-gallery" class="media-gallery">
+					{#each activePost.gallery as imgSrc (imgSrc)}
+						<!-- svelte-ignore a11y_click_events_have_key_events -->
+						<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+						<img
+							src={resolveAssetUrl(imgSrc)}
+							alt={activePost.title}
+							loading="lazy"
+							onclick={() => openLightbox(imgSrc, activePost!.title)}
+						/>
+					{/each}
 				</div>
-				<h3 class="card-title post-title">{post.title}</h3>
-				<p class="body-text">{post.excerpt}</p>
-				<span class="tap-hint">{i18n.pick(ui.blog.readMore)}</span>
-			</GlassCard>
-		{/each}
-	</div>
-{/if}
-
-<style>
-	.seed-note {
-		text-align: center;
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		color: var(--text-muted);
-		margin: -1.1rem 0 1.4rem;
-	}
-
-	.blog-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.15rem;
-	}
-
-	.post-meta {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 0.45rem;
-		flex-wrap: wrap;
-	}
-
-	.read-time {
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		color: var(--text-muted);
-	}
-
-	.post-title {
-		margin: 0.65rem 0 0.5rem;
-	}
-
-	.detail-hero {
-		width: 100%;
-		max-height: 360px;
-		object-fit: cover;
-		border-radius: 14px;
-		margin-bottom: 1.1rem;
-	}
-
-	.detail-video {
-		width: 100%;
-		aspect-ratio: 16 / 9;
-		border: 0;
-		border-radius: 14px;
-		margin-bottom: 1.1rem;
-	}
-
-	.detail-title {
-		font-family: var(--font-display);
-		font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-		color: #fff;
-		margin-top: 0.7rem;
-	}
-
-	.detail-body {
-		display: flex;
-		flex-direction: column;
-		gap: 0.85rem;
-		margin-top: 0.9rem;
-	}
-
-	@media (max-width: 960px) {
-		.blog-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+			{/if}
+		</div>
+	{/if}
+</section>

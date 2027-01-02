@@ -1,157 +1,196 @@
 <script lang="ts">
-	import type { LightboxState } from '$lib/types';
-	import { assetUrl, getFallbackCandidates } from '$lib/config';
-	import { i18n, ui } from '$lib/i18n.svelte';
+	import {
+		buildAssetCandidates,
+		getNextAssetCandidate,
+		isIncompleteAssetPath,
+		resolveAssetUrl
+	} from '$lib/assets';
+	import { sfx } from '$lib/audio';
+	import { appState, closeLightbox } from '$lib/state.svelte';
+	import { uiFor } from '$lib/i18n.svelte';
 
-	interface Props {
-		state: LightboxState;
-		onClose: () => void;
-	}
+	const t = $derived(uiFor(appState.lang).lightbox);
+	const lb = $derived(appState.lightbox);
 
-	let { state: lb, onClose }: Props = $props();
-
+	let zoomed = $state(false);
+	let mediaFailed = $state(false);
+	let pdfLoading = $state(false);
 	let resolvedSrc = $state('');
-	let fbIdx = $state(0);
-	let imgFailed = $state(false);
+
+	const cleanSrc = $derived(lb.src.split('?')[0].toLowerCase());
+	const isIncomplete = $derived(lb.open && isIncompleteAssetPath(lb.src));
+	const isPdf = $derived(cleanSrc.endsWith('.pdf'));
+	const isVid = $derived(/\.(mp4|webm|ogg)$/i.test(cleanSrc));
+
+	async function resolvePdfUrl(rawPath: string, signal: AbortSignal): Promise<string> {
+		const candidates = buildAssetCandidates(rawPath);
+		if (candidates.length === 0) return '';
+		// Try local / same-origin first; if 404 (e.g. dev without static/assets/), fall back to CDN/GitHub
+		for (const url of candidates) {
+			try {
+				const res = await fetch(url, { method: 'HEAD', signal });
+				if (res.ok) {
+					const ct = (res.headers.get('content-type') || '').toLowerCase();
+					// Avoid accepting SvelteKit SPA fallback HTML as a PDF
+					if (!ct.includes('text/html')) return url;
+				}
+			} catch (err) {
+				if ((err as { name?: string })?.name === 'AbortError') return '';
+				// Cross-origin HEAD blocked or network error: try next candidate
+			}
+		}
+		// Fallback to first remote HTTPS candidate if HEAD probes were blocked by CORS
+		const remote = candidates.find((u) => /^https?:\/\//i.test(u));
+		return remote || candidates[0];
+	}
 
 	$effect(() => {
 		if (!lb.open) return;
-		resolvedSrc = assetUrl(lb.src);
-		fbIdx = 0;
-		imgFailed = false;
+		zoomed = false;
+		mediaFailed = false;
+		pdfLoading = false;
 
-		const onKey = (e: KeyboardEvent) => {
-			if (e.key === 'Escape') onClose();
-		};
-		window.addEventListener('keydown', onKey);
-		return () => window.removeEventListener('keydown', onKey);
+		if (isIncompleteAssetPath(lb.src)) {
+			resolvedSrc = '';
+			return;
+		}
+
+		const srcNow = lb.src;
+		if (srcNow.split('?')[0].toLowerCase().endsWith('.pdf')) {
+			const ctrl = new AbortController();
+			pdfLoading = true;
+			resolvedSrc = resolveAssetUrl(srcNow);
+			resolvePdfUrl(srcNow, ctrl.signal).then((best) => {
+				if (ctrl.signal.aborted) return;
+				if (best) resolvedSrc = best;
+				else mediaFailed = true;
+				pdfLoading = false;
+			});
+			return () => ctrl.abort();
+		} else {
+			resolvedSrc = resolveAssetUrl(srcNow);
+		}
 	});
 
-	function handleImgErr() {
-		const cands = getFallbackCandidates(lb.src);
-		if (fbIdx < cands.length) {
-			resolvedSrc = cands[fbIdx];
-			fbIdx += 1;
-		} else {
-			imgFailed = true;
+	function handleBackdropClick(e: MouseEvent) {
+		if (e.target === e.currentTarget) closeLightbox();
+	}
+
+	function toggleZoom() {
+		zoomed = !zoomed;
+		sfx('tick');
+	}
+
+	function handleImgError(e: Event) {
+		const img = e.currentTarget as HTMLImageElement;
+		const next = getNextAssetCandidate(img, lb.src);
+		if (next) {
+			resolvedSrc = next;
+			return;
 		}
+		mediaFailed = true;
+	}
+
+	function handleVidError(e: Event) {
+		const vid = e.currentTarget as HTMLVideoElement;
+		const next = getNextAssetCandidate(vid, lb.src);
+		if (next) {
+			resolvedSrc = next;
+			vid.src = next;
+			vid.load();
+			return;
+		}
+		mediaFailed = true;
 	}
 </script>
 
-{#if lb.open}
-	<div class="lb-backdrop" role="dialog" aria-modal="true" aria-label={lb.title}>
-		<div class="lb-toolbar">
-			<span class="lb-title">{lb.title}</span>
-			<div class="lb-actions">
-				<a href={resolvedSrc} target="_blank" rel="noreferrer" class="lb-btn">
-					{i18n.pick(ui.lightbox.openNew)}
-				</a>
-				<a href={resolvedSrc} download class="lb-btn">
-					{i18n.pick(ui.lightbox.download)}
-				</a>
-				<button type="button" class="lb-btn lb-close" onclick={onClose}>
-					{i18n.pick(ui.lightbox.close)}
-				</button>
-			</div>
-		</div>
-
-		<div class="lb-stage" role="presentation" onclick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-			{#if lb.kind === 'pdf'}
-				<iframe src={resolvedSrc} title={lb.title} class="lb-pdf"></iframe>
-			{:else if !imgFailed}
-				<img src={resolvedSrc} alt={lb.title} class="lb-img" onerror={handleImgErr} />
-			{:else}
-				<div class="lb-fallback">{i18n.pick(ui.lightbox.fallbackMsg)}</div>
-			{/if}
-		</div>
+<!-- svelte-ignore a11y_click_events_have_key_events -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class={lb.open ? 'lightbox open' : 'lightbox'} id="lightbox" onclick={handleBackdropClick}>
+	<div class="lb-toolbar">
+		{#if !isIncomplete && !isPdf && !isVid && !mediaFailed}
+			<button type="button" class="lightbox-close" id="lb-zoom-btn" onclick={toggleZoom}>
+				{zoomed ? '🔍 1x' : '🔍 1.75x'}
+			</button>
+		{/if}
+		{#if !isIncomplete && resolvedSrc}
+			<a href={resolvedSrc} target="_blank" rel="noopener noreferrer" class="lightbox-close" id="lb-open-btn">
+				{t.openFile}
+			</a>
+			<a href={resolvedSrc} download class="lightbox-close" id="lb-dl-btn">
+				{t.download}
+			</a>
+		{/if}
+		<button type="button" class="lightbox-close" onclick={closeLightbox}>
+			{t.close}
+		</button>
 	</div>
-{/if}
 
-<style>
-	.lb-backdrop {
-		position: fixed;
-		inset: 0;
-		z-index: 120;
-		background: rgba(5, 3, 9, 0.94);
-		display: flex;
-		flex-direction: column;
-	}
+	{#if lb.open}
+		{#if isIncomplete}
+			<div id="lb-notice" class="lb-notice" style="display:block;">
+				<strong>{t.incompleteTitle}</strong><br />
+				<code>{lb.src || 'empty path'}</code> {t.incompleteDetail}
+			</div>
+		{:else if isPdf}
+			{#if pdfLoading}
+				<div class="lb-notice" style="display:block;">
+					<span style="font-family:var(--font-mono);font-size:12px;color:var(--blossom);">
+						⟳ Loading PDF...
+					</span>
+				</div>
+			{:else if !mediaFailed && resolvedSrc}
+				<iframe
+					id="lightbox-pdf"
+					class="lightbox-pdf"
+					title="Document Preview"
+					src={resolvedSrc}
+					style="display:block;"
+				></iframe>
+			{:else}
+				<div id="lb-notice" class="lb-notice" style="display:block;">
+					<strong>PDF preview unavailable</strong><br />
+					<code>{lb.src}</code>
+				</div>
+			{/if}
+		{:else if isVid}
+			{#if !mediaFailed}
+				<video
+					id="lightbox-video"
+					class="lightbox-img"
+					controls
+					autoplay
+					playsinline
+					src={resolvedSrc}
+					style="display:block;"
+					onerror={handleVidError}
+				>
+					<track kind="captions" />
+				</video>
+			{:else}
+				<div id="lb-notice" class="lb-notice" style="display:block;">
+					<strong>{t.videoFailTitle}</strong><br />
+					<code>{lb.src}</code> {t.videoFailDetail}
+				</div>
+			{/if}
+		{:else if !mediaFailed}
+			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+			<img
+				id="lightbox-img"
+				class={zoomed ? 'lightbox-img zoomed' : 'lightbox-img'}
+				src={resolvedSrc}
+				alt={lb.caption || 'Preview'}
+				style="display:block;"
+				onclick={toggleZoom}
+				onerror={handleImgError}
+			/>
+		{:else}
+			<div id="lb-notice" class="lb-notice" style="display:block;">
+				<strong>{t.imgFailTitle}</strong><br />
+				<code>{lb.src}</code> {t.imgFailDetail}
+			</div>
+		{/if}
+	{/if}
 
-	.lb-toolbar {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: center;
-		gap: 0.75rem;
-		padding: 0.85rem 1.25rem;
-		background: #140c21;
-		border-bottom: 1px solid var(--border-strong);
-	}
-
-	.lb-title {
-		font-weight: 700;
-		color: #fff;
-		font-size: 0.92rem;
-	}
-
-	.lb-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.lb-btn {
-		padding: 0.42rem 0.88rem;
-		border-radius: var(--radius-pill);
-		background: var(--bg-btn-subtle);
-		border: 1px solid rgba(255, 133, 179, 0.45);
-		color: var(--pink-blush);
-		font-size: 0.78rem;
-		font-weight: 600;
-	}
-
-	.lb-btn:hover {
-		background: var(--bg-btn-subtle-hover);
-		color: #fff;
-	}
-
-	.lb-close {
-		background: var(--pink-bright);
-		border-color: transparent;
-		color: #fff;
-	}
-
-	.lb-stage {
-		flex: 1;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1rem;
-		overflow: auto;
-	}
-
-	.lb-img {
-		max-width: 92vw;
-		max-height: 82vh;
-		border-radius: 12px;
-		border: 1px solid var(--border-subtle);
-	}
-
-	.lb-pdf {
-		width: min(94vw, 980px);
-		height: 82vh;
-		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
-		background: #ffffff;
-	}
-
-	.lb-fallback {
-		padding: 1.5rem 2rem;
-		border-radius: 14px;
-		background: var(--bg-card);
-		border: 1px solid var(--border-strong);
-		color: var(--text-secondary);
-		font-family: var(--font-mono);
-		font-size: 0.84rem;
-	}
-</style>
+	<div class="lightbox-caption" id="lightbox-caption">{lb.caption}</div>
+</div>
