@@ -62,6 +62,7 @@
 		let isScrolling = false;
 		let scrollPauseTimer: ReturnType<typeof setTimeout> | null = null;
 		let rafId = 0;
+		let lastTime = 0;
 
 		const resize = () => {
 			W = window.innerWidth;
@@ -93,14 +94,19 @@
 			mouse.y = e.clientY;
 		};
 
-		const draw = () => {
+		const draw = (now: number) => {
+			if (!lastTime) lastTime = now;
+			const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
+			lastTime = now;
+			const frameScale = dt * 60;
+
 			if (!document.hidden && !isScrolling) {
 				ctx.clearRect(0, 0, W, H);
 				ctx.fillStyle = "rgba(255,77,148,0.45)";
 				for (let i = 0; i < bgNodes.length; i++) {
 					const n = bgNodes[i];
-					n.x += n.vx;
-					n.y += n.vy;
+					n.x += n.vx * frameScale;
+					n.y += n.vy * frameScale;
 					if (n.x < 0 || n.x > W) n.vx *= -1;
 					if (n.y < 0 || n.y > H) n.vy *= -1;
 					ctx.beginPath();
@@ -132,10 +138,10 @@
 				}
 				if (petals.length > 0) {
 					petals = petals.filter((p) => {
-						p.x += p.vx + Math.sin(p.y * 0.02) * 0.6;
-						p.y += p.vy;
-						p.rot += p.vrot;
-						p.a -= 0.004;
+						p.x += (p.vx + Math.sin(p.y * 0.02) * 0.6) * frameScale;
+						p.y += p.vy * frameScale;
+						p.rot += p.vrot * frameScale;
+						p.a -= 0.004 * frameScale;
 						ctx.save();
 						ctx.translate(p.x, p.y);
 						ctx.rotate(p.rot);
